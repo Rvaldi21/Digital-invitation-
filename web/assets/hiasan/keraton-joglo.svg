@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 50" preserveAspectRatio="none">
+  <!-- Atap joglo emas, dipasang di atas kartu (template Keraton) -->
+  <defs>
+    <linearGradient id="emas" x1="0" x2="1">
+      <stop offset="0" stop-color="#A87D36"/><stop offset=".3" stop-color="#F6E2A6"/>
+      <stop offset=".55" stop-color="#C99A4B"/><stop offset=".78" stop-color="#F8E8B6"/><stop offset="1" stop-color="#A87D36"/>
+    </linearGradient>
+    <linearGradient id="kayu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3518"/><stop offset="1" stop-color="#1C140B"/>
+    </linearGradient>
+  </defs>
+  <path d="M112 10 H232 C240 22 250 29 268 33 C296 39 322 42 343 49 H1 C22 42 48 39 76 33 C94 29 104 22 112 10Z" fill="url(#kayu)" stroke="url(#emas)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M76 33 H268" stroke="url(#emas)" stroke-width="1" opacity=".8"/>
+  <g stroke="#D8B064" stroke-width=".8" opacity=".45">
+    <path d="M126 11 L110 33 M142 11 L132 33 M158 11 L153 33 M172 11 V33 M186 11 L191 33 M202 11 L212 33 M218 11 L234 33"/>
+    <path d="M92 33 L62 48 M118 33 L102 48 M145 33 L138 48 M172 33 V48 M199 33 L206 48 M226 33 L242 48 M252 33 L282 48"/>
+  </g>
+  <path d="M108 10 H236" stroke="url(#emas)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M172 0 C176 3 177 6 175 9 H169 C167 6 168 3 172 0Z" fill="#F6E2A6"/>
+</svg>

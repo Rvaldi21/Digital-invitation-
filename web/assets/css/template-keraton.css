@@ -72,7 +72,7 @@
 /* Huruf kapital renggang untuk nama & judul */
 .cover__names, .hero__names { font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; }
 .person__name { font-size: 1.9rem; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; }
-.section__title { font-size: 1.9rem; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
+.section__title { font-size: clamp(1.45rem, 6.6vw, 1.9rem); line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; }
 .closing__names { font-size: 1.9rem; letter-spacing: .06em; text-transform: uppercase; }
 .messages__title { font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; }
 
@@ -268,3 +268,91 @@ html.foto-sampul .gift, html.foto-sampul .countdown div, html.foto-sampul .btn {
       var(--foto-sampul) center / contain no-repeat;
   }
 }
+
+/* =====================================================================
+   SUSUNAN KHAS: PENDOPO JOGLO
+   Atap joglo di atas kartu mempelai & acara, mempelai berdampingan dalam
+   gapura, pita batik kawung sebagai garis waktu cerita.
+   ===================================================================== */
+.couple, .event {
+  --atap: 44px;                       /* tinggi atap joglo */
+  position: relative; overflow: visible;
+  margin-top: var(--atap);
+  border: 1px solid rgba(216,176,100,.6); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.couple::before, .event::before {
+  content: ''; position: absolute; left: -9px; right: -9px; bottom: 100%; height: var(--atap);
+  background: url("/assets/hiasan/keraton-joglo.svg") center / 100% 100% no-repeat;
+}
+
+/* Mempelai: satu papan gelap supaya nama terbaca di atas foto latar */
+.couple {
+  padding: 1.5rem 1rem 1.6rem;
+  background: rgba(17,13,9,.8);
+  box-shadow: 0 0 0 4px rgba(216,176,100,.07), 0 0 28px rgba(216,176,100,.2);
+}
+.couple__amp { font-size: 3.5rem; line-height: .8; }
+.intro--foto .couple { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.1rem; }
+.intro--foto .person { align-content: start; }
+.intro--foto .person__foto {
+  width: min(100%, 11rem, 24svh); aspect-ratio: 3 / 4; margin-bottom: 1.1rem;
+  border-radius: 999px 999px 6px 6px;
+}
+.intro--foto .person__name { font-size: 1.3rem; overflow-wrap: anywhere; }
+.intro--foto .person__parents { font-size: .85rem; }
+/* "&" di antara kedua gapura, setinggi kaki foto */
+.intro--foto .couple__amp {
+  position: absolute; z-index: 1; left: 50%; top: calc(1.5rem + min((50vw - 3.1rem) * 1.333, 14.6rem, 32svh) - 2.6rem);
+  width: 3rem; height: 3rem; margin-left: -1.5rem;
+  display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(160deg, #EDD08A, #B98A40);
+  color: #1A130A; -webkit-text-fill-color: #1A130A; text-shadow: none;
+  font: 400 1.6rem/1 var(--font-judul);
+}
+/* Hanya satu mempelai yang punya foto: nama tetap sejajar di bawah */
+.intro--foto .person:not(:has(.person__foto:not([hidden]))) { align-content: end; }
+
+/* Acara: kartu di bawah atap, pita batik lebih tipis */
+.events { gap: .9rem; }
+.event { padding: 1.1rem 1.25rem 2.4rem; }
+.event::after { height: 18px; }
+.event__title { font-size: 2.4rem; margin-bottom: .5rem; }
+.event__time { margin-bottom: .7rem; }
+.event__address { margin-bottom: .9rem; }
+
+/* Cerita: satu papan, pita batik tegak di kiri sebagai garis waktu */
+.story, html.foto-sampul .story {
+  gap: 0; padding: .35rem 1.25rem .35rem 3rem;
+  background: rgba(17,13,9,.78); border: 1px solid rgba(216,176,100,.6); border-radius: var(--radius);
+  overflow: hidden;
+}
+.story::before {
+  left: 0; top: 0; bottom: 0; width: 22px; border: 0; opacity: .8;
+  background: url("/assets/hiasan/keraton-batik.svg") center top / 22px 22px repeat-y;
+}
+.story__item, html.foto-sampul .story__item {
+  background: none; border: 0; border-radius: 0; padding: 1.1rem 0 1.2rem;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.story__item + .story__item { border-top: 1px solid rgba(216,176,100,.28); }
+.story__item::before {   /* wajik emas di tepi pita */
+  left: calc(-3rem + 17px); top: 1.35rem; width: 11px; height: 11px; border-radius: 1px; rotate: 45deg;
+  background: linear-gradient(160deg, #F6E2A6, #B98A40); border: 0;
+}
+
+/* Galeri: bingkai emas ganda, foto pertama di bawah lengkung gapura */
+.gallery { gap: .7rem; }
+.gallery button {
+  padding: 4px; border: 1px solid rgba(216,176,100,.75); border-radius: 4px; box-shadow: none;
+  background: rgba(17,13,9,.7);
+}
+.gallery img { border-radius: 2px; }
+.gallery--odd button:first-child, .gallery--odd button:first-child img { border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px; }
+
+/* Di atas foto latar, teks pendukung dibuat lebih terang */
+html.foto-sampul {
+  --redup: #DACDB2;
+  --emas-kilau: linear-gradient(100deg, #D9B062 0%, #FBEBB8 22%, #DDB566 45%, #FBEFC6 70%, #D9B062 100%);
+}
+

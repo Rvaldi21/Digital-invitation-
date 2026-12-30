@@ -191,7 +191,9 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     masing-masing): klasik = acara dalam satu piagam berbingkai ganda; rustic = foto polaroid
     miring + kartu dijahit; islami = lengkung mihrab; jawa = kepala kartu sogan + pita parang;
     modern = majalah rata kiri, tanpa kotak, foto hitam-putih; taman = foto bentuk kelopak +
-    bunga di atas kartu; keraton tidak berubah. Miring memakai properti `rotate`, BUKAN
+    bunga di atas kartu; keraton = pendopo joglo (atap `hiasan/keraton-joglo.svg` di atas
+    kartu mempelai & acara, mempelai berdampingan dalam gapura di papan gelap, pita batik
+    tegak sebagai garis waktu cerita, galeri berbingkai emas ganda). Miring memakai properti `rotate`, BUKAN
     `transform` (transform dipakai animasi masuk).
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
