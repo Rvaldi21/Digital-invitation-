@@ -182,6 +182,9 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       inisial di segel; saat dibuka surat berisi foto naik. Warna: `--amplop-*`, `--segel`.
     - Demo memakai ilustrasi pasangan sesuai gaya template (`demoPhotos()` di demo-data.js:
       umum / jawa / islami).
+  - **Klasik di PC** (≥ 60rem, 30 Des 2026, permintaan pemilik "jangan polos"): kiri-kanan
+    batik kawung nila-emas, isi di kolom kertas tengah (`--kolom`), lewat
+    `html[data-template="klasik"] .layar__gambar` di undangan.css. HP tidak berubah.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -326,6 +329,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       = `display: contents` → tetap satu tumpukan, tab tetap menempel di atas. Dicek di
       1366px & 375px (data tiruan).
 
+- [x] **SQL 08 sudah dijalankan di Supabase pemilik** (30 Des 2026, menurut pemilik: Success).
 - [x] **SQL 06 & 07 sudah dijalankan di Supabase pemilik** (30 Des 2026). Dicek lewat
       SQL Editor: 4 kolom baru ada, `get_invitation` sudah versi terbaru.
 
@@ -335,8 +339,6 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       (database lama & baru) — lulus. Belum dicek dengan foto asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
-- [ ] **Pemilik menjalankan `supabase/08_foto_mempelai.sql` di Supabase** (tanpa ini kartu
-      Foto mempelai hanya menampilkan petunjuk; undangan lain tetap normal).
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
