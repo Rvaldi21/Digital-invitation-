@@ -1,0 +1,161 @@
+/* =====================================================================
+   template-bali.css — TEMPLATE "ADAT BALI"
+   Candi bentar bata merah di bawah langit senja, penjor, kamboja, poleng.
+   Saat undangan dibuka, kedua belah candi bentar bergeser membuka.
+   Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&family=Rozha+One&display=swap');
+
+:root {
+  /* Warna */
+  --gelap:  #3B1A12;  /* cokelat bata tua: teks & bagian gelap */
+  --latar:  #FFF7E4;  /* gading hangat */
+  --utama:  #A3432B;  /* bata merah: tombol */
+  --aksen:  #B97F17;  /* kuning prada */
+  --kartu:  #FFFDF6;
+  --redup:  #755246;
+  --garis:  #EAD3A4;
+  --kuning: #F4C04E;
+  /* Poleng: kain kotak hitam-putih-abu */
+  --poleng: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 0h24v24H0z' fill='%23fff'/%3E%3Cpath d='M0 0h12v12H0zM12 12h12v12H12z' fill='%231d1a18'/%3E%3Cpath d='M12 0h12v12H12zM0 12h12v12H0z' fill='%231d1a18' fill-opacity='.22'/%3E%3Cpath d='M6 0h6v12H6zM18 12h6v12h-6z' fill='%23fff' fill-opacity='.18'/%3E%3C/svg%3E");
+
+  /* Huruf: Rozha One (judul) + Mukta (teks) */
+  --font-judul: 'Rozha One', Georgia, serif;
+  --font-teks:  'Mukta', system-ui, sans-serif;
+
+  --radius: 4px;
+  --foto-sudut: 999px 999px 4px 4px;
+  --tanda: var(--kuning);
+
+  /* Motif patra: bunga berkelopak empat */
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23F4C04E' stroke-opacity='.5'%3E%3Cpath d='M30 12Q38 22 48 30 38 38 30 48 22 38 12 30 22 22 30 12z'/%3E%3Cpath d='M30 20q3 7 10 10-7 3-10 10-3-7-10-10 7-3 10-10z'/%3E%3Cpath d='M0 12Q8 8 12 0M48 0q4 8 12 12M60 48q-8 4-12 12M12 60Q8 52 0 48'/%3E%3C/g%3E%3C/svg%3E");
+  --motif-ukuran: 60px;
+  --ornamen: url("/assets/hiasan/bali-kamboja.webp");
+  --sampul-latar: #F6C56F;
+  --sampul-teks:  var(--gelap);
+  --gelap-lapis:  linear-gradient(rgba(82,30,18,.9), rgba(59,26,18,.95));
+
+  --pemisah: url("/assets/hiasan/bali-pemisah.svg");
+  --hiasan-sudut: url("/assets/hiasan/bali-kamboja.webp");
+  --bingkai-garis: none;
+  --layar-sudut-ukuran: clamp(84px, 24vw, 170px);
+  --layar-redup: .95;
+
+  /* Sisi kiri-kanan di PC: tembok bata berukir */
+  --sisi-warna: #7E3220;
+  --sisi-lapis: rgba(110,40,24,.55);
+  --sisi-bingkai: 0 0 0 1px var(--kuning), 0 0 0 9px #3B1A12, 0 0 0 10px var(--kuning), 0 0 60px rgba(0,0,0,.45);
+
+  --gerbang: min(47svh, 100vw);   /* tinggi candi bentar di sampul */
+  --tembok: clamp(40px, 7.5svh, 76px);
+}
+.kawung-mark { width: 84px; height: 84px; }
+
+/* ---------- Sampul: candi bentar di bawah langit senja ---------- */
+.cover {
+  padding: clamp(1.75rem, 5.5svh, 3.5rem) 1.25rem calc(clamp(1.1rem, 3svh, 2rem) + env(safe-area-inset-bottom));
+  background:
+    /* Gunung Agung di kejauhan */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 260' preserveAspectRatio='none'%3E%3Cpath d='M0 200Q180 170 300 80L372 14Q388 4 404 12L432 30 520 108Q640 190 800 196V260H0z' fill='%23C97B5A' fill-opacity='.55'/%3E%3Cpath d='M0 236Q220 196 420 220T800 214V260H0z' fill='%23A65A3D' fill-opacity='.6'/%3E%3C/svg%3E") center calc(100% - var(--tembok) + 2px) / max(100%, 520px) 36svh no-repeat,
+    radial-gradient(circle at 50% 66%, #FFF4CF 0 min(21vw, 13svh), rgba(255,240,190,.5) calc(min(21vw, 13svh) + 1px), transparent min(75vw, 44svh)),
+    linear-gradient(180deg, #F3B45C 0%, #F9D488 32%, #FBE3B2 55%, #F2A673 88%);
+  transition: opacity .45s .5s ease;
+}
+.cover.is-open { transform: none; opacity: 0; }
+.cover__inner { height: 100%; align-content: start; grid-template-rows: auto auto auto 1fr auto; gap: clamp(.4rem, 1.4svh, .9rem); }
+.cover__lead { font-size: 1.2rem; font-weight: 500; opacity: 1; }
+.cover__names { font-size: clamp(2.5rem, min(14vw, 7.6svh), 4.75rem); line-height: .98; letter-spacing: 0; }
+.cover__amp, .hero__amp, .couple__amp { font-style: normal; }
+.cover__amp { color: var(--utama); margin: 0; }
+.cover__date { margin: 0; font-weight: 500; opacity: 1; }
+.cover__guest {
+  align-self: end; width: min(100%, 20rem); padding: .7rem 1rem .8rem;
+  background: var(--kartu); border: 1px solid var(--aksen); outline: 1px solid var(--aksen); outline-offset: 3px;
+  line-height: 1.35;
+}
+.cover__guest-name { font-size: 1.4rem; line-height: 1.2; margin-top: 0 !important; overflow-wrap: anywhere; }
+.cover .btn--light { margin-top: .5rem; background: var(--gelap); color: #FFF3D6; }
+
+/* Tembok bata di belakang gerbang */
+.hiasan > .hiasan__bawah {
+  height: var(--tembok);
+  background:
+    linear-gradient(#C9BBA3, #9C8D77) 0 0 / 100% 12px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 0h44v22H0z' fill='%23A9502F'/%3E%3Cpath d='M0 .7H44M0 11.7H44M10 0V11M32 11V22' stroke='%235E2413' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E") 0 12px;
+}
+/* Dua belah candi bentar */
+.cover .hiasan > .hiasan__sudut { animation: none; }
+.cover .hiasan > .hiasan__sudut--kiri-bawah, .cover .hiasan > .hiasan__sudut--kanan-bawah {
+  height: var(--gerbang); width: calc(var(--gerbang) * .465); bottom: -4px;
+  background: url("/assets/hiasan/bali-gerbang.webp") right bottom / contain no-repeat;
+  transition: translate .9s cubic-bezier(.55,0,.3,1);
+}
+.cover .hiasan > .hiasan__sudut--kiri-bawah  { left: auto; right: calc(50% + 11px); transform: none; }
+.cover .hiasan > .hiasan__sudut--kanan-bawah { right: auto; left: calc(50% + 11px); transform: scaleX(-1); }
+.cover.is-open .hiasan__sudut--kiri-bawah  { translate: -60vw 0; }
+.cover.is-open .hiasan__sudut--kanan-bawah { translate: 60vw 0; }
+/* Penjor di kiri & kanan */
+.cover .hiasan > .hiasan__sudut--kiri-atas, .cover .hiasan > .hiasan__sudut--kanan-atas {
+  top: auto; bottom: calc(var(--tembok) - 8px); height: 52svh; width: 23svh;
+  background: url("/assets/hiasan/bali-penjor.svg") left bottom / contain no-repeat;
+  transform-origin: bottom; animation: ayun 6s ease-in-out infinite alternate;
+}
+.cover .hiasan > .hiasan__sudut--kiri-atas { left: max(-14px, calc(50% - 46svh)); }
+.cover .hiasan > .hiasan__sudut--kanan-atas { right: max(-14px, calc(50% - 46svh)); }
+@keyframes ayun { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+
+.closing .hiasan > .hiasan__sudut--kiri-bawah, .closing .hiasan > .hiasan__sudut--kanan-bawah { display: none; }
+.closing .hiasan > .hiasan__bawah { height: 40px; }
+.layar__sudut--kiri-atas, .layar__sudut--kanan-bawah { display: none; }
+
+/* ---------- Susunan khas ---------- */
+.hero__names { font-size: clamp(2.7rem, 13vw, 4rem); }
+.hero__hiasan::after { inset: 18%; filter: none; }
+.section__title { font-size: 2.3rem; color: var(--utama); }
+.section--dark .section__title, .closing__names { color: var(--kuning); }
+.section--dark { border-top: 14px solid; border-image: var(--poleng) 24 0 0 0 / 14px 0 0 0 repeat; }
+
+/* Mempelai: dua foto beratap tingkat seperti meru, berdampingan */
+.person__name { font-size: 2.1rem; line-height: 1.1; color: var(--utama); }
+.section.intro--foto .couple { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 .4rem; }
+.intro--foto .person { align-content: start; }
+.intro--foto .person__foto {
+  width: min(100%, 11.5rem, 25svh); aspect-ratio: 3 / 4; border-radius: 0; box-shadow: none;
+  clip-path: polygon(0 100%, 0 21%, 12% 21%, 12% 13%, 25% 13%, 25% 6%, 38% 6%, 38% 0, 62% 0, 62% 6%, 75% 6%, 75% 13%, 88% 13%, 88% 21%, 100% 21%, 100% 100%);
+}
+.intro--foto .person__name { font-size: 1.35rem; overflow-wrap: anywhere; }
+.intro--foto .person__parents { font-size: .85rem; }
+.intro--foto .couple__amp { font-size: 1.6rem; margin-top: min(26vw, 7.5rem, 15svh); }
+.intro--foto .person:not(:has(.person__foto:not([hidden]))) { align-content: end; }
+
+/* Acara: papan bersaput poleng */
+.event { padding: 0 1.25rem 1.5rem; border: 1px solid var(--garis); box-shadow: 0 8px 22px rgba(59,26,18,.08); }
+.event::before { content: ''; display: block; height: 24px; margin: 0 -1.25rem 1.2rem; background: var(--poleng); border-bottom: 3px solid var(--kuning); }
+.event__title { color: var(--utama); font-size: 1.85rem; }
+
+/* Cerita: kain poleng sebagai garis waktu */
+.story { gap: 0; padding-left: 2.5rem; }
+.story::before { left: 0; top: 0; bottom: 0; width: 12px; border: 0; background: var(--poleng) 0 0 / 12px; box-shadow: 3px 0 0 var(--kuning); }
+.story__item { background: none; border-radius: 0; padding: .9rem 0 1.1rem; }
+.story__item + .story__item { border-top: 1px solid var(--garis); }
+.story__item::before { left: calc(-2.5rem - 3px); top: 1.05rem; width: 20px; height: 20px; border: 2px solid var(--gelap); background: var(--kuning); }
+.story__date { font-size: .9rem; letter-spacing: 0; text-transform: none; color: #8A5B0B; }
+.story__title { font-size: 1.4rem; }
+
+/* Galeri: bingkai prada */
+.gallery button { border-radius: 0; border: 4px solid var(--kartu); box-shadow: 0 0 0 1px var(--aksen); }
+.gallery { gap: .7rem; }
+.gift { border: 1px solid var(--garis); border-bottom: 6px solid var(--utama); }
+.closing__foto { box-shadow: 0 0 0 1px var(--kuning), 0 0 0 6px var(--gelap), 0 0 0 7px var(--kuning); }
+.promo__nama { color: var(--kuning); }
+
+@media (min-aspect-ratio: 1/1) {
+  :root { --gerbang: 62svh; }
+  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.1rem; align-items: baseline; font-size: clamp(2.4rem, min(10svh, 4.8vw), 5.25rem); }
+  .cover__inner { max-width: 86vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: opacity .5s ease; }
+  .cover .hiasan > .hiasan__sudut { animation: none !important; transition: none !important; translate: none !important; }
+}

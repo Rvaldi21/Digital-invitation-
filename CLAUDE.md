@@ -91,7 +91,8 @@ Semua harus memakai paket gratis sampai ada pemasukan.
   hijau daun `#3E5C4A`, emas prada `#B08D57`, motif batik **kawung**;
   huruf Instrument Serif (judul) + Plus Jakarta Sans (teks). Diatur di `:root`
   pada `web/assets/css/undangan.css`.
-- **Sistem template** (9 template: klasik, rustic, islami, jawa, modern, taman, keraton, minang, pantai):
+- **Sistem template** (15 template: klasik, rustic, islami, jawa, modern, taman, keraton, minang,
+  pantai, bali, megamendung, batak, langit, deco, sakura):
   - Daftar & teks khusus tiap template di `config.js → TEMPLATES`
     (label, description, color, TEXT opsional, QUOTE opsional).
   - HTML sama untuk semua template. `undangan.css` = tampilan dasar + klasik,
@@ -110,7 +111,8 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     `.cover__date`. Klasik: sudut kawung + bingkai garis. Rustic: buket mawar di
     2 sudut. Islami: gapura + lentera + siluet masjid + kaligrafi "بارك الله لكما"
     (huruf Aref Ruqaa). Jawa: gunungan + pita parang + sulur sudut + aksara Jawa
-    "ꦥꦮꦶꦮꦲꦤ꧀" (Noto Sans Javanese). Modern: monogram inisial + bingkai garis.
+    "ꦥꦮꦶꦮꦲꦤ꧀" (Noto Sans Javanese). Modern: monogram inisial + bingkai garis
+    (tanpa foto) + kala lili putih di sudut kanan atas.
     Taman (terinspirasi referensi punakawandigital.in, gambar buatan sendiri):
     bunga cat air (peach/blush/krem + daun kayu putih), gapura taman berkabut,
     burung, kelopak berjatuhan; huruf Cormorant Garamond + Great Vibes + Quicksand.
@@ -204,7 +206,7 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     transparan), dipotong & dikompres ke WebP ≤ ±130 KB di `web/assets/hiasan/`:
     `klasik-kawung.webp`, `pantai-sudut.webp`, `minang-rumah.webp`, `rustic-buket.webp`,
     `islami-lentera.webp`, `islami-masjid.webp`, `jawa-gunungan.webp`, `taman-bunga.webp`,
-    `keraton-sudut.webp`. Modern sengaja tanpa gambar timbul (kekuatannya foto hitam-putih).
+    `keraton-sudut.webp`, `modern-lili.webp` (hanya sudut kanan atas, sampul & penutup).
     SVG lama bernama sama (+ `islami-kubah.svg`) sudah tidak dipakai. Prompt ke ChatGPT harus
     meminta latar transparan asli; kadang hasilnya kotak-kotak palsu → minta ulang.
   - **Minang** (30 Des 2026): rumah gadang (`.cover::after`), umbul-umbul marawa, pita pucuk
@@ -212,6 +214,21 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     memakai ilustrasi gaya `minang` (saluak & suntiang). Huruf Yeseva One + Mulish.
   - **Pantai senja** (30 Des 2026): matahari di ufuk (letaknya token `--ufuk`), tiga lapis
     ombak bergerak, pelepah kelapa. Huruf Forum + Figtree.
+  - **Enam template tambahan** (31 Des 2026, permintaan "minimal 15"). Gambarnya dibuat oleh
+    `alat/gambar-hiasan.js` (SVG + filter cahaya → WebP timbul), jadi tidak perlu ChatGPT:
+    - bali: candi bentar yang bergeser membuka saat tombol ditekan (`--gerbang` = tingginya),
+      penjor, kamboja, kain poleng (`--poleng`). Huruf Rozha One + Mukta.
+    - megamendung: awan biru bertingkat (gambarnya bisa diulang mendatar) yang menyibak saat
+      dibuka; awan diam di tepi bawah layar (`body::after`, di depan isi). Bellota + Nunito Sans.
+    - batak: sampul = kain ulos berumbai (`--kain`, `--jalur`, `--rumbai`), sudut gorga.
+      Patua One + Karla.
+    - langit: template GELAP; foto sampul di dalam purnama (`.cover__ikon`), rasi, bintang jatuh.
+      Italiana + Outfit.
+    - deco: kipas emas (`--kipas`), sinar memancar, sudut bertingkat (`--tangga`). Limelight + Josefin Sans.
+    - sakura: matahari merah (`--surya`), dahan timbul, cap 寿, kelopak jatuh. Shippori Mincho + Zen Kaku.
+    Bali & megamendung: sampul memudar, bukan naik (`.cover.is-open { transform: none }`), harus
+    selesai < 0,95 dtk karena undangan.js menyembunyikan sampul setelah itu.
+    Ilustrasi demo punya gaya `bali` & `batak` (alat/gambar-pasangan.js).
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -237,6 +254,7 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
+alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -244,7 +262,8 @@ web/assets/js/api.js           penghubung Supabase
 web/assets/js/undangan.js      render halaman (pakai textContent, anti-XSS)
 web/assets/js/demo-data.js     data contoh
 web/assets/css/undangan.css    tampilan dasar + template klasik
-web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, keraton, minang, pantai
+web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, keraton, minang, pantai,
+                               bali, megamendung, batak, langit, deco, sakura
 web/index.html                 beranda = halaman jualan (hero, fitur, template, paket, cara pesan, FAQ)
 web/assets/css/beranda.css     tampilan beranda (nila + emas)
 web/assets/js/beranda.js       isi beranda dari config.js (TEMPLATES + BERANDA)
@@ -282,7 +301,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 
 ---
 
-## 6. Status (terakhir diperbarui: 30 Des 2026)
+## 6. Status (terakhir diperbarui: 31 Des 2026)
 
 **Selesai**
 - [x] Skema database + keamanan; diuji 45 skenario akses di Postgres lokal (semua lulus)
@@ -388,13 +407,23 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       Diuji 355 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
 
+- [x] **Kala lili timbul di sampul Modern** (31 Des 2026). Lili & nama mengecil di HP kecil
+      supaya wajah tidak tertutup; nama "Njagong" di layar penutup Modern kini terbaca (dulu
+      hitam di atas hitam). Diuji 355 + 11 + 34 skenario — lulus. Belum dicek dengan foto asli
+      & di HP sungguhan.
+
+- [x] **6 template baru: Bali, Mega mendung, Batak, Langit malam, Art deco, Sakura** → total 15
+      (31 Des 2026). Diuji 577 skenario undangan + 11 + 34 skenario admin & beranda — lulus.
+      Belum dicek dengan foto asli & di HP sungguhan. Istilah adat ("Pesta Unjuk", "Mauliate
+      godang", salam Bali) & bentuk hiasannya sebaiknya dicek orang Batak dan Bali.
+
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.
-2. Pemilik menilai 9 template (terutama Taman & tampilan per layar) dari HP; sesuaikan warna/huruf sesuai selera.
+2. Pemilik menilai 15 template (terutama Taman & tampilan per layar) dari HP; sesuaikan warna/huruf sesuai selera.
 3. Pemilik meninjau harga & isi paket di beranda.
 4. Opsi 2 (pelanggan login & edit sendiri) — dibahas 26 Okt 2026, ditunda sampai
    ada pelanggan. Perlu: tampilan khusus pelanggan di panel (sekarang non-admin

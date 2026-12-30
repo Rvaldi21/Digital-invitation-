@@ -204,7 +204,7 @@ em { font-style: italic; }
 .fitur span { color: var(--redup); font-size: .82rem; line-height: 1.45; }
 
 /* ---------- Contoh template ---------- */
-/* Di HP: geser ke samping. Di layar lebar: 4 kolom. */
+/* Di HP: geser ke samping. Di layar lebar: 5 kolom. */
 .katalog {
   list-style: none; margin: 2.25rem -16px 0; padding: 0 16px .5rem;
   display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: .9rem;
@@ -237,6 +237,11 @@ em { font-style: italic; }
 .katalog__bantu strong { font: 400 1.75rem/1.1 var(--font-judul); }
 .katalog__bantu small { color: rgba(250,248,243,.8); font-size: .9rem; line-height: 1.5; }
 .katalog__bantu .katalog__coba { color: var(--emas-muda); }
+/* Kartu itu sendirian di baris terakhir → dibuat selebar baris */
+@media (min-width: 60rem) {
+  .katalog li:last-child:nth-child(5n+1) { grid-column: 1 / -1; }
+  .katalog li:last-child:nth-child(5n+1) .katalog__bantu { grid-template-columns: auto auto 1fr auto; align-items: center; gap: 1.5rem; padding: 1.75rem 2rem; }
+}
 .katalog__teks { display: grid; gap: .2rem; padding: 0 .3rem .3rem; }
 .katalog__teks strong { font: 400 1.35rem/1.1 var(--font-judul); }
 .katalog__teks small { color: var(--redup); font-size: .8rem; line-height: 1.4; }

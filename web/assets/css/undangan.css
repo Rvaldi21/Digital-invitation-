@@ -656,13 +656,13 @@ img { max-width: 100%; display: block; }
 /* Warna & motif sisi diatur token --sisi-* (bawaan = klasik), bisa ditimpa tiap
    template. Template modern memakai foto sampul (lihat template-modern.css). */
 @media (min-width: 60rem) {
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"], [data-template="bali"], [data-template="megamendung"], [data-template="batak"], [data-template="deco"], [data-template="sakura"]) {
     --kolom: 42rem;
   }
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) .layar > .layar__gambar {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"], [data-template="bali"], [data-template="megamendung"], [data-template="batak"], [data-template="deco"], [data-template="sakura"]) .layar > .layar__gambar {
     background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--motif) center / var(--motif-ukuran), var(--sisi-warna);
   }
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) .layar > .layar__gambar::after {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"], [data-template="bali"], [data-template="megamendung"], [data-template="batak"], [data-template="deco"], [data-template="sakura"]) .layar > .layar__gambar::after {
     content: '';
     position: absolute; top: 0; bottom: 0; left: 50%;
     width: var(--kolom); translate: -50% 0;

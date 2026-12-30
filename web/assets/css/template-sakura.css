@@ -1,0 +1,156 @@
+/* =====================================================================
+   template-sakura.css — TEMPLATE "SAKURA"
+   Kertas washi merah muda, matahari merah di balik dahan sakura timbul,
+   ombak seigaiha, cap merah 寿, kelopak berjatuhan.
+   Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+:root {
+  /* Warna */
+  --gelap:  #3C2A38;  /* tinta sumi keunguan */
+  --latar:  #FDF3F1;  /* washi */
+  --utama:  #B93A48;  /* merah cap: tombol */
+  --aksen:  #C24A63;
+  --kartu:  #FFFBFA;
+  --redup:  #75606E;
+  --garis:  #F0CDD2;
+  --muda:   #F7D3D9;
+
+  /* Huruf: Shippori Mincho (judul) + Zen Kaku Gothic (teks) */
+  --font-judul: 'Shippori Mincho', Georgia, serif;
+  --font-teks:  'Zen Kaku Gothic New', system-ui, sans-serif;
+
+  --radius: 3px;
+  --foto-sudut: 3px;
+  --mempelai-sudut: 50%;
+  --tanda: #F3A9BA;
+
+  --motif: url("/assets/hiasan/sakura-ombak.svg");
+  --motif-ukuran: 60px;
+  --ornamen: url("/assets/hiasan/sakura-pemisah.svg");
+  --sampul-latar: #FBEDEC;
+  --sampul-teks:  var(--gelap);
+  --gelap-lapis:  linear-gradient(rgba(60,42,56,.955), rgba(60,42,56,.92));
+
+  --pemisah: url("/assets/hiasan/sakura-pemisah.svg");
+  --hiasan-sudut: url("/assets/hiasan/sakura-dahan.webp");
+  --sudut-ukuran: clamp(220px, min(76vw, 46svh), 620px);
+  --bingkai-garis: none;
+  --layar-sudut-ukuran: clamp(130px, 37vw, 280px);
+  --layar-redup: .9;
+  --layar-kelopak: url("/assets/hiasan/sakura-kelopak.svg");
+
+  --sisi-warna: #F3C4CC;
+  --sisi-lapis: rgba(249,214,220,.62);
+  --sisi-bingkai: 0 0 50px rgba(120,50,70,.28);
+}
+.section--dark { background-size: auto, 60px 30px; }
+
+/* ---------- Sampul: matahari merah di balik dahan ---------- */
+.cover {
+  --surya: min(56vw, 34svh, 24rem);
+  place-items: end start;
+  padding: 1.5rem 1.6rem calc(clamp(3.4rem, 9.5svh, 6rem) + env(safe-area-inset-bottom));
+  text-align: left;
+  background:
+    radial-gradient(circle at 68% 27%, #D64A4A 0 calc(var(--surya) / 2), transparent calc(var(--surya) / 2 + 1px)),
+    linear-gradient(180deg, #FDF4F1, #FAE1E2);
+}
+.hiasan > .hiasan__sudut--kiri-atas { width: var(--sudut-ukuran); height: calc(var(--sudut-ukuran) * .8); transform-origin: left top; }
+.hiasan > .hiasan__sudut--kanan-atas, .hiasan > .hiasan__sudut--kiri-bawah, .hiasan > .hiasan__sudut--kanan-bawah { display: none; }
+.hiasan > .hiasan__bawah {   /* ombak seigaiha */
+  height: clamp(2.4rem, 7svh, 4.5rem);
+  background: url("/assets/hiasan/sakura-ombak.svg") 50% 0 / 60px 30px;
+  border-top: 2px solid #D8899A;
+}
+.cover__inner { justify-items: start; gap: clamp(.45rem, 1.7svh, 1.1rem); width: 100%; }
+.cover__lead { font-size: 1.05rem; opacity: 1; }
+.cover__names { font-size: clamp(2.5rem, min(14vw, 7.6svh), 5rem); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; max-width: calc(100% - 3.5rem); }
+.hero__names, .person__name, .section__title, .closing__names, .messages__title, .event__title, .story__title, .gift__bank { font-weight: 700; }
+.cover__amp, .hero__amp, .couple__amp { font-style: normal; }
+.cover__amp { margin: 0; }
+.cover__date { margin: 0; font-weight: 500; opacity: 1; }
+/* Cap merah (hanko) */
+.cover__script {
+  position: absolute; right: .1rem; top: 38%; margin: 0;
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 6px;
+  background: var(--utama); color: #FFF4F1; font: 700 1.9rem/1 var(--font-judul); rotate: -4deg;
+  box-shadow: inset 0 0 0 3px var(--utama), inset 0 0 0 4px #FFF4F1;
+}
+.cover__guest { padding-left: .9rem; border-left: 3px solid var(--utama); line-height: 1.4; }
+.cover__guest-name { font-weight: 700; font-size: 1.45rem; overflow-wrap: anywhere; margin-top: 0 !important; }
+.cover .btn--light { background: var(--gelap); color: #FFF4F1; }
+.btn { border-radius: 6px; }
+
+.layar__sudut--kanan-atas, .layar__sudut--kiri-bawah { display: none; }
+.closing .hiasan > .hiasan__sudut--kiri-atas { width: clamp(180px, 52vw, 340px); height: clamp(144px, 42vw, 272px); }
+.closing .hiasan > .hiasan__bawah { height: 34px; opacity: .9; }
+
+/* ---------- Susunan khas ---------- */
+/* Foto pembuka seperti cetakan ukiyo-e, bulatan matahari di belakangnya */
+.section--hero { isolation: isolate; }
+.hero__bingkai { overflow: visible; box-shadow: 0 0 0 8px #FFFBFA, 0 14px 34px rgba(120,50,70,.22); margin-bottom: 1.25rem; }
+.hero__bingkai::before { content: ''; position: absolute; z-index: -1; right: -26%; top: -9%; width: 82%; aspect-ratio: 1; border-radius: 50%; background: #D64A4A; }
+.hero__foto { animation: none; position: relative; }
+.hero__hiasan { background: #FFFBFA; }
+.hero__hiasan::after { inset: 30% 0; filter: none; }
+.hero__names { font-size: clamp(2.7rem, 13vw, 4rem); }
+.section__title { font-size: 2.2rem; }
+.section--dark .section__title, .closing__names { color: #F7C6CF; }
+.closing__names { font-size: 2rem; }
+
+/* Mempelai: berselang-seling di atas satu garis tinta */
+.person__name { font-size: 2.2rem; line-height: 1.15; }
+.person__foto { box-shadow: 0 0 0 5px #FFFBFA, 0 0 0 6px var(--muda), 0 8px 22px rgba(120,50,70,.2); }
+.intro--foto .person { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem; justify-items: start; align-items: center; text-align: left; }
+.intro--foto .person__foto { grid-row: 1 / 3; width: min(34vw, 9rem, 18svh); margin: 0; }
+.intro--foto .person__name { align-self: end; font-size: 1.7rem; overflow-wrap: anywhere; }
+.intro--foto .person__parents { align-self: start; }
+.intro--foto .person:last-child { padding-left: 14%; }
+.intro--foto .couple__amp { justify-self: start; margin-left: calc(min(34vw, 9rem, 18svh) / 2 + 1rem); font-size: 1.8rem; }
+.intro--foto .person:not(:has(.person__foto:not([hidden]))) { display: block; width: 100%; }
+
+/* Acara: lembar washi dengan pita merah tegak */
+.event { position: relative; text-align: left; border: 1px solid var(--garis); border-left: 0; padding: 1.5rem 1.25rem 1.5rem 2.6rem; box-shadow: 0 8px 22px rgba(120,50,70,.07); }
+.event::before { content: ''; position: absolute; left: 0; top: -1px; bottom: -1px; width: 1.4rem; background: url("/assets/hiasan/sakura-ombak.svg") 0 0 / 1.4rem auto; border-left: 5px solid var(--utama); }
+.event__title { font-size: 1.75rem; }
+
+/* Cerita: ranting dengan kuntum */
+.story { gap: 0; padding-left: 2.5rem; }
+.story::before { left: .6rem; border-left: 3px solid #7A4B45; border-radius: 3px; }
+.story__item { background: none; padding: .8rem 0 1.1rem; }
+.story__item::before {
+  left: calc(-2.5rem + .6rem - 14px); top: .85rem; width: 31px; height: 31px; border: 0; border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:x='http://www.w3.org/1999/xlink' viewBox='-17 -17 34 34'%3E%3Cg fill='%23F3A9BA' stroke='%23FDF3F1' stroke-width='.6'%3E%3Cpath id='k' d='M0 0C-6-3-9-12-3-16L0-13L3-16C9-12 6-3 0 0z'/%3E%3Cuse x:href='%23k' transform='rotate(72)'/%3E%3Cuse x:href='%23k' transform='rotate(144)'/%3E%3Cuse x:href='%23k' transform='rotate(216)'/%3E%3Cuse x:href='%23k' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3' fill='%23B4455E'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.story__date { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.story__title { font-size: 1.4rem; }
+
+/* Galeri: cetakan foto berbingkai putih, susunan tidak rata */
+.gallery { gap: .8rem; align-items: start; }
+.gallery button { border-radius: 0; border: 5px solid #FFFBFA; box-shadow: 0 4px 16px rgba(120,50,70,.16); }
+.gallery button:nth-child(even) img { aspect-ratio: 4 / 5; }
+.gift { border: 1px solid var(--garis); border-top: 5px solid var(--utama); }
+.closing__foto { box-shadow: 0 0 0 6px #FFFBFA; }
+.promo__nama { color: #F7C6CF; }
+
+/* PC: tulisan di kiri, matahari besar di kanan */
+@media (min-aspect-ratio: 1/1) {
+  .cover { --surya: min(66svh, 40vw); padding-left: 11vw; padding-bottom: calc(clamp(3.4rem, 9.5svh, 6rem) + 2svh);
+    background:
+      radial-gradient(circle at 72% 42%, #D64A4A 0 calc(var(--surya) / 2), transparent calc(var(--surya) / 2 + 1px)),
+      linear-gradient(180deg, #FDF4F1, #FAE1E2); }
+  .hiasan > .hiasan__sudut--kiri-atas { left: auto; right: 0; transform: scaleX(-1); transform-origin: center; width: min(58vw, 88svh); height: calc(min(58vw, 88svh) * .8); }
+  .cover__inner { width: auto; min-width: 26rem; max-width: 34rem; }
+  .cover__names { font-size: clamp(2.8rem, 10.5svh, 5.5rem); }
+  .cover__script { right: 3rem; }
+}
+
+/* HP kecil: matahari & dahan mengecil supaya nama panjang tetap terbaca */
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .cover { --surya: 25svh; background: radial-gradient(circle at 74% 17%, #D64A4A 0 calc(var(--surya) / 2), transparent calc(var(--surya) / 2 + 1px)), linear-gradient(180deg, #FDF4F1, #FAE1E2); }
+  .cover .hiasan > .hiasan__sudut--kiri-atas { width: 36svh; height: 28.8svh; }
+  .cover__names { font-size: clamp(2rem, min(11.8vw, 6.2svh), 3.2rem); }
+}

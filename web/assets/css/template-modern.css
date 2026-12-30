@@ -39,14 +39,21 @@
   --sampul-lapis: none;
   --gelap-lapis:  none;
 
-  /* Hiasan: bingkai garis tipis + monogram inisial, tanpa ornamen sudut */
+  /* Hiasan: bingkai garis tipis + monogram inisial + kala lili putih timbul
+     (seperti ukiran gips) hanya di satu sudut: kanan atas */
   --pemisah: url("/assets/hiasan/modern-pemisah.svg");
   --pemisah-lebar: 160px;
-  --hiasan-sudut: none;
+  --hiasan-sudut: url("/assets/hiasan/modern-lili.webp");
+  --sudut-ukuran: clamp(150px, min(56vw, 30svh), 300px);
+  --layar-sudut: none;
   --bingkai-garis: 1px solid #111111;
 }
 
 .cover .hiasan__bingkai { inset: 16px; }
+
+/* Gambar lili memang untuk sudut kanan atas, jadi tidak dicerminkan */
+.hiasan > .hiasan__sudut { display: none; }
+.hiasan > .hiasan__sudut--kanan-atas { display: block; transform: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,.32)); }
 .cover__monogram {
   display: grid;
   place-items: center;
@@ -93,10 +100,19 @@
   padding: 2rem 1.75rem calc(2.5rem + env(safe-area-inset-bottom));
   background: #111; color: #fff; text-align: left;
 }
+.cover--foto .cover__names { font-size: clamp(1.9rem, min(12vw, 6.4svh), 3.75rem); }
 .cover--foto .cover__inner { justify-items: start; gap: 1.1rem; }
 .cover--foto .cover__monogram, .cover--foto .hiasan__bingkai { display: none; }
 .cover--foto .cover__amp { color: inherit; margin: 0; }
 .cover--foto .btn--light { background: #fff; color: #111; }
+
+/* HP kecil: lili & nama mengecil supaya wajah di foto dan tulisan tidak tertutup */
+@media (max-height: 700px) and (max-width: 40rem) {
+  .cover { --sudut-ukuran: 128px; }
+  .cover--foto { --sudut-ukuran: 150px; }
+  .cover .cover__names { font-size: clamp(1.6rem, min(9.5vw, 5svh), 3rem); letter-spacing: .06em; }
+  .cover--foto .cover__inner { gap: .7rem; }
+}
 
 /* Foto mempelai hitam-putih, garis tipis */
 .person__foto { filter: grayscale(1); box-shadow: 0 0 0 1px var(--gelap); }
@@ -137,3 +153,6 @@
   }
   html.foto-sampul .layar > .layar__bawah { inset: 0 0 0 auto; }
 }
+
+/* Aksen Modern hitam, jadi nama Njagong di layar penutup (latar hitam) ikut warna teks */
+.promo__nama { color: inherit; }

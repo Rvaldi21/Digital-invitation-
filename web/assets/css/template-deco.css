@@ -1,0 +1,145 @@
+/* =====================================================================
+   template-deco.css — TEMPLATE "ART DECO"
+   Plum & emas mawar gaya 1920-an: kipas emas timbul, sinar yang memancar,
+   bingkai bertingkat.
+   Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600&family=Limelight&display=swap');
+
+:root {
+  /* Warna */
+  --gelap:  #3A1530;  /* plum */
+  --latar:  #FBF0E8;  /* bedak */
+  --utama:  #7A2C52;  /* anggur: tombol */
+  --aksen:  #A8633F;  /* tembaga */
+  --kartu:  #FFFAF5;
+  --redup:  #6E4F60;
+  --garis:  #E6C9B6;
+  --mawar:  #F0C2A0;  /* emas mawar di atas plum */
+
+  /* Huruf: Limelight (judul) + Josefin Sans (teks) */
+  --font-judul: 'Limelight', Georgia, serif;
+  --font-teks:  'Josefin Sans', system-ui, sans-serif;
+
+  --radius: 0;
+  --foto-sudut: 0;
+  --mempelai-sudut: 0;
+  --tanda: var(--mawar);
+
+  --motif: url("/assets/hiasan/deco-pola.svg");
+  --motif-ukuran: 72px;
+  --ornamen: url("/assets/hiasan/deco-kipas.webp");
+  --sampul-latar: var(--gelap);
+  --sampul-teks:  #FBEBDD;
+  --gelap-lapis:  linear-gradient(rgba(58,21,48,.86), rgba(58,21,48,.94));
+
+  --pemisah: url("/assets/hiasan/deco-pemisah.svg");
+  --pemisah-lebar: 200px;
+  --pemisah-tinggi: 32px;
+  --hiasan-sudut: none;
+  --sudut-ukuran: 90px;
+  --bingkai-garis: none;
+
+  --sisi-warna: #3A1530;
+  --sisi-lapis: rgba(58,21,48,.5);
+  --sisi-bingkai: 0 0 0 1px #C98A62, 0 0 0 9px #3A1530, 0 0 0 11px #F0C2A0, 0 0 60px rgba(0,0,0,.5);
+
+  --kipas: min(94vw, 47svh, 34rem);   /* lebar kipas di sampul */
+  /* Sudut bertingkat untuk kartu & foto */
+  --tangga: polygon(0 24px, 8px 24px, 8px 16px, 16px 16px, 16px 8px, 24px 8px, 24px 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 16px) 8px, calc(100% - 16px) 16px, calc(100% - 8px) 16px, calc(100% - 8px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 8px) calc(100% - 24px), calc(100% - 8px) calc(100% - 16px), calc(100% - 16px) calc(100% - 16px), calc(100% - 16px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 16px calc(100% - 8px), 16px calc(100% - 16px), 8px calc(100% - 16px), 8px calc(100% - 24px), 0 calc(100% - 24px));
+}
+.kawung-mark { width: 120px; height: 72px; }
+body { line-height: 1.55; }
+.btn { border-radius: 0; padding-top: .95rem; }   /* Josefin duduk agak tinggi */
+
+/* ---------- Sampul: sinar memancar dari kipas emas ---------- */
+.cover {
+  padding: clamp(2.2rem, 7svh, 4.5rem) 2.2rem calc(var(--kipas) * .5 + 1.4rem);
+  background:
+    radial-gradient(ellipse at 50% 100%, transparent 30%, rgba(38,12,32,.8) 100%),
+    repeating-conic-gradient(from -90deg at 50% calc(100% - 26px), #54203F 0 4deg, #3A1530 4deg 9deg);
+}
+.hiasan > .hiasan__bawah {
+  height: calc(var(--kipas) * .5875); bottom: 14px;
+  background: url("/assets/hiasan/deco-kipas.webp") center bottom / contain no-repeat;
+}
+.hiasan > .hiasan__bingkai {
+  inset: 12px; border: 40px solid transparent; background: none;
+  border-image: url("/assets/hiasan/deco-bingkai.svg") 44 / 46px stretch;
+}
+.cover__inner { gap: clamp(.5rem, 1.9svh, 1.2rem); }
+.cover__lead { font-size: 1.1rem; color: var(--mawar); opacity: 1; }
+.cover__names { font-size: clamp(2rem, min(12.5vw, 7.4svh), 4.4rem); line-height: 1.04; letter-spacing: 0; color: var(--mawar); }
+.cover__amp, .hero__amp, .couple__amp { font-style: normal; }
+.cover__amp { color: #FBEBDD; margin: .05em 0; }
+.cover__date { margin: 0; opacity: 1; }
+.cover__guest { line-height: 1.4; }
+.cover__guest-name { font: 600 1.35rem/1.25 var(--font-teks); overflow-wrap: anywhere; }
+.cover .btn--light { background: var(--mawar); color: var(--gelap); }
+
+/* ---------- Susunan khas ---------- */
+.hero__bingkai { box-shadow: none; clip-path: var(--tangga); border-radius: 0; width: min(70vw, 18rem, 33svh); }
+.hero__hiasan::after { inset: 25% 12%; filter: none; }
+.hero__names { font-size: clamp(2.3rem, 11.5vw, 3.5rem); line-height: 1.05; }
+.section__title { font-size: 2rem; line-height: 1.15; }
+.section--dark .section__title, .closing__names { color: var(--mawar); }
+.closing__names { font-size: 1.8rem; }
+.closing .hiasan > .hiasan__bawah { height: 110px; bottom: 8px; opacity: .9; }
+.closing { padding-bottom: 9rem; }
+.countdown div { padding: .9rem .2rem .7rem; background: linear-gradient(#54203F, #471A37); clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
+.countdown span { font-size: 2.1rem; color: var(--mawar); }
+
+/* Mempelai: kartu bertingkat, dua foto simetris */
+.person__name { font-size: 1.9rem; line-height: 1.12; }
+.intro--foto .couple { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.1rem; position: relative; }
+.intro--foto .person { align-content: start; }
+.intro--foto .person__foto { width: min(100%, 11.5rem, 25svh); aspect-ratio: 3 / 4; box-shadow: none; clip-path: var(--tangga); margin-bottom: 1.2rem; }
+.intro--foto .person__name { font-size: 1.25rem; overflow-wrap: anywhere; }
+.intro--foto .person__parents { font-size: .875rem; }
+.intro--foto .couple__amp {
+  position: absolute; z-index: 1; left: 50%; top: calc(min((50vw - 2.05rem) * .666, 7.7rem, 16.6svh) - 1.4rem); width: 2.8rem; height: 2.8rem; margin-left: -1.4rem;
+  display: grid; place-items: center; background: var(--gelap); color: var(--mawar); font-size: 1.5rem;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); 
+}
+.intro--foto .person:not(:has(.person__foto:not([hidden]))) { align-content: end; }
+
+/* Acara: bingkai bertingkat bergaris tembaga */
+.event {
+  position: relative; border: 0; padding: 2.1rem 1.75rem 1.9rem; background: var(--gelap); color: #FBEBDD; clip-path: var(--tangga);
+}
+.event::after { content: ''; position: absolute; inset: 6px; pointer-events: none; border: 40px solid transparent; border-image: url("/assets/hiasan/deco-bingkai.svg") 44 / 42px stretch; }
+.event__title { color: var(--mawar); font-size: 1.6rem; }
+.event__address { color: #DDBFC9; }
+.event .btn--ghost { color: var(--mawar); position: relative; z-index: 1; }
+
+/* Cerita: penanda belah ketupat, garis ganda */
+.story { padding-left: 2.4rem; gap: .5rem; }
+.story::before { left: .55rem; top: 1.4rem; width: 5px; border: 1px solid var(--aksen); border-width: 0 1px; }
+.story__item { background: none; padding: .8rem 0 1rem; }
+.story__item::before { left: calc(-2.4rem + .55rem - 6px); top: 1rem; width: 16px; height: 16px; border-radius: 0; rotate: 45deg; background: var(--gelap); border: 2px solid var(--latar); outline: 1px solid var(--aksen); }
+.story__date { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.story__title { font-size: 1.3rem; }
+
+.gallery { gap: .6rem; }
+.gallery button { border-radius: 0; clip-path: var(--tangga); }
+.gift { border: 1px solid var(--aksen); outline: 1px solid var(--aksen); outline-offset: -6px; padding: 1.75rem 1.25rem 1.5rem; }
+.gift__bank { font-size: 1.4rem; }
+.field input, .field select, .field textarea, .choice span { border-radius: 0; }
+.closing__foto { box-shadow: none; clip-path: var(--tangga); }
+.promo__nama { color: var(--mawar); }
+
+@media (min-aspect-ratio: 1/1) {
+  :root { --kipas: min(70svh, 40rem); }
+  .cover { padding-top: 6svh; padding-bottom: calc(var(--kipas) * .52 + 1.4rem); }
+  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.1rem; align-items: baseline; font-size: clamp(2rem, min(8.5svh, 4.4vw), 4.6rem); }
+  .cover__guest { max-width: 34rem; }
+  .cover__inner { max-width: 80vw; gap: clamp(.4rem, 1.4svh, 1rem); }
+}
+
+/* HP kecil: kipas & nama mengecil supaya tombol tidak menyentuh kipas */
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  :root { --kipas: 40svh; }
+  .cover { padding-top: 2.4rem; }
+  .cover__names { font-size: clamp(1.7rem, min(10.4vw, 6svh), 3rem); }
+}

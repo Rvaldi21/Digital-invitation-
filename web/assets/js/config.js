@@ -131,7 +131,7 @@ window.APP_CONFIG = {
     },
     modern: {
       label: 'Modern minimalis',
-      description: 'Putih & hitam, foto sampul hitam-putih yang berganti, garis tipis.',
+      description: 'Putih & hitam, foto sampul hitam-putih yang berganti, kala lili putih timbul.',
       color: '#FFFFFF',
       SLIDE_SAMPUL: true,
       TEXT: { coverLead: 'We are getting married' },
@@ -171,6 +171,55 @@ window.APP_CONFIG = {
       label: 'Pantai senja',
       description: 'Toska & koral, matahari terbenam, ombak bergerak, pelepah kelapa.',
       color: '#BFDDDC',
+      TEXT: { coverLead: 'The Wedding of' },
+    },
+    bali: {
+      label: 'Adat Bali',
+      description: 'Bata merah & kuning senja, candi bentar yang terbuka, penjor, kamboja, poleng.',
+      color: '#F6C56F',
+      TEXT: {
+        coverLead: 'Pawiwahan',
+        openingDefault:
+          'Om Swastyastu. Atas asung kerta wara nugraha Ida Sang Hyang Widhi Wasa, kami ' +
+          'bermaksud menyelenggarakan upacara pawiwahan putra-putri kami.',
+        closing:
+          'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan ' +
+          'memberikan doa restu. Om Shanti, Shanti, Shanti, Om.',
+      },
+    },
+    megamendung: {
+      label: 'Mega mendung',
+      description: 'Batik Cirebon: awan biru bertingkat yang terbuka, krem & merah bata.',
+      color: '#FFF3DC',
+    },
+    batak: {
+      label: 'Adat Batak',
+      description: 'Hitam, merah & putih: kain ulos berumbai, ukiran gorga.',
+      color: '#17110F',
+      TEXT: {
+        coverLead: 'Pesta Unjuk',   // pesta pernikahan adat Batak Toba
+        closing:
+          'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir ' +
+          'dan memberikan doa restu. Mauliate godang.',
+      },
+    },
+    langit: {
+      label: 'Langit malam',
+      description: 'Ungu malam & emas bulan, foto kalian di dalam purnama, rasi bintang, bintang jatuh.',
+      color: '#14143C',
+      TEXT: { coverLead: 'Di bawah langit yang sama' },
+    },
+    deco: {
+      label: 'Art deco',
+      description: 'Plum & emas mawar gaya 1920-an, kipas emas timbul, bingkai bertingkat.',
+      color: '#3A1530',
+      TEXT: { coverLead: 'The Wedding of' },
+    },
+    sakura: {
+      label: 'Sakura',
+      description: 'Kertas washi merah muda, matahari merah, dahan sakura timbul, kelopak berjatuhan.',
+      color: '#FBEDEC',
+      SCRIPT: { text: '寿', lang: 'ja' },   // "kotobuki": ucapan bahagia untuk pernikahan
       TEXT: { coverLead: 'The Wedding of' },
     },
   },
