@@ -43,19 +43,20 @@
   --hiasan-bawah: url("/assets/hiasan/jawa-parang.svg");
   --bawah-tinggi: 24px;
   --bingkai-garis: none;
-  --ikon-sampul: url("/assets/hiasan/jawa-gunungan.svg");
-  --ikon-tinggi: clamp(96px, 18svh, 150px);
+  --ikon-sampul: url("/assets/hiasan/jawa-gunungan.webp");   /* gambar timbul */
+  --ikon-tinggi: clamp(96px, calc(40svh - 126px), 230px);
 }
 
 /* Pita parang diulang mendatar; sulur sudut berada di dalam pita */
 .hiasan > .hiasan__atas, .hiasan > .hiasan__bawah { background-repeat: repeat-x; background-size: auto 100%; }
 .hiasan__sudut--kiri-atas, .hiasan__sudut--kanan-atas { top: var(--atas-tinggi); }
 .hiasan__sudut--kiri-bawah, .hiasan__sudut--kanan-bawah { bottom: var(--bawah-tinggi); }
-.cover__ikon { display: block; }
-.cover__inner { gap: 1.1rem; }
+.cover__ikon { display: block; filter: drop-shadow(0 10px 16px rgba(0,0,0,.45)); }
+.cover__inner { gap: clamp(.55rem, 1.7svh, 1.1rem); }
 
 /* "Pawiwahan" dalam aksara Jawa */
-.cover__script { font-family: 'Noto Sans Javanese', serif; font-size: 1.6rem; margin: 0; }
+.cover__script { font-family: 'Noto Sans Javanese', serif; font-size: clamp(1.25rem, 3.2svh, 1.6rem); margin: 0; }
+.cover .cover__names { font-size: clamp(1.9rem, min(11vw, 5.5svh), 3.5rem); }
 
 /* Cinzel lebar & berhuruf kapital: ukuran dikecilkan supaya muat di HP */
 .cover__names, .hero__names { font-size: clamp(2.25rem, 11vw, 3.5rem); line-height: 1.15; letter-spacing: .04em; }

@@ -44,7 +44,7 @@
   --pemisah: url("/assets/hiasan/keraton-pemisah.svg");
   --pemisah-lebar: 220px;
   --pemisah-tinggi: 28px;
-  --hiasan-sudut: url("/assets/hiasan/keraton-sudut.svg");
+  --hiasan-sudut: url("/assets/hiasan/keraton-sudut.webp");
   --sudut-ukuran: clamp(110px, 34vw, 170px);
   --hiasan-bawah: url("/assets/hiasan/keraton-batik.svg");
   --bawah-tinggi: 26px;

@@ -42,7 +42,7 @@
   /* Hiasan: buket mawar & daun kering di sudut kiri-atas dan kanan-bawah */
   --pemisah: url("/assets/hiasan/rustic-pemisah.svg");
   --pemisah-lebar: 200px;
-  --hiasan-sudut: url("/assets/hiasan/rustic-buket.svg");
+  --hiasan-sudut: url("/assets/hiasan/rustic-buket.webp");
   --sudut-ukuran: clamp(150px, 46vw, 240px);
   --bingkai-garis: none;
 }
@@ -86,3 +86,9 @@
 @media (min-width: 60rem) { :root { --layar-redup: .95; } }   /* buket di sisi PC tetap cerah */
 /* Kartu acara: jahitan benang di tepinya */
 .event { border: 0; outline: 1px dashed var(--aksen); outline-offset: -9px; box-shadow: 0 6px 18px rgba(74,55,40,.08); }
+
+/* Layar pendek (HP kecil): bunga & nama sampul dikecilkan supaya tidak bertabrakan */
+@media (max-height: 700px) and (max-width: 40rem) {
+  .cover { --sudut-ukuran: 118px; }
+  .cover .cover__names { font-size: clamp(1.9rem, min(11vw, 6svh), 3.5rem); line-height: 1.02; }
+}

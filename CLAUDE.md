@@ -201,8 +201,12 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     (`hiasan/klasik-kain.svg`), label kertas `klasik-etiket.svg` lewat border-image, foto
     sampul dalam medali (`.cover__ikon`) berhias kawung emas timbul; tanpa foto → hiasannya saja.
   - **Gambar timbul** (30 Des 2026, usul pemilik): dibuat di ChatGPT lewat akun pemilik (PNG
-    transparan), dipotong & dikompres ke WebP ≤ ±110 KB di `web/assets/hiasan/`:
-    `klasik-kawung.webp`, `pantai-sudut.webp`, `minang-rumah.webp`.
+    transparan), dipotong & dikompres ke WebP ≤ ±130 KB di `web/assets/hiasan/`:
+    `klasik-kawung.webp`, `pantai-sudut.webp`, `minang-rumah.webp`, `rustic-buket.webp`,
+    `islami-lentera.webp`, `islami-masjid.webp`, `jawa-gunungan.webp`, `taman-bunga.webp`,
+    `keraton-sudut.webp`. Modern sengaja tanpa gambar timbul (kekuatannya foto hitam-putih).
+    SVG lama bernama sama (+ `islami-kubah.svg`) sudah tidak dipakai. Prompt ke ChatGPT harus
+    meminta latar transparan asli; kadang hasilnya kotak-kotak palsu → minta ulang.
   - **Minang** (30 Des 2026): rumah gadang (`.cover::after`), umbul-umbul marawa, pita pucuk
     rebung diam di tepi atas & bawah layar (`body::before/::after`, di depan isi); demo
     memakai ilustrasi gaya `minang` (saluak & suntiang). Huruf Yeseva One + Mulish.
@@ -378,6 +382,11 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       Diuji 355 skenario undangan (9 template) + 11 + 34 skenario admin & beranda — lulus.
       Belum dicek dengan foto asli & di HP sungguhan; istilah Minang ("Baralek Gadang",
       "Tarimo kasih") sebaiknya dicek orang Minang.
+
+- [x] **Gambar timbul di sampul Rustic, Islami, Adat Jawa, Taman, Keraton** (30 Des 2026).
+      Nama & hiasan sampul mengecil di layar pendek; pemandangan Taman di PC kini selebar layar.
+      Diuji 355 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek
+      dengan foto asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.

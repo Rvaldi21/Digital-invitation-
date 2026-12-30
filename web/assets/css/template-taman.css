@@ -39,7 +39,7 @@
   --pemisah: url("/assets/hiasan/taman-pemisah.svg");
   --pemisah-lebar: 220px;
   --pemisah-tinggi: 44px;
-  --hiasan-sudut: url("/assets/hiasan/taman-bunga.svg");
+  --hiasan-sudut: url("/assets/hiasan/taman-bunga.webp");
   --sudut-ukuran: clamp(150px, 46vw, 240px);
   --bingkai-garis: none;
 
@@ -51,7 +51,7 @@
 }
 
 /* Sampul: pemandangan taman yang sama dengan latar */
-.cover { background: var(--latar) url("/assets/hiasan/taman-latar.svg") center bottom / auto 100% no-repeat; }
+.cover { background: var(--latar) url("/assets/hiasan/taman-latar.svg") center bottom / auto 100% repeat-x; }
 .cover .hiasan__sudut--kiri-bawah, .cover .hiasan__sudut--kanan-bawah { display: none; }
 
 /* Di latar diam, bunga hanya di sudut atas (bagian bawah sudah ada semak bunga) */
@@ -94,4 +94,10 @@
 .event::before {   /* bunga di tepi atas kartu */
   content: ''; position: absolute; top: -19px; left: 50%; width: 38px; height: 38px; margin-left: -19px;
   background: var(--ornamen) center / contain no-repeat;
+}
+
+/* Layar pendek (HP kecil): bunga & nama sampul dikecilkan supaya tidak bertabrakan */
+@media (max-height: 700px) and (max-width: 40rem) {
+  .cover { --sudut-ukuran: 104px; }
+  .cover .cover__names { font-size: clamp(1.9rem, min(11vw, 6svh), 3.5rem); line-height: 1.02; }
 }
