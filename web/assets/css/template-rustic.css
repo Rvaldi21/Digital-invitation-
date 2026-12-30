@@ -8,6 +8,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Nunito+Sans:wght@400;600&display=swap');
 
 :root {
+  /* Sisi kiri-kanan di PC: kain cokelat bermotif ranting */
+  --sisi-warna: #5B4433;
+  --sisi-lapis: rgba(91,68,51,.35);
+  --sisi-bingkai: 0 0 0 10px #EADCC8, 0 0 50px rgba(0,0,0,.4);
+
   /* Warna */
   --gelap:  #4A3728;  /* cokelat tua: teks utama & bagian gelap */
   --latar:  #F4ECE1;  /* krem: latar halaman & sampul */
@@ -62,3 +67,22 @@
   --amplop-teks: #3B2A1D; --segel: #8E3F34; --segel-teks: #F6E6D8;
 }
 .amplop__nama { font-style: italic; }
+
+/* ---------- Susunan khas: meja kenangan (foto polaroid, kartu dijahit) ---------- */
+.person__foto {
+  width: min(30vw, 8.5rem, 13.5svh); aspect-ratio: 5 / 6;
+  border: 6px solid #FFFDF9; border-bottom-width: 16px; border-radius: 2px;
+  box-shadow: 0 6px 16px rgba(74,55,40,.22); rotate: -3deg;
+}
+.couple .person:last-child .person__foto { rotate: 3deg; }
+.gallery { gap: .8rem; }
+.gallery--odd button:first-child img { aspect-ratio: 9 / 5; }
+.gallery button {
+  padding: 6px 6px 16px; border-radius: 2px; background: #FFFDF9;
+  box-shadow: 0 6px 16px rgba(74,55,40,.2); rotate: -1.6deg;
+}
+.gallery button:nth-child(even) { rotate: 1.4deg; }
+.gallery button:nth-child(3n) { rotate: -.6deg; }
+@media (min-width: 60rem) { :root { --layar-redup: .95; } }   /* buket di sisi PC tetap cerah */
+/* Kartu acara: jahitan benang di tepinya */
+.event { border: 0; outline: 1px dashed var(--aksen); outline-offset: -9px; box-shadow: 0 6px 18px rgba(74,55,40,.08); }

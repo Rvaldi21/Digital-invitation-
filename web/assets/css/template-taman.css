@@ -84,3 +84,14 @@
   --amplop-luar: #A9C0C9; --amplop-lipat: #98B2BC; --amplop-isi: #6F8D99;
   --amplop-teks: #2B434F; --segel: #B9775A; --segel-teks: #FFF6EE;
 }
+
+/* ---------- Susunan khas: kelopak & kartu bertangkai bunga ---------- */
+.gallery button { border-radius: 38% 8px 38% 8px; }
+.gallery button:nth-child(even) { border-radius: 8px 38% 8px 38%; }
+.gallery--odd button:first-child { border-radius: 90px 14px 90px 14px; }
+.events { gap: 1.75rem; }
+.event { position: relative; padding-top: 2.1rem; border-radius: 28px; }
+.event::before {   /* bunga di tepi atas kartu */
+  content: ''; position: absolute; top: -19px; left: 50%; width: 38px; height: 38px; margin-left: -19px;
+  background: var(--ornamen) center / contain no-repeat;
+}

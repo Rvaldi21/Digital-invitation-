@@ -11,6 +11,14 @@
 
   window.Admin.tabs.bagikan = function (inv, body) {
     const storeKey = `undangan-admin-tamu-${inv.id}`;
+    // Nama yang sudah dikirimi, supaya tahu harus lanjut dari mana (diingat di browser ini)
+    const sentKey = `undangan-admin-terkirim-${inv.id}`;
+    const sent = new Set((() => { try { return JSON.parse(localStorage.getItem(sentKey)) || []; } catch { return []; } })());
+    function markSent(name, on) {
+      if (on) sent.add(name); else sent.delete(name);
+      try { localStorage.setItem(sentKey, JSON.stringify([...sent])); } catch { /* tidak apa-apa */ }
+      draw();
+    }
     const couple = `${ui.callName(inv.groom_nickname, inv.groom_name)} & ${ui.callName(inv.bride_nickname, inv.bride_name)}`;
 
     const names = el('textarea', {
@@ -19,6 +27,7 @@
       value: (() => { try { return localStorage.getItem(storeKey) || ''; } catch { return ''; } })(),
     });
     const out = el('ul', { class: 'share-list' });
+    const summary = el('div', { class: 'actions actions--split' });
 
     function message(name, link) {
       return cfg.ADMIN.SHARE_MESSAGE
@@ -36,18 +45,27 @@
     function row(name) {
       const link = ui.publicLink(inv.slug, name);
       const text = message(name, link);
-      return el('li', { class: 'share' },
-        el('strong', {}, name || 'Link umum (tanpa nama)'),
+      const isSent = name && sent.has(name);
+      const wa = el('a', {
+        class: isSent ? 'btn btn--sm btn--ghost' : 'btn btn--sm btn--wa',
+        href: `https://wa.me/?text=${encodeURIComponent(text)}`,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }, isSent ? 'Kirim lagi' : 'Kirim WA');
+      // Ditunda sebentar: daftar digambar ulang setelah WhatsApp sempat terbuka
+      if (name) wa.addEventListener('click', () => setTimeout(() => markSent(name, true), 300));
+      const tick = name && el('input', { type: 'checkbox', checked: isSent });
+      if (tick) tick.addEventListener('change', () => markSent(name, tick.checked));
+      return el('li', { class: isSent ? 'share is-terkirim' : 'share' },
+        el('div', { class: 'share__head' },
+          el('strong', {}, name || 'Link umum (tanpa nama)'),
+          tick && ui.checkbox('Terkirim', tick),
+        ),
         el('p', { class: 'share__link' }, link),
         el('div', { class: 'actions' },
-          copyButton('Salin link', link, 'Link disalin.'),
+          wa,
           copyButton('Salin pesan', text, 'Pesan disalin.'),
-          el('a', {
-            class: 'btn btn--sm btn--wa',
-            href: `https://wa.me/?text=${encodeURIComponent(text)}`,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-          }, 'Kirim WA'),
+          copyButton('Salin link', link, 'Link disalin.'),
         ),
       );
     }
@@ -56,6 +74,12 @@
       const list = [...new Set(names.value.split('\n')
         .map((s) => s.trim().replace(/\s+/g, ' ').slice(0, 100))
         .filter(Boolean))];
+      const n = list.filter((x) => sent.has(x)).length;
+      summary.hidden = !list.length;
+      summary.replaceChildren(
+        el('p', {}, el('strong', {}, `${n} dari ${list.length}`), ' tamu sudah dikirimi'),
+        copyButton('Salin semua link', list.map((x) => `${x}\n${ui.publicLink(inv.slug, x)}`).join('\n\n'), `${list.length} link disalin.`),
+      );
       out.replaceChildren(...(list.length ? list : ['']).map(row));
       try { localStorage.setItem(storeKey, names.value); } catch { /* tidak apa-apa */ }
     }
@@ -72,6 +96,7 @@
         field('Nama tamu (satu nama per baris)', names,
           'Link dan pesan WhatsApp dibuat otomatis untuk tiap nama.'),
       ),
+      summary,
       out,
       el('p', { class: 'muted small' }, 'Teks pesan bisa diubah di config.js → ADMIN.SHARE_MESSAGE.'),
     );

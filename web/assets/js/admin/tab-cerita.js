@@ -46,6 +46,7 @@
 
       const move = (dir) => () => {
         [items[i], items[i + dir]] = [items[i + dir], items[i]];
+        ui.berubah(list);
         draw();
       };
       const up = tool('Pindah ke atas', '↑', move(-1));
@@ -55,6 +56,7 @@
       const remove = tool('Hapus cerita ini', '✕', async () => {
         if ((item.title || item.story) && !await ui.confirmBox(`Hapus cerita "${item.title || 'tanpa judul'}"?`)) return;
         items.splice(i, 1);
+        ui.berubah(list);
         draw();
       }, 'icon-btn--danger');
 
@@ -89,9 +91,11 @@
       Object.assign(inv, await db.update('invitations', inv.id, { love_story: clean }));
       items.splice(0, items.length, ...clean);
       draw();
+      ui.tersimpan(list);
       ui.toast(clean.length ? 'Cerita disimpan.' : 'Cerita dikosongkan.');
     }));
 
+    ui.jaga(list);
     draw();
     body.append(
       el('p', { class: 'muted small' },

@@ -39,6 +39,7 @@
         el('div', { class: 'actions actions--split' }, del, save),
       );
 
+      ui.jaga(form);
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const row = {
@@ -61,6 +62,7 @@
           saved = saved
             ? await db.update('invitation_events', saved.id, row)
             : await db.insert('invitation_events', { ...row, invitation_id: inv.id });
+          ui.tersimpan(form);
           ui.toast('Acara disimpan.');
         });
       });

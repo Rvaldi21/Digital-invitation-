@@ -66,6 +66,11 @@
   --layar-bawah: none;
   --layar-bawah-tinggi: 0px;
   --layar-redup: .45;                    /* ketebalan hiasan latar (0–1) */
+
+  /* Latar kiri-kanan di layar lebar (PC): warna dasar, lapisan di atas motif, bingkai kolom */
+  --sisi-warna: var(--gelap);
+  --sisi-lapis: rgba(31,42,68,.68);
+  --sisi-bingkai: 0 0 0 1px var(--aksen), 0 0 0 8px var(--gelap), 0 0 0 9px var(--aksen), 0 0 60px rgba(0,0,0,.45);
   --layar-kelopak: none;                 /* kelopak/daun yang berjatuhan */
 
   /* Tinggi & jarak tiap bagian undangan (Mempelai, Acara, Galeri, dst.).
@@ -648,22 +653,38 @@ img { max-width: 100%; display: block; }
 /* Template klasik di layar lebar (PC): batik kawung nila-emas di kiri-kanan,
    isi undangan di atas kolom kertas terang di tengah. Di HP tidak berubah.
    Atur lebar kolom di --kolom, ketebalan motif di angka .68 (1 = motif hilang). */
+/* Warna & motif sisi diatur token --sisi-* (bawaan = klasik), bisa ditimpa tiap
+   template. Template modern memakai foto sampul (lihat template-modern.css). */
 @media (min-width: 60rem) {
-  html[data-template="klasik"] { --kolom: 42rem; --layar-redup: 1; }
-  html[data-template="klasik"] .layar > .layar__gambar {
-    background:
-      linear-gradient(rgba(31,42,68,.68), rgba(31,42,68,.68)),
-      var(--motif) center / var(--motif-ukuran),
-      var(--gelap);
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) {
+    --kolom: 42rem;
   }
-  html[data-template="klasik"] .layar > .layar__gambar::after {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) .layar > .layar__gambar {
+    background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--motif) center / var(--motif-ukuran), var(--sisi-warna);
+  }
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) .layar > .layar__gambar::after {
     content: '';
     position: absolute; top: 0; bottom: 0; left: 50%;
     width: var(--kolom); translate: -50% 0;
     background: var(--latar);
-    box-shadow: 0 0 0 1px var(--aksen), 0 0 0 8px var(--gelap), 0 0 0 9px var(--aksen), 0 0 60px rgba(0,0,0,.45);
+    box-shadow: var(--sisi-bingkai);
   }
+  html[data-template="klasik"] { --layar-redup: 1; }
 }
+
+/* ---------- Susunan khas template klasik ----------
+   (template lain: di file template-<nama>.css masing-masing) */
+/* Semua acara dalam satu piagam berbingkai emas ganda */
+html[data-template="klasik"] .events {
+  gap: 0; background: var(--kartu);
+  border: 1px solid var(--aksen); outline: 1px solid var(--aksen); outline-offset: 4px;
+}
+html[data-template="klasik"] .event { background: none; border: 0; border-radius: 0; }
+html[data-template="klasik"] .event + .event::before {
+  content: ''; display: block; height: 34px; margin: -1.75rem 0 1.25rem;
+  background: var(--pemisah) center / contain no-repeat;
+}
+html[data-template="klasik"] .kalender__tgl.is-acara { border-radius: 50% 0; }   /* kelopak kawung */
 
 /* Isi undangan di atas latar diam */
 /* overflow-x: elemen yang bergeser dari samping saat animasi tidak boleh

@@ -8,6 +8,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Nunito+Sans:wght@400;600&display=swap');
 
 :root {
+  /* Sisi kiri-kanan di PC: zamrud bermotif bintang */
+  --sisi-lapis: rgba(14,59,49,.6);
+
   /* Warna */
   --gelap:  #0E3B31;  /* hijau zamrud tua: sampul & teks utama */
   --latar:  #F4F1E8;  /* putih gading: latar halaman */
@@ -73,3 +76,13 @@
 /* Lentera menggantung dari tepi atas, kubah menempel di tepi bawah */
 .layar > .layar__atas { background-position: top center; }
 .layar > .layar__bawah { background-position: bottom center; }
+
+/* ---------- Susunan khas: lengkung mihrab ---------- */
+.person__foto { width: min(30vw, 8rem, 14svh); aspect-ratio: 8 / 9; border-radius: 50% 50% 8px 8px / 40% 40% 8px 8px; }
+.event { padding: 2.4rem 1.25rem 1.4rem; border-radius: 50% 50% 14px 14px / 84px 84px 14px 14px; }
+.gallery button { border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px; }
+.countdown div {
+  padding: 1.1rem .25rem .7rem; border: 1px solid var(--aksen);
+  border-radius: 50% 50% 6px 6px / 26px 26px 6px 6px;
+}
+.countdown span { font-size: 2.4rem; }

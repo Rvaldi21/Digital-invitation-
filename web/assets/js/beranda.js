@@ -52,13 +52,35 @@
     img.style.background = tpl.color;   // warna template selama gambar dimuat
 
     const text = el('span', 'katalog__teks');
-    text.append(el('strong', null, tpl.label), el('small', null, tpl.description), el('span', 'katalog__coba', 'Coba lihat →'));
+    text.append(el('strong', null, tpl.label), el('small', null, tpl.description), el('span', 'katalog__coba', 'Buka contoh'));
     link.append(img, text);
 
     const li = el('li');
     li.append(link);
     katalog.append(li);
   }
+
+  // Kartu terakhir: bantuan memilih lewat WhatsApp (hanya bila nomor sudah diisi)
+  if (linkWa('x')) {
+    const bantu = el('a', 'katalog__item katalog__bantu js-wa');
+    bantu.href = '#paket';
+    bantu.dataset.pesan = 'umum';
+    bantu.append(ikon('wa'), el('strong', null, 'Masih bingung memilih?'),
+      el('small', null, 'Ceritakan konsep acara kalian, kami bantu carikan yang pas.'),
+      el('span', 'katalog__coba', 'Tanya lewat WhatsApp'));
+    const li = el('li');
+    li.append(bantu);
+    katalog.append(li);
+  }
+
+  // Nama yang ditulis di bagian pembuka langsung muncul di amplop
+  const namaTamu = document.getElementById('coba-nama');
+  const suratNama = document.getElementById('surat-nama');
+  const tulisNama = () => { suratNama.textContent = namaTamu.value.trim() || namaTamu.placeholder; };
+  namaTamu.addEventListener('input', tulisNama);
+  tulisNama();
+  // Kosong → pakai contoh nama supaya undangan tetap menyapa seseorang
+  namaTamu.form.addEventListener('submit', () => { if (!namaTamu.value.trim()) namaTamu.value = namaTamu.placeholder; });
 
   const jumlahTemplate = Object.keys(cfg.TEMPLATES).length;
   document.getElementById('jumlah-template').textContent = jumlahTemplate;

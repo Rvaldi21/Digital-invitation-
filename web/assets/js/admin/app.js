@@ -86,6 +86,7 @@
   }
 
   logoutBtn.addEventListener('click', async () => {
+    if (!await ui.bolehPindah()) return;
     await auth.logout();
     location.hash = '#/';
     render();
@@ -96,6 +97,19 @@
     render();
   });
   window.addEventListener('hashchange', render);
+
+  // Ada isian yang belum disimpan → tanya dulu sebelum pindah halaman/tab
+  document.addEventListener('click', async (e) => {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link || !ui.adaPerubahan()) return;
+    e.preventDefault();
+    if (!await ui.bolehPindah()) return;
+    if (link.hash === location.hash) render();   // tab yang sama: muat ulang isinya
+    else location.hash = link.hash;
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (ui.adaPerubahan()) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   window.Admin.app = { render };
   render();

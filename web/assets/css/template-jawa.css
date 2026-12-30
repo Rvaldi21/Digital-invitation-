@@ -8,6 +8,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Javanese&display=swap');
 
 :root {
+  /* Sisi kiri-kanan di PC: sogan bermotif parang */
+  --sisi-lapis: rgba(58,40,27,.62);
+
   /* Warna */
   --gelap:  #3A281B;  /* cokelat sogan tua: sampul & teks utama */
   --latar:  #F1E6D2;  /* krem gading: latar halaman */
@@ -70,3 +73,18 @@
 
 /* Garis emas ganda di atas kartu acara */
 .event { border-top: 4px double var(--aksen); }
+
+/* ---------- Susunan khas: kepala kartu parang & bingkai ganda ---------- */
+.event { overflow: hidden; padding-top: 0; border: 1px solid var(--aksen); }
+.event__title {
+  margin: 0 -1.25rem 1.25rem; padding: .85rem 1rem 1.6rem;
+  background: url("/assets/hiasan/jawa-parang.svg") center bottom / auto 14px repeat-x, var(--gelap);
+  color: #E3C27A;
+}
+/* Cerita: tanpa kartu, dipisah garis emas */
+.story { gap: 0; }
+.story__item { background: none; border-radius: 0; padding: 1rem 0 1.1rem .4rem; }
+.story__item + .story__item { border-top: 1px solid var(--garis); }
+.gallery button { padding: 4px; border: 1px solid var(--aksen); border-radius: 0; }
+.countdown { gap: 0; }
+.countdown div + div { border-left: 1px solid rgba(184,144,47,.55); }

@@ -28,13 +28,13 @@
       if (!slugEdited) {
         slug.value = ui.slugify(`${ui.callName(groomNick.value, groom.value)} ${ui.callName(brideNick.value, bride.value)}`);
       }
-      preview.textContent = ui.publicLink(slug.value || '…');
+      preview.textContent = ui.publicLink(slug.value || 'nama-mempelai');
     }
     [groom, bride, groomNick, brideNick].forEach((i) => i.addEventListener('input', sync));
     slug.addEventListener('input', () => {
       slugEdited = true;
       slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-');
-      preview.textContent = ui.publicLink(slug.value || '…');
+      preview.textContent = ui.publicLink(slug.value || 'nama-mempelai');
     });
     slug.addEventListener('change', () => { slug.value = ui.slugify(slug.value); sync(); });
 

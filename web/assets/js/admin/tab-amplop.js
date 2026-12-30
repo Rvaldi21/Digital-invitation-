@@ -43,7 +43,7 @@
         }
 
         const remove = has && el('button', { class: 'btn btn--ghost btn--danger-text', type: 'button' }, 'Buang QRIS');
-        if (remove) remove.addEventListener('click', () => { newQris = null; dropQris = true; drawQris(); });
+        if (remove) remove.addEventListener('click', () => { newQris = null; dropQris = true; ui.berubah(form); drawQris(); });
 
         const picker = ui.filePicker(has ? 'Ganti QRIS' : 'Pilih gambar QRIS', 'image/*', async ([file], label) => {
           label('Memproses…');
@@ -98,6 +98,7 @@
           newQris = null;
           dropQris = false;
           await drawQris();
+          ui.tersimpan(form);
           ui.toast('Amplop disimpan.');
         });
       });
@@ -113,6 +114,7 @@
         });
       });
 
+      ui.jaga(form);
       drawQris();
       return form;
     }

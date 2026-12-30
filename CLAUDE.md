@@ -182,9 +182,17 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       inisial di segel; saat dibuka surat berisi foto naik. Warna: `--amplop-*`, `--segel`.
     - Demo memakai ilustrasi pasangan sesuai gaya template (`demoPhotos()` di demo-data.js:
       umum / jawa / islami).
-  - **Klasik di PC** (≥ 60rem, 30 Des 2026, permintaan pemilik "jangan polos"): kiri-kanan
-    batik kawung nila-emas, isi di kolom kertas tengah (`--kolom`), lewat
-    `html[data-template="klasik"] .layar__gambar` di undangan.css. HP tidak berubah.
+  - **Latar PC** (≥ 60rem, 30 Des 2026, permintaan pemilik "jangan polos"): klasik, rustic,
+    islami, jawa, modern = isi di kolom tengah (`--kolom`), kiri-kanan motif template
+    (token `--sisi-warna`, `--sisi-lapis`, `--sisi-bingkai`; aturan bersama di undangan.css).
+    Modern dengan foto sampul: foto hitam-putih di kedua sisi. HP tidak berubah.
+  - **Susunan khas tiap template** (30 Des 2026; dulu semua sama, hanya beda warna). HTML tetap
+    sama, bedanya di CSS bagian "Susunan khas" (klasik di undangan.css, lainnya di file
+    masing-masing): klasik = acara dalam satu piagam berbingkai ganda; rustic = foto polaroid
+    miring + kartu dijahit; islami = lengkung mihrab; jawa = kepala kartu sogan + pita parang;
+    modern = majalah rata kiri, tanpa kotak, foto hitam-putih; taman = foto bentuk kelopak +
+    bunga di atas kartu; keraton tidak berubah. Miring memakai properti `rotate`, BUKAN
+    `transform` (transform dipakai animasi masuk).
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -337,6 +345,19 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       (7 template × HP 390 & 360, PC 1366, biasa & kurangi gerakan, tanpa foto, foto rusak,
       XSS, kalender & .ics) + 11 skenario admin (Supabase tiruan) + SQL 08 di Postgres lokal
       (database lama & baru) — lulus. Belum dicek dengan foto asli & di HP sungguhan.
+
+- [x] **UI/UX panel admin & beranda, susunan template** (30 Des 2026).
+      - Daftar undangan: gambar template, "45 hari lagi", saring status, acara terdekat di atas.
+      - Halaman edit: kartu Kelengkapan (8 bagian, tautan ke yang kosong) + titik emas di tab,
+        dihitung ulang lewat event `admin:data-berubah` (dikirim db.js); tab aktif digulir ke
+        tengah di HP; bilah Simpan menempel di tab Data; konfirmasi bila menerbitkan tanpa acara.
+      - Isian belum disimpan: `ui.jaga/berubah/tersimpan(form)` → pindah tab/keluar ditanya dulu.
+        Form baru di panel admin WAJIB memakai ini.
+      - Bagikan: tanda "Terkirim" per tamu (localStorage, hanya di browser itu), salin semua link.
+      - Beranda: "Coba tulis nama tamu" → nama muncul di amplop & di undangan contoh (template
+        taman); daftar 10 fitur tanpa kotak; katalog 4 kolom + kartu tanya WhatsApp.
+      - Diuji 281 skenario undangan + 11 + 34 skenario admin & beranda (Supabase tiruan) — lulus.
+        Belum dicek dengan akun & foto asli.
 
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.

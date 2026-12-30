@@ -36,6 +36,7 @@
   function templatePicker(inv, onChange) {
     const current = cfg.TEMPLATES[inv.template] ? inv.template : 'klasik';
     const chosenName = el('strong', {});
+    const chosenInfo = el('span', { class: 'muted' });
     const demoLink = el('a', { class: 'btn btn--ghost btn--sm', target: '_blank', rel: 'noopener' },
       'Lihat contoh lengkap');
     const previewLink = el('a', { class: 'btn btn--ghost btn--sm', target: '_blank', rel: 'noopener' },
@@ -43,6 +44,7 @@
 
     function select(key) {
       chosenName.textContent = cfg.TEMPLATES[key].label;
+      chosenInfo.textContent = ` ${cfg.TEMPLATES[key].description}`;
       demoLink.href = `/undangan/?u=demo&t=${encodeURIComponent(key)}&to=${encodeURIComponent('Tamu Undangan')}`;
       previewLink.href = `/undangan/?u=${encodeURIComponent(inv.slug)}&pratinjau=1&t=${encodeURIComponent(key)}`;
     }
@@ -77,11 +79,9 @@
     return {
       node: el('section', { class: 'card stack' },
         el('h2', { class: 'card-title' }, 'Template'),
-        el('p', { class: 'muted small' }, 'Pilih salah satu template (di HP: geser ke samping untuk melihat semua).'),
         list,
-        el('p', { class: 'small' }, 'Terpilih: ', chosenName),
+        el('p', { class: 'small' }, chosenName, chosenInfo),
         el('div', { class: 'actions' }, demoLink, previewLink),
-        el('small', { class: 'muted' }, 'Tekan Simpan di bawah untuk memakai template terpilih.'),
       ),
       value: () => list.querySelector('input:checked').value,
     };
@@ -120,7 +120,12 @@
       el('option', { value: 'published' }, 'Terbit (bisa dibuka tamu)'),
       el('option', { value: 'archived' }, 'Arsip (ditutup)'),
     );
-    const save = el('button', { class: 'btn btn--block', type: 'submit' }, 'Simpan');
+    const save = el('button', { class: 'btn', type: 'submit' }, 'Simpan');
+    // Bilah simpan menempel di bawah layar, jadi tidak perlu menggulir sampai ujung
+    const saveBar = el('div', { class: 'simpan-bar' },
+      el('p', { class: 'simpan-bar__ket small' }, 'Ada perubahan yang belum disimpan.'),
+      save,
+    );
 
     // Teks pembuka bawaan bisa berbeda per template (mis. salam di template Islami)
     const openingFor = (key) => ((cfg.TEMPLATES[key] || {}).TEXT || {}).openingDefault || cfg.TEXT.openingDefault;
@@ -151,8 +156,9 @@
         field('Link undangan', slug, 'Jika diubah, link lama yang sudah dibagikan tidak bisa dibuka lagi.'),
         field('Status', status),
       ),
-      save,
+      saveBar,
     );
+    ui.jaga(form);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -182,6 +188,7 @@
       }
       await ui.busy(save, 'Menyimpan…', async () => {
         await db.update('invitations', inv.id, row);
+        ui.tersimpan(form);
         ui.toast('Data disimpan.');
         window.Admin.app.render();
       });

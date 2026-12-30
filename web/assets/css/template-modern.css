@@ -8,6 +8,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;600&display=swap');
 
 :root {
+  /* Sisi kiri-kanan di PC: hitam; bila ada foto sampul, foto itu yang tampil */
+  --sisi-warna: #161616;
+  --sisi-lapis: transparent;
+  --sisi-bingkai: none;
+
   /* Warna */
   --gelap:  #111111;  /* hitam: teks utama & bagian gelap */
   --latar:  #FFFFFF;  /* putih: latar halaman & sampul */
@@ -96,3 +101,39 @@
 /* Foto mempelai hitam-putih, garis tipis */
 .person__foto { filter: grayscale(1); box-shadow: 0 0 0 1px var(--gelap); }
 .kalender__tgl.is-acara { border-radius: 0; }
+
+/* ---------- Susunan khas: halaman majalah, rata kiri ---------- */
+.section:not(.section--dark):not(.section--hero):not(.section--ayat) { text-align: left; }
+.section:not(.section--dark):not(.section--hero)::before { display: none; }
+.section:not(.section--dark) .section__title { font-size: 2.1rem; letter-spacing: .06em; }
+.section__lead, .intro__text { margin-left: 0; margin-right: 0; }
+
+/* Mempelai berdampingan dengan foto tegak */
+.intro--foto .couple { grid-template-columns: 1fr 1fr; gap: 1rem; }
+.intro--foto .couple__amp { display: none; }
+.person { justify-items: start; align-content: start; }
+.person__foto { width: 100%; aspect-ratio: 3 / 4; box-shadow: none; }
+.intro--foto .person__name { font-size: 1.6rem; overflow-wrap: anywhere; }
+
+/* Acara, cerita & amplop: tanpa kotak, dipisah garis */
+.events, .gifts, .story { gap: 0; }
+.event, .gift, .story__item { background: none; border: 0; border-top: 1px solid var(--gelap); padding: 1.35rem 0 1.5rem; }
+.event__title { font-size: 1.5rem; letter-spacing: .04em; text-transform: none; }
+.gift { justify-items: start; }
+.story { padding-left: 0; }
+.story::before, .story__item::before { display: none; }
+
+/* Galeri rapat sampai tepi layar, hitam-putih (berwarna saat dibuka) */
+.gallery { gap: 3px; margin: 0 -1.5rem; }
+.gallery img { filter: grayscale(1); }
+.messages__title { text-align: left; }
+
+/* PC: foto sampul hitam-putih di kiri & kanan kolom */
+@media (min-width: 60rem) {
+  html.foto-sampul .layar > .layar__atas, html.foto-sampul .layar > .layar__bawah {
+    inset: 0 auto 0 0; width: calc(50% - var(--kolom) / 2); height: auto; opacity: 1;
+    background: linear-gradient(rgba(17,17,17,.3), rgba(17,17,17,.3)), var(--foto-sampul) center / cover no-repeat;
+    filter: grayscale(1);
+  }
+  html.foto-sampul .layar > .layar__bawah { inset: 0 0 0 auto; }
+}

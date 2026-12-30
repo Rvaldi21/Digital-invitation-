@@ -92,6 +92,26 @@
     });
   }
 
+  // ---------- Perubahan yang belum disimpan ----------
+  // jaga(form)      : tandai form begitu isinya diubah
+  // berubah(form)   : tandai manual (mis. urutan diganti, gambar dipilih)
+  // tersimpan(form) : hapus tanda setelah berhasil disimpan
+  // Selama ada tanda, pindah halaman akan ditanya dulu (lihat app.js).
+
+  function berubah(node) { node.classList.add('is-berubah'); }
+  function tersimpan(node) { node.classList.remove('is-berubah'); }
+  function jaga(node) {
+    node.addEventListener('input', () => berubah(node));
+    return node;
+  }
+  function adaPerubahan() { return !!document.querySelector('#app .is-berubah'); }
+  async function bolehPindah() {
+    return !adaPerubahan() || confirmBox(
+      'Ada perubahan yang belum disimpan. Kalau dilanjutkan, perubahan itu hilang.',
+      { okLabel: 'Buang perubahan' },
+    );
+  }
+
   // Menjalankan tugas sambil menonaktifkan tombol. Error tampil sebagai toast.
   async function busy(button, label, task) {
     const old = button.textContent;
@@ -228,8 +248,16 @@
     return new Date(ms).toISOString();
   }
 
+  // Berapa hari lagi menuju tanggal itu, dihitung per tanggal kalender di zona
+  // TIMEZONE (0 = hari ini, minus = sudah lewat)
+  function daysUntil(iso) {
+    const day = (ms) => Math.floor((ms + zoneOffset(ms)) / 864e5);
+    return day(new Date(iso).getTime()) - day(Date.now());
+  }
+
   window.Admin.ui = {
     el, field, checkbox, statusBadge,
+    jaga, berubah, tersimpan, adaPerubahan, bolehPindah, daysUntil,
     toast, confirmBox, busy, filePicker, copyText,
     orNull, firstName, callName, slugify, isValidSlug, kb, uniqueName, publicLink,
     fmtDate: (iso) => fmtDate.format(new Date(iso)),

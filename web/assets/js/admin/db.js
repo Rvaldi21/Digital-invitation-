@@ -58,6 +58,9 @@
   const eqId = (id) => `id=eq.${encodeURIComponent(id)}`;
   const returning = { ...JSON_TYPE, Prefer: 'return=representation' };
 
+  // Kabari halaman bahwa isi database berubah (mis. untuk memperbarui kelengkapan)
+  const notify = () => window.dispatchEvent(new Event('admin:data-berubah'));
+
   // ---------- Tabel ----------
 
   function select(table, query) {
@@ -68,6 +71,7 @@
     const rows = await request(`/rest/v1/${table}`, {
       method: 'POST', headers: returning, body: JSON.stringify(row),
     });
+    notify();
     return rows[0];
   }
 
@@ -76,11 +80,14 @@
       method: 'PATCH', headers: returning, body: JSON.stringify(patch),
     });
     if (!rows || !rows.length) throw new Error('Data tidak ditemukan atau akun ini tidak punya izin.');
+    notify();
     return rows[0];
   }
 
-  function remove(table, id) {
-    return request(`/rest/v1/${table}?${eqId(id)}`, { method: 'DELETE' });
+  async function remove(table, id) {
+    const res = await request(`/rest/v1/${table}?${eqId(id)}`, { method: 'DELETE' });
+    notify();
+    return res;
   }
 
   // ---------- File (Storage) ----------

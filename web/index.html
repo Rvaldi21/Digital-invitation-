@@ -28,6 +28,8 @@
     <symbol id="ikon-peta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
     <symbol id="ikon-jam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 2.5h5"/></g></symbol>
     <symbol id="ikon-rsvp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8.5 10.5h7M8.5 13h4" stroke-linecap="round"/></g></symbol>
+    <symbol id="ikon-kalender" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4m-6 8 2 2 3.5-3.5"/></g></symbol>
+    <symbol id="ikon-hati" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></symbol>
     <symbol id="ikon-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></g></symbol>
     <symbol id="ikon-musik" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g></symbol>
     <symbol id="ikon-amplop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></g></symbol>
@@ -54,31 +56,43 @@
     <!-- ===== Pembuka ===== -->
     <section class="hero">
       <div class="hero__teks">
-        <p class="label label--terang">Undangan pernikahan digital</p>
         <h1 class="hero__judul">Kabar bahagia,<br><em>sampai di genggaman</em> tamu Anda.</h1>
         <p class="hero__lead">Undangan online yang cantik dan mudah dibagikan lewat WhatsApp.
           Setiap tamu mendapat link dengan namanya sendiri.</p>
-        <div class="hero__aksi">
-          <a class="tombol tombol--emas" href="#paket">Lihat paket &amp; harga</a>
-          <a class="tombol tombol--garis" href="#template">Lihat contoh</a>
-        </div>
-        <p class="hero__harga">Mulai <strong id="harga-mulai">Rp49 ribu</strong> · jadi 1–2 hari</p>
+        <!-- Coba langsung: nama yang ditulis muncul di amplop, lalu di undangan contoh -->
+        <form class="coba" action="/undangan/" method="get">
+          <input type="hidden" name="u" value="demo">
+          <input type="hidden" name="t" value="taman">
+          <label for="coba-nama">Coba tulis nama tamu</label>
+          <div class="coba__baris">
+            <input id="coba-nama" name="to" type="text" maxlength="40" autocomplete="off" placeholder="Bapak Budi &amp; keluarga">
+            <button class="tombol tombol--emas" type="submit">Buka undangannya</button>
+          </div>
+        </form>
+        <p class="hero__harga">Mulai <strong id="harga-mulai">Rp49 ribu</strong>, jadi dalam 1–2 hari. <a href="#paket">Lihat paket</a></p>
       </div>
       <div class="hero__hp" aria-hidden="true">
-        <div class="hp hp--belakang"><img src="/assets/contoh-template/jawa.jpg" alt="" width="390" height="844"></div>
-        <div class="hp hp--depan"><img src="/assets/contoh-template/klasik.jpg" alt="" width="390" height="844"></div>
+        <div class="hp hp--belakang"><img src="/assets/contoh-template/taman.jpg" alt="" width="390" height="844"></div>
+        <div class="hp hp--depan"><img src="/assets/contoh-template/keraton.jpg" alt="" width="390" height="844"></div>
+        <div class="surat">
+          <span class="surat__lidah"></span>
+          <span class="surat__segel"><svg><use href="#ikon-logo"/></svg></span>
+          <p class="surat__kepada">Kepada Yth.</p>
+          <p id="surat-nama" class="surat__nama">Bapak Budi &amp; keluarga</p>
+        </div>
       </div>
     </section>
 
     <!-- ===== Fitur ===== -->
-    <section class="bagian" id="fitur">
-      <p class="label">Isi undangan</p>
+    <section class="bagian bagian--dua" id="fitur">
       <h2 class="bagian__judul">Semua yang tamu butuhkan, dalam satu link</h2>
       <ul class="fitur">
         <li><svg aria-hidden="true"><use href="#ikon-tamu"/></svg><strong>Nama tamu</strong><span>Setiap link menyapa tamu dengan namanya.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-peta"/></svg><strong>Lokasi acara</strong><span>Akad &amp; resepsi, langsung buka Google Maps.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-jam"/></svg><strong>Hitung mundur</strong><span>Tamu tahu berapa hari lagi menuju hari-H.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-rsvp"/></svg><strong>RSVP &amp; ucapan</strong><span>Tamu konfirmasi hadir dan menulis doa.</span></li>
+        <li><svg aria-hidden="true"><use href="#ikon-kalender"/></svg><strong>Simpan tanggal</strong><span>Tamu menyimpan acara ke kalender HP-nya.</span></li>
+        <li><svg aria-hidden="true"><use href="#ikon-hati"/></svg><strong>Kisah kalian</strong><span>Cerita dari awal bertemu, dengan foto mempelai.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-foto"/></svg><strong>Galeri foto</strong><span>Foto prewedding tampil rapi dan ringan.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-musik"/></svg><strong>Musik latar</strong><span>Lagu pilihan Anda saat undangan dibuka.</span></li>
         <li><svg aria-hidden="true"><use href="#ikon-amplop"/></svg><strong>Amplop digital</strong><span>Nomor rekening &amp; QRIS, tinggal salin.</span></li>
@@ -88,15 +102,13 @@
 
     <!-- ===== Template ===== -->
     <section class="bagian bagian--krem" id="template">
-      <p class="label"><span id="jumlah-template">6</span> pilihan template</p>
-      <h2 class="bagian__judul">Pilih gaya yang paling <em>"kalian"</em></h2>
-      <p class="bagian__lead">Tekan salah satu untuk mencoba undangan contohnya langsung.</p>
+      <h2 class="bagian__judul"><span id="jumlah-template">7</span> template, pilih yang paling cocok</h2>
+      <p class="bagian__lead">Tekan salah satu untuk membuka undangan contohnya.</p>
       <ul id="katalog" class="katalog"></ul>
     </section>
 
     <!-- ===== Paket ===== -->
     <section class="bagian" id="paket">
-      <p class="label">Paket &amp; harga</p>
       <h2 class="bagian__judul">Harga jelas, tanpa biaya tersembunyi</h2>
       <p class="bagian__lead">Semua paket bebas pilih template dan tanpa batas jumlah tamu.</p>
       <div id="daftar-paket" class="paket"></div>
@@ -104,8 +116,7 @@
 
     <!-- ===== Cara pesan ===== -->
     <section class="bagian bagian--krem" id="cara">
-      <p class="label">Cara pesan</p>
-      <h2 class="bagian__judul">Empat langkah, tanpa ribet</h2>
+      <h2 class="bagian__judul">Cara pesan</h2>
       <ol class="langkah">
         <li><strong>Pilih paket &amp; template</strong><span>Lalu hubungi kami lewat WhatsApp.</span></li>
         <li><strong>Kirim data</strong><span>Nama, tanggal, lokasi, dan foto. Cukup lewat chat.</span></li>
@@ -116,7 +127,6 @@
 
     <!-- ===== Tanya jawab ===== -->
     <section class="bagian" id="tanya">
-      <p class="label">Tanya jawab</p>
       <h2 class="bagian__judul">Yang sering ditanyakan</h2>
       <div id="faq" class="faq"></div>
     </section>
