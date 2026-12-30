@@ -38,6 +38,9 @@ window.APP_CONFIG = {
     sonOf: 'Putra dari',
     daughterOf: 'Putri dari',
     countdownTitle: 'Menuju hari bahagia',
+    calendarSave: 'Simpan ke Google Calendar',
+    calendarFile: 'Unduh untuk kalender iPhone atau Outlook',
+    calendarEvent: 'Pernikahan',      // judul di kalender tamu: "Pernikahan Raka & Nadia"
     eventsTitle: 'Waktu dan tempat',
     openMaps: 'Buka peta',
     storyTitle: 'Kisah kami',
@@ -72,6 +75,8 @@ window.APP_CONFIG = {
   //   TEXT         (opsional) mengganti teks bawaan di atas khusus template ini
   //   QUOTE        (opsional) kutipan di bagian pembuka
   //   SCRIPT       (opsional) tulisan khas di sampul: kaligrafi Arab / aksara Jawa
+  //   SLIDE_SAMPUL (opsional) true = foto sampul memenuhi layar & bergantian dengan foto galeri
+  //   AMPLOP       (opsional) true = sampul berupa amplop yang terbuka
   // Gambar contoh untuk panel admin & beranda: assets/contoh-template/<nama>.jpg
   // -------------------------------------------------------------------
   TEMPLATES: {
@@ -82,8 +87,9 @@ window.APP_CONFIG = {
     },
     rustic: {
       label: 'Rustic',
-      description: 'Krem & cokelat hangat, buket mawar dan daun kering di sudut.',
+      description: 'Krem & cokelat hangat, sampul amplop bersegel lilin, buket mawar.',
       color: '#F4ECE1',
+      AMPLOP: true,
       TEXT: { coverLead: 'The Wedding of' },
     },
     islami: {
@@ -125,20 +131,23 @@ window.APP_CONFIG = {
     },
     modern: {
       label: 'Modern minimalis',
-      description: 'Putih & hitam, monogram inisial, bingkai garis tipis.',
+      description: 'Putih & hitam, foto sampul hitam-putih yang berganti, garis tipis.',
       color: '#FFFFFF',
+      SLIDE_SAMPUL: true,
       TEXT: { coverLead: 'We are getting married' },
     },
     taman: {
       label: 'Taman bunga',
-      description: 'Biru kabut & krem, bunga cat air, gapura taman, kelopak berjatuhan.',
+      description: 'Biru kabut & krem, sampul amplop, bunga cat air, kelopak berjatuhan.',
       color: '#F4F1EA',
+      AMPLOP: true,
       TEXT: { coverLead: 'The Wedding of' },
     },
     keraton: {
       label: 'Keraton (Jawa mewah)',
       description: 'Hitam & emas, foto sampul penuh, bingkai gapura bercahaya, melati emas, gunungan.',
       color: '#0B0907',
+      SLIDE_SAMPUL: true,
       TEXT: {
         coverLead: 'The Wedding of',
         countdownTitle: 'Save the Date',
@@ -167,6 +176,11 @@ window.APP_CONFIG = {
   GULIR: 'per-layar',
   GULIR_LAMA: 800,   // lama animasi pindah bagian, dalam milidetik (1000 = 1 detik)
 
+  // Foto sampul yang bergantian (template dengan SLIDE_SAMPUL: true).
+  // Foto pertama = foto sampul, berikutnya foto galeri paling depan.
+  SLIDE_JUMLAH: 4,     // jumlah foto; makin banyak makin boros kuota. 1 = tidak berganti
+  SLIDE_JEDA: 4500,    // lama tiap foto, dalam milidetik
+
   // Menu bawah (tombol Awal, Mempelai, Acara, Galeri, Ucapan) yang mengambang
   // di bawah layar undangan. true = tampil, false = disembunyikan
   MENU_BAWAH: false,
@@ -183,6 +197,8 @@ window.APP_CONFIG = {
     // Foto dikompres otomatis ke WebP sebelum di-upload (hemat kuota Supabase)
     PHOTO_MAX_SIZE: 1600,   // sisi terpanjang foto, dalam piksel
     PHOTO_TARGET_KB: 200,   // target ukuran tiap foto
+    PERSON_PHOTO_MAX_SIZE: 700,   // foto tiap mempelai tampil kecil, jadi cukup kecil
+    PERSON_PHOTO_TARGET_KB: 80,
     QRIS_MAX_SIZE: 1200,    // QRIS jangan terlalu kecil supaya tetap bisa dipindai
     MUSIC_MAX_MB: 5,        // samakan dengan batas di 04_storage.sql
 

@@ -168,6 +168,20 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     bersamaan, layar pertama tidak bergerak.
     `#main` diberi `overflow-x: clip` — WAJIB: tanpa itu elemen yang masuk dari
     samping membuat halaman melebar di HP & menu bawah terdorong keluar layar.
+  - **Pembaruan UI/UX** (30 Des 2026, ide dari repo GitHub berlisensi MIT, kode & gambar
+    buatan sendiri):
+    - Foto tiap mempelai di layar Mempelai (`.person__foto`, bentuk: token
+      `--mempelai-sudut`); kosong → nama saja. Diisi di tab Foto & musik (kompres ±80 KB).
+    - Layar hitung mundur: kalender bulan acara (token `--tanda`, `--tanda-teks`), tombol
+      Google Calendar, dan file .ics (iPhone/Outlook). Nama tamu tidak ikut di link kalender.
+    - `TEMPLATES.<nama>.SLIDE_SAMPUL` (keraton, modern): foto sampul memenuhi layar &
+      bergantian dengan foto galeri paling depan (`SLIDE_JUMLAH`, `SLIDE_JEDA`); berhenti
+      saat undangan dibuka. Lapisan & filter foto: `--slide-lapis`, `--slide-saring`.
+      Modern + foto sampul = foto hitam-putih, tulisan rata kiri bawah.
+    - `TEMPLATES.<nama>.AMPLOP` (rustic, taman): sampul amplop, nama tamu di muka amplop,
+      inisial di segel; saat dibuka surat berisi foto naik. Warna: `--amplop-*`, `--segel`.
+    - Demo memakai ilustrasi pasangan sesuai gaya template (`demoPhotos()` di demo-data.js:
+      umum / jawa / islami).
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -190,6 +204,10 @@ supabase/06_cerita_foto_penutup.sql  tambahan: kolom love_story + closing_photo_
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
+supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
+                               get_invitation diperbarui (01 & 03 juga sudah memuatnya)
+alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
+alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
 web/assets/js/api.js           penghubung Supabase
@@ -234,7 +252,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 
 ---
 
-## 6. Status (terakhir diperbarui: 7 Nov 2026)
+## 6. Status (terakhir diperbarui: 30 Des 2026)
 
 **Selesai**
 - [x] Skema database + keamanan; diuji 45 skenario akses di Postgres lokal (semua lulus)
@@ -308,11 +326,17 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       = `display: contents` → tetap satu tumpukan, tab tetap menempel di atas. Dicek di
       1366px & 375px (data tiruan).
 
+- [x] **SQL 06 & 07 sudah dijalankan di Supabase pemilik** (30 Des 2026). Dicek lewat
+      SQL Editor: 4 kolom baru ada, `get_invitation` sudah versi terbaru.
+
+- [x] **Pembaruan UI/UX 5 hal** (30 Des 2026; rincian di bagian 4). Diuji 281 skenario undangan
+      (7 template × HP 390 & 360, PC 1366, biasa & kurangi gerakan, tanpa foto, foto rusak,
+      XSS, kalender & .ics) + 11 skenario admin (Supabase tiruan) + SQL 08 di Postgres lokal
+      (database lama & baru) — lulus. Belum dicek dengan foto asli & di HP sungguhan.
+
 **Belum / sedang dikerjakan**
-- [ ] **Pemilik menjalankan `supabase/07_nama_panggilan.sql` di Supabase** (tanpa ini
-      isian nama panggilan tidak muncul di panel admin).
-- [ ] **Pemilik menjalankan `supabase/06_cerita_foto_penutup.sql` di Supabase** (wajib,
-      tanpa ini tab Cerita & Foto penutup hanya menampilkan petunjuk).
+- [ ] **Pemilik menjalankan `supabase/08_foto_mempelai.sql` di Supabase** (tanpa ini kartu
+      Foto mempelai hanya menampilkan petunjuk; undangan lain tetap normal).
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 

@@ -112,7 +112,9 @@
       document.documentElement.style.setProperty('--foto-sampul', `url("${API.mediaUrl(inv.cover_photo_path)}")`);
       document.documentElement.classList.add('foto-sampul');
       $('cover').classList.add('cover--foto');
+      if (tpl.SLIDE_SAMPUL) setupSlides(inv);
     }
+    if (tpl.AMPLOP) setupEnvelope(inv);
     setText('cover-lead', T.coverLead);
     setText('cover-monogram',
       `${groomCall(inv).charAt(0)}${brideCall(inv).charAt(0)}`.toUpperCase());
@@ -121,8 +123,67 @@
     setText('cover-date', inv.events.length ? fmtDate.format(new Date(inv.events[0].starts_at)) : '');
     setText('cover-greeting', T.coverGreeting);
     setText('cover-guest', guestName || T.coverDefaultGuest);
+    $('cover-guest').classList.toggle('is-panjang', guestName.length > 32);   // nama panjang → huruf kecil
     setText('open-btn', T.coverOpen);
     document.title = `${groomCall(inv)} & ${brideCall(inv)} | Undangan Pernikahan`;
+  }
+
+  // Foto sampul memenuhi layar, bergantian dengan foto galeri paling depan
+  // (template dengan SLIDE_SAMPUL). Foto berikutnya baru diunduh setelah foto
+  // pertama tampil; foto yang gagal dimuat dilewati. Berhenti saat sampul dibuka.
+  let stopSlides = () => {};
+  function setupSlides(inv) {
+    const box = $('slide');
+    const max = Math.max(1, Number(cfg.SLIDE_JUMLAH) || 1);
+    const urls = [...new Set([inv.cover_photo_path, ...inv.photos.map((p) => p.storage_path)])]
+      .slice(0, max).map((path) => API.mediaUrl(path));
+    const slides = [];
+    let stopped = false, now = 0, timer = null;
+
+    const load = (url) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const node = el('span', { class: 'slide__foto' });
+        node.style.setProperty('--foto', `url("${url}")`);
+        if (!slides.length) node.classList.add('is-tampil');
+        slides.push(node);
+        box.append(node);
+        resolve();
+      };
+      img.onerror = resolve;
+      img.src = url;
+    });
+
+    (async () => {
+      for (const url of urls) {
+        if (stopped) return;
+        await load(url);
+      }
+      if (stopped || slides.length < 2) return;
+      timer = setInterval(() => {
+        slides[now].classList.remove('is-tampil');
+        now = (now + 1) % slides.length;
+        slides[now].classList.add('is-tampil');
+      }, Number(cfg.SLIDE_JEDA) || 4500);
+    })();
+
+    box.hidden = false;
+    $('cover').classList.add('cover--slide');
+    stopSlides = () => { stopped = true; clearInterval(timer); };
+  }
+
+  // Sampul amplop (template dengan AMPLOP): nama tamu di muka amplop, inisial di segel
+  function setupEnvelope(inv) {
+    const foto = inv.cover_photo_path || inv.closing_photo_path;
+    if (foto) {
+      $('amplop-foto').src = API.mediaUrl(foto);
+      $('amplop-foto').hidden = false;
+    }
+    setText('amplop-nama', `${groomCall(inv)} & ${brideCall(inv)}`);
+    setText('amplop-segel', `${groomCall(inv).charAt(0)}${brideCall(inv).charAt(0)}`.toUpperCase());
+    $('amplop').append(document.querySelector('.cover__guest'));
+    $('amplop').hidden = false;
+    $('cover').classList.add('cover--amplop');
   }
 
   // Layar pertama setelah sampul dibuka: foto, nama, tanggal
@@ -154,6 +215,16 @@
     setText('bride-name', inv.bride_name);
     setText('groom-parents', inv.groom_parents ? `${T.sonOf} ${inv.groom_parents}` : '');
     setText('bride-parents', inv.bride_parents ? `${T.daughterOf} ${inv.bride_parents}` : '');
+    for (const who of ['groom', 'bride']) {
+      const path = inv[`${who}_photo_path`];
+      if (!path) continue;
+      const img = $(`${who}-photo`);
+      img.addEventListener('error', () => { img.hidden = true; });
+      img.src = API.mediaUrl(path);
+      img.alt = `Foto ${inv[`${who}_name`]}`;
+      img.hidden = false;
+      $('s-mempelai').classList.add('intro--foto');
+    }
     if (inv.closing_photo_path) {
       const img = $('closing-photo');
       img.src = API.mediaUrl(inv.closing_photo_path);
@@ -166,6 +237,91 @@
     setText('closing-names', `${groomCall(inv)} & ${brideCall(inv)}`);
   }
 
+  // Tanggal kalender (tahun, bulan, hari) menurut zona waktu undangan
+  function localDay(iso) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      year: 'numeric', month: 'numeric', day: 'numeric', timeZone: cfg.TIMEZONE,
+    }).formatToParts(new Date(iso));
+    const get = (type) => Number(parts.find((p) => p.type === type).value);
+    return { y: get('year'), m: get('month'), d: get('day') };
+  }
+
+  // Kalender bulan acara pertama; semua tanggal acara di bulan itu ditandai
+  function renderCalendar(inv) {
+    const { y, m } = localDay(inv.events[0].starts_at);
+    const marked = new Set(inv.events.map((ev) => localDay(ev.starts_at))
+      .filter((t) => t.y === y && t.m === m).map((t) => t.d));
+    const box = $('kalender');
+    for (const name of ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']) {
+      box.append(el('span', { class: 'kalender__hari' }, name));
+    }
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= total; d++) {
+      const cell = el('span', { class: marked.has(d) ? 'kalender__tgl is-acara' : 'kalender__tgl' }, d);
+      if (d === 1) cell.style.gridColumnStart = first + 1;
+      box.append(cell);
+    }
+    box.setAttribute('aria-label', `Kalender, tanggal acara: ${[...marked].join(', ')}`);
+  }
+
+  // Tombol simpan acara: Google Calendar (satu catatan berisi semua acara)
+  // dan file .ics untuk iPhone/Outlook (satu catatan per acara)
+  function renderSaveDate(inv) {
+    const HOUR = 3600e3;
+    const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const startOf = (ev) => new Date(ev.starts_at).getTime();
+    const endOf = (ev) => (ev.ends_at ? new Date(ev.ends_at).getTime() : startOf(ev) + 2 * HOUR);
+    const place = (ev) => [ev.venue_name, ev.address].filter(Boolean).join(', ');
+    const title = `${T.calendarEvent} ${groomCall(inv)} & ${brideCall(inv)}`;
+    const link = `${location.origin}${location.pathname}?u=${encodeURIComponent(slug)}`;
+
+    const first = inv.events[0];
+    const dayKey = (ev) => Object.values(localDay(ev.starts_at)).join('-');
+    const sameDay = inv.events.filter((ev) => dayKey(ev) === dayKey(first));
+    const details = inv.events.map((ev) =>
+      [ev.title, `${fmtDate.format(new Date(ev.starts_at))}, ${timeRange(ev)}`, place(ev)].filter(Boolean).join('\n'));
+    const google = new URL('https://calendar.google.com/calendar/render');
+    google.search = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${stamp(startOf(first))}/${stamp(Math.max(...sameDay.map(endOf)))}`,
+      location: place(first),
+      details: [...details, link].join('\n\n'),
+    });
+    $('simpan-google').href = google.href;
+    setText('simpan-google', T.calendarSave);
+    setText('simpan-ics', T.calendarFile);
+
+    // Aturan file .ics: tanda khusus diberi "\\", baris dipotong maksimal 75 byte
+    const esc = (text) => String(text).replace(/\r/g, '').replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
+    const fold = (line) => {
+      const out = [];
+      let part = '', size = 0;
+      for (const ch of line) {
+        const n = new TextEncoder().encode(ch).length;
+        if (size + n > 73) { out.push(part); part = ''; size = 0; }
+        part += ch; size += n;
+      }
+      return [...out, part].join('\r\n ');
+    };
+    $('simpan-ics').addEventListener('click', () => {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Njagong//Undangan//ID', 'CALSCALE:GREGORIAN'];
+      inv.events.forEach((ev, i) => lines.push(
+        'BEGIN:VEVENT', `UID:${slug}-${i}@njagong`, `DTSTAMP:${stamp(Date.now())}`,
+        `DTSTART:${stamp(startOf(ev))}`, `DTEND:${stamp(endOf(ev))}`,
+        `SUMMARY:${esc(`${ev.title}: ${title}`)}`, `LOCATION:${esc(place(ev))}`, `DESCRIPTION:${esc(link)}`,
+        'END:VEVENT'));
+      lines.push('END:VCALENDAR');
+      const url = URL.createObjectURL(new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar' }));
+      const a = el('a', { href: url, download: `undangan-${slug}.ics` });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+  }
+
   function renderCountdown(inv) {
     if (!inv.events.length) return;
     const target = new Date(inv.events[0].starts_at).getTime();
@@ -174,6 +330,8 @@
     $('countdown-section').hidden = false;
     setText('countdown-title', T.countdownTitle);
     setText('countdown-date', fmtDate.format(new Date(target)));
+    renderCalendar(inv);
+    renderSaveDate(inv);
 
     const pad = (n) => String(n).padStart(2, '0');
     function tick() {
@@ -565,6 +723,7 @@
     inv.messages = inv.messages || [];
 
     const templateKey = chooseTemplate(inv);
+    if (API.isDemoMode(slug)) window.demoPhotos(inv, templateKey);
     await loadTemplate(templateKey);
 
     renderCover(inv, cfg.TEMPLATES[templateKey]);
@@ -601,16 +760,26 @@
     setupNav();
     const animated = prepareAnimations();
 
-    $('open-btn').addEventListener('click', () => {
+    const openCover = () => {
+      stopSlides();
       $('cover').classList.add('is-open');
       document.body.classList.remove('is-locked');
       document.documentElement.classList.add('is-snap');
       if (cfg.MENU_BAWAH) $('navigasi').hidden = false;
       if (animated) startAnimations();   // dimulai sekarang, supaya animasi layar pertama terlihat
-      if (audio) audio.play().catch(() => { /* browser menolak autoplay: biarkan */ });
       setTimeout(() => { $('cover').hidden = true; }, 950);
       $('main').focus?.();
-    });
+    };
+
+    $('open-btn').addEventListener('click', () => {
+      $('open-btn').disabled = true;
+      // Musik harus dimulai langsung saat tombol ditekan, kalau tidak browser menolak
+      if (audio) audio.play().catch(() => { /* browser menolak autoplay: biarkan */ });
+      if (!$('cover').classList.contains('cover--amplop')) { openCover(); return; }
+      // Amplop dibuka dulu (gerakannya di undangan.css), baru sampul bergeser
+      $('cover').classList.add('is-dibuka');
+      setTimeout(openCover, reduceMotion ? 900 : 2000);
+    }, { once: true });
   }
 
   start();

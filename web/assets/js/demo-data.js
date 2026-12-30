@@ -10,6 +10,18 @@
   d.setDate(d.getDate() + 45);
   const ymd = d.toISOString().slice(0, 10);
 
+  // Ilustrasi pasangan (dibuat alat/gambar-pasangan.js) sesuai gaya template
+  const GAYA = { jawa: 'jawa', keraton: 'jawa', islami: 'islami' };   // lainnya: umum
+  window.demoPhotos = function (inv, template) {
+    const f = (nama) => `/assets/demo/${GAYA[template] || 'umum'}-${nama}.svg`;
+    inv.cover_photo_path = f('pasangan-1');
+    inv.closing_photo_path = f('pasangan-2');
+    inv.groom_photo_path = f('pria');
+    inv.bride_photo_path = f('wanita');
+    inv.photos = [f('pasangan-3'), f('pasangan-2'), f('buket'), '/assets/demo/cincin.svg', f('pasangan-1')]
+      .map((storage_path) => ({ storage_path, caption: null }));
+  };
+
   window.DEMO_INVITATION = {
     slug: 'demo',
     template: 'klasik',
@@ -23,7 +35,9 @@
     cover_photo_path: null,
     music_path: null,
     rsvp_enabled: true,
-    closing_photo_path: '/assets/demo/foto-3.svg',
+    closing_photo_path: null,
+    groom_photo_path: null,     // foto demo diisi demoPhotos() di atas
+    bride_photo_path: null,
     love_story: [
       {
         date: 'Maret 2021',
@@ -59,13 +73,7 @@
         maps_url: 'https://maps.google.com/?q=Bandung',
       },
     ],
-    photos: [
-      { storage_path: '/assets/demo/foto-1.svg', caption: null },
-      { storage_path: '/assets/demo/foto-2.svg', caption: null },
-      { storage_path: '/assets/demo/foto-3.svg', caption: null },
-      { storage_path: '/assets/demo/foto-4.svg', caption: null },
-      { storage_path: '/assets/demo/foto-2.svg', caption: null },
-    ],
+    photos: [],
     gifts: [
       { bank_name: 'BCA', account_holder: 'Raka Pradipta', account_number: '1234567890', qris_path: null },
       { bank_name: 'QRIS', account_holder: 'Nadia Kirana', account_number: null, qris_path: '/assets/demo/qris-contoh.svg' },

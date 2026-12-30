@@ -112,14 +112,16 @@
 .cover--foto {
   place-items: end center;
   padding-bottom: calc(2.5rem + var(--bawah-tinggi) + env(safe-area-inset-bottom));
-  background-image:
-    linear-gradient(180deg, rgba(11,9,7,.45) 0%, rgba(11,9,7,0) 24%, rgba(11,9,7,.15) 45%, rgba(11,9,7,.75) 70%, rgba(11,9,7,.92) 100%),
-    var(--foto-sampul);
-  background-size: cover, cover;
-  background-position: center, center top;
+  background: var(--hitam);
+  /* Lapisan gelap di atas foto sampul (fotonya sendiri diatur .slide di undangan.css) */
+  --slide-lapis: linear-gradient(180deg, rgba(11,9,7,.45) 0%, rgba(11,9,7,0) 24%, rgba(11,9,7,.42) 40%, rgba(11,9,7,.8) 60%, rgba(11,9,7,.94) 100%);
 }
 .cover--foto .cover__ikon, .cover--foto .hiasan__bingkai,
 .cover--foto .hiasan__sudut--kiri-bawah, .cover--foto .hiasan__sudut--kanan-bawah { display: none; }
+
+/* Bayangan supaya nama tetap terbaca di atas foto yang terang */
+.cover--foto .cover__names { filter: drop-shadow(0 1px 5px rgba(0,0,0,.75)); }
+.cover--foto .cover__lead { text-shadow: 0 1px 8px rgba(0,0,0,.85); }
 
 /* Ada foto sampul: foto mempelai juga menjadi latar diam di belakang semua layar,
    ditutup lapisan gelap tembus pandang supaya tulisan tetap terbaca.
@@ -167,6 +169,12 @@ html.foto-sampul .section--dark {
 /* Angka memakai Jost (angka Marcellus naik-turun, "15" jadi tidak rata) */
 .countdown span { font: 500 2rem/1.1 var(--font-teks); }
 .countdown small { opacity: .8; font-weight: 600; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Kalender & tombol simpan */
+.kalender { margin-top: 1.5rem; padding-top: 1.25rem; }
+.kalender__tgl.is-acara { background: linear-gradient(160deg, #EDD08A, #B98A40); color: #1A130A; }
+.section--dark .simpan .btn { background: linear-gradient(160deg, #EDD08A, #C3954A); color: #1A130A; text-shadow: none; }
+.person__foto { box-shadow: 0 0 0 1px var(--aksen), 0 0 0 5px var(--hitam), 0 0 0 6px rgba(216,176,100,.6), 0 0 30px rgba(216,176,100,.25); }
 
 /* ---------- Kartu acara: tepi emas bercahaya + pita batik ---------- */
 .event {
@@ -257,27 +265,6 @@ html.foto-sampul .gift, html.foto-sampul .countdown div, html.foto-sampul .btn {
     inset: 0;
     background:
       linear-gradient(180deg, rgba(11,9,7,.5) 0%, rgba(11,9,7,.62) 55%, rgba(11,9,7,.78) 100%),
-      var(--foto-sampul) center / contain no-repeat;
-  }
-
-  /* Layar sampul (sebelum tombol buka ditekan) */
-  .cover--foto { background-image: none; background-color: #0B0907; overflow: hidden; }
-  .cover--foto::before,
-  .cover--foto::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .cover--foto::before {
-    inset: -60px;
-    background: var(--foto-sampul) center / cover no-repeat;
-    filter: blur(28px) brightness(.45);
-  }
-  .cover--foto::after {
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(11,9,7,.45) 0%, rgba(11,9,7,0) 24%, rgba(11,9,7,.15) 45%, rgba(11,9,7,.75) 70%, rgba(11,9,7,.92) 100%),
       var(--foto-sampul) center / contain no-repeat;
   }
 }

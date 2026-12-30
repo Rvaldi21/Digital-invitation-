@@ -24,6 +24,12 @@
   --radius: 14px;     /* sudut kartu */
   --foto-sudut: 999px 999px var(--radius) var(--radius);   /* foto sampul berbentuk gapura */
 
+  --mempelai-sudut: 50%;   /* bentuk foto tiap mempelai: 50% = bulat, 0 = kotak */
+
+  /* Kalender di layar hitung mundur: tanda tanggal acara */
+  --tanda: var(--aksen);
+  --tanda-teks: var(--gelap);
+
   /* Motif kawung (batik): latar sampul & pemisah antarbagian */
   --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='1'%3E%3Cellipse cx='32' cy='16' rx='8.5' ry='14'/%3E%3Cellipse cx='32' cy='48' rx='8.5' ry='14'/%3E%3Cellipse cx='16' cy='32' rx='14' ry='8.5'/%3E%3Cellipse cx='48' cy='32' rx='14' ry='8.5'/%3E%3Ccircle cx='32' cy='32' r='2'/%3E%3C/g%3E%3C/svg%3E");
   --motif-ukuran: 64px;
@@ -212,6 +218,88 @@ img { max-width: 100%; display: block; }
 
 .cover__guest p { margin: 0; }
 .cover__guest-name { font: 400 1.6rem/1.25 var(--font-judul); margin-top: .25rem !important; }
+.cover .cover__guest-name.is-panjang { font-size: 1.1rem; line-height: 1.3; }
+
+/* ---------- Sampul: foto bergantian (SLIDE_SAMPUL di config.js) ----------
+   --slide-lapis = lapisan di atas foto supaya tulisan terbaca, --slide-saring =
+   filter warna foto. Layar melebar (PC): foto utuh di tengah, sisi buram. */
+.slide { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.slide::after { content: ''; position: absolute; inset: 0; background: var(--slide-lapis, none); }
+.slide__foto { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; filter: var(--slide-saring, none); }
+.slide__foto.is-tampil { opacity: 1; }
+.slide__foto::before, .slide__foto::after { content: ''; position: absolute; }
+.slide__foto::after { inset: 0; background: var(--foto) center top / cover no-repeat; animation: napas 14s ease-in-out infinite alternate; }
+@media (min-aspect-ratio: 1/1) {
+  .slide__foto::before { inset: -60px; background: var(--foto) center / cover no-repeat; filter: blur(28px) brightness(.45); }
+  .slide__foto::after { background-position: center; background-size: contain; animation: none; }
+}
+
+/* ---------- Sampul: amplop (AMPLOP di config.js) ----------
+   Urutan saat tombol ditekan (kelas is-dibuka): segel lepas, lidah amplop
+   terangkat, surat naik, lalu seluruh sampul bergeser ke atas. */
+.amplop {
+  --amplop-luar: #D8C3A5;   /* muka amplop */
+  --amplop-lipat: #CBB391;  /* lidah amplop */
+  --amplop-isi: #A98B66;    /* bagian dalam */
+  --amplop-teks: var(--gelap);
+  --segel: #8C3B33;
+  --segel-teks: #F8E9DC;
+  position: relative;
+  width: min(80vw, 20rem, 42svh);
+  aspect-ratio: 300 / 222;
+  margin-top: .25rem;
+}
+.amplop > span, .amplop__surat { position: absolute; }
+.amplop__dalam { inset: 0; border-radius: 6px; background: var(--amplop-isi); box-shadow: 0 18px 36px rgba(0,0,0,.2); }
+.amplop__surat {
+  z-index: 1; inset: 6% 9% 6%;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: .4rem;
+  padding: .6rem .6rem .7rem;
+  border-radius: 4px; background: var(--kartu); color: var(--gelap);
+  visibility: hidden;
+}
+.amplop__foto { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 30%; border-radius: 2px; }
+.amplop__nama { font: 400 1.35rem/1.15 var(--font-judul); align-self: center; }
+.amplop__depan {
+  z-index: 2; inset: 0; border-radius: 6px; background: var(--amplop-luar);
+  clip-path: polygon(0 0, 50% 47%, 100% 0, 100% 100%, 0 100%);
+}
+.amplop__lidah {
+  z-index: 3; inset: 0 0 auto; height: 51%;
+  background: linear-gradient(180deg, var(--amplop-luar), var(--amplop-lipat));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top; transform: perspective(900px) rotateX(0deg);
+}
+.amplop__segel {
+  z-index: 4; left: 50%; top: 48%; translate: -50% -50%;
+  display: grid; place-items: center;
+  width: 3.4rem; height: 3.4rem; border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--segel) 72%, #fff), var(--segel) 45%);
+  box-shadow: 0 3px 8px rgba(0,0,0,.3), inset 0 0 0 5px var(--segel), inset 0 0 0 6px color-mix(in srgb, var(--segel) 60%, #000);
+  color: var(--segel-teks); font: 400 1.2rem/1 var(--font-judul); letter-spacing: .04em;
+}
+.amplop > .cover__guest {
+  position: absolute; z-index: 3; left: 6%; right: 6%; top: 61%; bottom: 3%;
+  display: grid; align-content: center; padding: 0; border: 0;
+  color: var(--amplop-teks); font-size: .75rem; line-height: 1.25;
+}
+.amplop .cover__guest-name {
+  margin-top: .1rem !important; font-size: 1.15rem; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.cover .amplop .cover__guest-name.is-panjang { font-size: 1rem; line-height: 1.15; }
+.cover--amplop .cover__inner { gap: 1.1rem; }
+.cover:not(.is-dibuka) .btn:disabled { opacity: 1; cursor: default; }
+
+.is-dibuka .amplop__segel { opacity: 0; scale: 1.25; transition: opacity .3s, scale .3s; }
+.is-dibuka .amplop__lidah {
+  transform: perspective(900px) rotateX(180deg); z-index: 0; background: var(--amplop-isi);
+  transition: transform .7s .2s ease-in-out, z-index 0s .55s, background-color 0s .55s;
+}
+.is-dibuka .amplop__surat { visibility: visible; transform: translateY(-78%); transition: transform .9s .8s cubic-bezier(.2,.7,.2,1); }
+.is-dibuka .cover__lead, .is-dibuka .cover__names, .is-dibuka .cover__date, .is-dibuka .btn {
+  opacity: 0; animation: none; transition: opacity .4s .5s;
+}
 
 /* ---------- Bagian umum ---------- */
 /* Setiap bagian memenuhi satu layar HP; isinya di tengah layar.
@@ -314,6 +402,21 @@ img { max-width: 100%; display: block; }
 .couple__amp { font: italic 400 2.5rem/1 var(--font-judul); color: var(--aksen); }
 .person__name { margin: 0; font: 400 2.75rem/1.05 var(--font-judul); }
 .person__parents { margin: .5rem 0 0; color: var(--redup); font-size: .925rem; }
+/* Foto tiap mempelai (kosong = nama saja) */
+.person { display: grid; justify-items: center; }
+.person__foto {
+  width: min(32vw, 8.5rem, 15svh); aspect-ratio: 1; margin-bottom: .75rem;
+  object-fit: cover; border-radius: var(--mempelai-sudut);
+  box-shadow: 0 0 0 4px var(--latar), 0 0 0 5px var(--aksen);
+}
+/* Dengan foto, isi lebih tinggi: jarak dirapatkan supaya tetap muat satu layar HP */
+.section.intro--foto { padding-top: 2.75rem; padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+.section.intro--foto::before { margin-bottom: 1rem; }
+.intro--foto .intro__text { margin-bottom: 1.5rem; }
+.intro--foto .couple { gap: .75rem; }
+.intro--foto .person__name { font-size: 2.1rem; }
+.intro--foto .person__parents { margin-top: .3rem; }
+.intro--foto .couple__amp { font-size: 2rem; }
 
 /* ---------- Hitung mundur ---------- */
 .section--dark .section__title { margin-bottom: .5rem; }
@@ -328,6 +431,23 @@ img { max-width: 100%; display: block; }
 .countdown div { display: grid; }
 .countdown span { font: 400 3rem/1 var(--font-judul); font-variant-numeric: tabular-nums; }
 .countdown small { font-size: .8rem; opacity: .75; }
+
+/* Kalender bulan acara */
+.kalender {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: .15rem 0;
+  width: 100%; max-width: 20rem; margin: 2rem auto 0; padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: .875rem; font-variant-numeric: tabular-nums;
+}
+.kalender__hari { font-size: .75rem; opacity: .7; padding-bottom: .35rem; }
+.kalender__tgl { display: grid; place-items: center; width: 2rem; height: 2rem; margin: 0 auto; }
+.kalender__tgl.is-acara { border-radius: 50%; background: var(--tanda); color: var(--tanda-teks); font-weight: 600; }
+.simpan { display: grid; justify-items: center; gap: .35rem; margin-top: 1.75rem; }
+.section--dark .simpan .btn { background: var(--latar); color: var(--gelap); }
+.simpan__ics {
+  min-height: 44px; padding: 0 .75rem; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 400 .825rem/1.3 var(--font-teks); text-decoration: underline; text-underline-offset: 3px;
+}
 
 /* ---------- Acara ---------- */
 .events { display: grid; gap: 1rem; }
@@ -619,5 +739,9 @@ img { max-width: 100%; display: block; }
   html.is-snap { scroll-snap-type: none; scroll-behavior: auto; }
   .layar__sudut, .cover .hiasan__sudut, .hero__foto, .hero__gulir, .music-btn.is-playing svg { animation: none; }
   .cover__inner > *, .navigasi { animation-name: pudar; }
+  .layar__kelopak, .slide__foto::after { animation: none; }
   .layar__kelopak { display: none; }
+  /* Amplop: surat memudar masuk, tanpa lidah berputar & tanpa bergeser */
+  .is-dibuka .amplop__lidah { opacity: 0; transform: none; transition: opacity .3s; }
+  .is-dibuka .amplop__surat { transform: translateY(-78%); animation: pudar .5s; transition: none; }
 }

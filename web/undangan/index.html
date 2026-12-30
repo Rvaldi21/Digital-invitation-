@@ -22,6 +22,8 @@
 
   <!-- SAMPUL -->
   <header id="cover" class="cover" hidden>
+    <!-- Foto sampul yang bergantian (template dengan SLIDE_SAMPUL), diisi undangan.js -->
+    <div id="slide" class="slide" aria-hidden="true" hidden></div>
     <!-- Hiasan khas template (gambarnya diatur di file CSS template) -->
     <div class="hiasan" aria-hidden="true">
       <span class="hiasan__bingkai"></span>
@@ -43,6 +45,17 @@
         <span id="cover-bride"></span>
       </h1>
       <p id="cover-date" class="cover__date"></p>
+      <!-- Amplop (template dengan AMPLOP): nama tamu dipindah ke muka amplop oleh undangan.js -->
+      <div id="amplop" class="amplop" hidden>
+        <span class="amplop__dalam" aria-hidden="true"></span>
+        <div class="amplop__surat" aria-hidden="true">
+          <img id="amplop-foto" class="amplop__foto" alt="" hidden>
+          <span id="amplop-nama" class="amplop__nama"></span>
+        </div>
+        <span class="amplop__depan" aria-hidden="true"></span>
+        <span class="amplop__lidah" aria-hidden="true"></span>
+        <span id="amplop-segel" class="amplop__segel" aria-hidden="true"></span>
+      </div>
       <div class="cover__guest">
         <p id="cover-greeting"></p>
         <p id="cover-guest" class="cover__guest-name"></p>
@@ -95,11 +108,13 @@
       <p id="opening" class="intro__text" data-anim="naik"></p>
       <div class="couple">
         <div class="person" data-anim="kiri">
+          <img id="groom-photo" class="person__foto" alt="" hidden>
           <h2 id="groom-name" class="person__name"></h2>
           <p id="groom-parents" class="person__parents"></p>
         </div>
         <span class="couple__amp" aria-hidden="true" data-anim="zoom">&amp;</span>
         <div class="person" data-anim="kanan">
+          <img id="bride-photo" class="person__foto" alt="" hidden>
           <h2 id="bride-name" class="person__name"></h2>
           <p id="bride-parents" class="person__parents"></p>
         </div>
@@ -114,6 +129,11 @@
         <div><span id="cd-hours">0</span><small>jam</small></div>
         <div><span id="cd-mins">0</span><small>menit</small></div>
         <div><span id="cd-secs">0</span><small>detik</small></div>
+      </div>
+      <div id="kalender" class="kalender" role="img" data-anim="naik"></div>
+      <div class="simpan" data-anim="naik">
+        <a id="simpan-google" class="btn" target="_blank" rel="noopener noreferrer"></a>
+        <button id="simpan-ics" class="simpan__ics" type="button"></button>
       </div>
     </section>
 

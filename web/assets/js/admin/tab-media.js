@@ -1,5 +1,6 @@
 // =====================================================================
-// admin/tab-media.js — TAB "FOTO & MUSIK": foto sampul, galeri, foto penutup, musik.
+// admin/tab-media.js — TAB "FOTO & MUSIK": foto sampul, foto tiap mempelai, galeri,
+// foto penutup, musik.
 // Foto dikompres otomatis (lihat gambar.js) lalu disimpan di Storage
 // dengan pola <id-undangan>/..., sesuai aturan 04_storage.sql.
 // =====================================================================
@@ -10,8 +11,10 @@
   const { el } = ui;
   const A = cfg.ADMIN;
 
-  function compressPhoto(file) {
-    return gambar.compress(file, { maxSize: A.PHOTO_MAX_SIZE, targetKB: A.PHOTO_TARGET_KB });
+  function compressPhoto(file, small) {
+    return gambar.compress(file, small
+      ? { maxSize: A.PERSON_PHOTO_MAX_SIZE, targetKB: A.PERSON_PHOTO_TARGET_KB }
+      : { maxSize: A.PHOTO_MAX_SIZE, targetKB: A.PHOTO_TARGET_KB });
   }
 
   // Upload file lalu simpan lokasinya ke database. Jika database menolak,
@@ -26,8 +29,9 @@
     }
   }
 
-  // ---------- Foto tunggal: sampul & penutup ----------
-  // opt: column (kolom di tabel invitations), title, hint, prefix (awal nama file), alt
+  // ---------- Foto tunggal: sampul, mempelai & penutup ----------
+  // opt: column (kolom di tabel invitations), title, hint, prefix (awal nama file),
+  //      sql (file SQL yang menambah kolomnya), small (foto kecil: kompres lebih ringan)
 
   function singlePhotoSection(inv, opt) {
     const box = el('div', { class: 'stack' });
@@ -40,7 +44,7 @@
     // Kolom belum ada di database (SQL tambahan belum dijalankan)
     if (!(opt.column in inv)) {
       box.append(el('p', { class: 'small' },
-        'Belum aktif. Jalankan file supabase/06_cerita_foto_penutup.sql di Supabase (SQL Editor → Run), lalu muat ulang.'));
+        `Belum aktif. Jalankan file supabase/${opt.sql} di Supabase (SQL Editor → Run), lalu muat ulang.`));
       return card;
     }
 
@@ -61,7 +65,7 @@
 
       const picker = ui.filePicker(current ? 'Ganti foto' : 'Pilih foto', 'image/*', async ([file], label) => {
         label('Mengompres…');
-        const img = await compressPhoto(file);
+        const img = await compressPhoto(file, opt.small);
         label('Mengunggah…');
         const path = `${inv.id}/${opt.prefix}-${ui.uniqueName()}.${img.ext}`;
         await uploadThenSave(path, img.blob, img.type, () => setPhoto(path));
@@ -70,7 +74,7 @@
 
       box.replaceChildren(
         current
-          ? el('img', { class: 'cover-preview', src: API.mediaUrl(current), alt: opt.title })
+          ? el('img', { class: opt.small ? 'person-preview' : 'cover-preview', src: API.mediaUrl(current), alt: opt.title })
           : el('p', { class: 'muted' }, `Belum ada ${opt.title.toLowerCase()}.`),
         el('div', { class: 'actions' }, remove, picker),
       );
@@ -213,9 +217,20 @@
         column: 'cover_photo_path', title: 'Foto sampul', prefix: 'sampul',
         hint: 'Tampil di layar pembuka undangan. Foto tegak (portrait) paling bagus.',
       }),
+      singlePhotoSection(inv, {
+        column: 'groom_photo_path', title: 'Foto mempelai pria', prefix: 'pria', small: true,
+        sql: '08_foto_mempelai.sql',
+        hint: 'Tampil di atas nama mempelai pria. Pilih foto dengan wajah di tengah; pinggirnya dipotong.',
+      }),
+      singlePhotoSection(inv, {
+        column: 'bride_photo_path', title: 'Foto mempelai wanita', prefix: 'wanita', small: true,
+        sql: '08_foto_mempelai.sql',
+        hint: 'Tampil di atas nama mempelai wanita. Pilih foto dengan wajah di tengah; pinggirnya dipotong.',
+      }),
       await gallerySection(inv),
       singlePhotoSection(inv, {
         column: 'closing_photo_path', title: 'Foto penutup', prefix: 'penutup',
+        sql: '06_cerita_foto_penutup.sql',
         hint: 'Foto mempelai di layar terima kasih (paling bawah). Foto tegak paling bagus.',
       }),
       musicSection(inv),

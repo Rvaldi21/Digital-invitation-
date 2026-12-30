@@ -24,6 +24,8 @@
   /* Sudut tegas, tanpa motif; pemisah berupa garis tipis */
   --radius: 0;
   --foto-sudut: 0;
+  --mempelai-sudut: 0;
+  --tanda: #FFFFFF;
   --motif: none;
   --ornamen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M6 20 H34' stroke='%23111111' stroke-width='1'/%3E%3C/svg%3E");
 
@@ -76,3 +78,21 @@
 .hero__hiasan { background: var(--kartu); }
 .hero__hiasan::after { filter: none; }
 .hero__bingkai { box-shadow: 0 0 0 1px var(--gelap); }
+
+/* Ada foto sampul: foto hitam-putih memenuhi layar & bergantian, tulisan putih
+   rata kiri di bawah (berbeda dari template lain yang rata tengah) */
+.cover--foto {
+  --slide-saring: grayscale(1) contrast(1.05);
+  --slide-lapis: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.08) 35%, rgba(0,0,0,.74) 62%, rgba(0,0,0,.88) 100%);
+  place-items: end start;
+  padding: 2rem 1.75rem calc(2.5rem + env(safe-area-inset-bottom));
+  background: #111; color: #fff; text-align: left;
+}
+.cover--foto .cover__inner { justify-items: start; gap: 1.1rem; }
+.cover--foto .cover__monogram, .cover--foto .hiasan__bingkai { display: none; }
+.cover--foto .cover__amp { color: inherit; margin: 0; }
+.cover--foto .btn--light { background: #fff; color: #111; }
+
+/* Foto mempelai hitam-putih, garis tipis */
+.person__foto { filter: grayscale(1); box-shadow: 0 0 0 1px var(--gelap); }
+.kalender__tgl.is-acara { border-radius: 0; }

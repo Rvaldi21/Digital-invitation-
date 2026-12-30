@@ -77,6 +77,9 @@ create table public.invitations (
                            and char_length(love_story::text) <= 8000),
   -- Foto mempelai di layar penutup (terima kasih)
   closing_photo_path text check (char_length(closing_photo_path) <= 300),
+  -- Foto tiap mempelai di layar Mempelai (boleh kosong)
+  groom_photo_path  text check (char_length(groom_photo_path) <= 300),
+  bride_photo_path  text check (char_length(bride_photo_path) <= 300),
 
   rsvp_enabled      boolean not null default true,
 

@@ -74,6 +74,8 @@ begin
     'rsvp_enabled',     v_inv.rsvp_enabled,
     'love_story',       v_inv.love_story,
     'closing_photo_path', v_inv.closing_photo_path,
+    'groom_photo_path', v_inv.groom_photo_path,
+    'bride_photo_path', v_inv.bride_photo_path,
 
     'events', coalesce((
       select jsonb_agg(jsonb_build_object(

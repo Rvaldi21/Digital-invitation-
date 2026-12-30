@@ -21,6 +21,8 @@
   --font-judul: 'Cormorant Garamond', Georgia, serif;
   --font-teks:  'Nunito Sans', system-ui, sans-serif;
 
+  --tanda: #E8CBA5;
+
   /* Motif ranting daun */
   --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B4875B' stroke-width='1' stroke-linecap='round' opacity='.6'%3E %3Cpath d='M22 74 Q34 50 60 26'/%3E%3Cpath d='M30 62 q-11 -2 -15 -11 q11 0 15 11z'/%3E%3Cpath d='M37 52 q10 -5 18 -1 q-7 8 -18 1z'/%3E %3Cpath d='M44 43 q-8 -6 -8 -16 q10 5 8 16z'/%3E%3Cpath d='M52 34 q9 -1 14 4 q-9 4 -14 -4z'/%3E%3C/g%3E%3C/svg%3E");
   --motif-ukuran: 96px;
@@ -53,3 +55,10 @@
 
 /* Kartu berbingkai tipis */
 .event, .gift, .message { border: 1px solid var(--garis); }
+
+/* Amplop kertas kraft dengan segel lilin merah bata */
+.amplop {
+  --amplop-luar: #C9A67E; --amplop-lipat: #BC976D; --amplop-isi: #8F6B49;
+  --amplop-teks: #3B2A1D; --segel: #8E3F34; --segel-teks: #F6E6D8;
+}
+.amplop__nama { font-style: italic; }
