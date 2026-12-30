@@ -82,7 +82,7 @@ window.APP_CONFIG = {
   TEMPLATES: {
     klasik: {
       label: 'Klasik',
-      description: 'Biru nila & emas, bingkai dan sudut batik kawung.',
+      description: 'Biru nila & emas, etiket kain batik kawung dengan foto kalian.',
       color: '#1F2A44',
     },
     rustic: {
@@ -155,6 +155,23 @@ window.APP_CONFIG = {
           'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan rawuh ' +
           'dan paring pangestu. Matur nuwun.',
       },
+    },
+    minang: {
+      label: 'Adat Minang',
+      description: 'Merah marun & emas songket, rumah gadang, marawa, pucuk rebung.',
+      color: '#7C1420',
+      TEXT: {
+        coverLead: 'Baralek Gadang',   // pesta pernikahan besar
+        closing:
+          'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir ' +
+          'dan memberikan doa restu. Tarimo kasih.',
+      },
+    },
+    pantai: {
+      label: 'Pantai senja',
+      description: 'Toska & koral, matahari terbenam, ombak bergerak, pelepah kelapa.',
+      color: '#BFDDDC',
+      TEXT: { coverLead: 'The Wedding of' },
     },
   },
 

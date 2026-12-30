@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- Kain batik kawung penuh: latar sampul Klasik -->
+  <defs>
+    <g id="b"><path d="M0-3C-13-9-13-27 0-33 13-27 13-9 0-3z" fill="#C9A66B"/><path d="M0-10C-5-14-5-22 0-26 5-22 5-14 0-10z" fill="#1F2A44"/><circle cy="-18" r="1.5" fill="#EBD9B4"/></g>
+    <g id="k"><use href="#b" transform="rotate(45)"/><use href="#b" transform="rotate(135)"/><use href="#b" transform="rotate(225)"/><use href="#b" transform="rotate(315)"/><path d="M0-4L4 0 0 4-4 0z" fill="#EBD9B4"/></g>
+  </defs>
+  <path fill="#1F2A44" d="M0 0h72v72H0z"/>
+  <use href="#k" transform="translate(36 36) scale(1.32)"/>
+  <g fill="#C9A66B"><path d="M0-5L5 0 0 5-5 0z"/><path d="M72-5L77 0 72 5 67 0z"/><path d="M0 67L5 72 0 77-5 72z"/><path d="M72 67L77 72 72 77 67 72z"/><circle cx="36" r="2"/><circle cx="36" cy="72" r="2"/><circle cy="36" r="2"/><circle cx="72" cy="36" r="2"/></g>
+</svg>

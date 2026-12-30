@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 214">
+  <!-- Rumah gadang bergonjong (template Minang) -->
+  <defs>
+    <linearGradient id="e" x1="0" x2="1"><stop offset="0" stop-color="#C98F2E"/><stop offset=".5" stop-color="#F6D98A"/><stop offset="1" stop-color="#C98F2E"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1015"/><stop offset="1" stop-color="#1E0A0B"/></linearGradient>
+    <pattern id="u" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h16v16H0z" fill="#7C1822"/><path d="M8 1l7 7-7 7-7-7z" fill="none" stroke="#E2B04E" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#E2B04E"/></pattern>
+  </defs>
+  <g fill="#1E0A0B" stroke="url(#e)" stroke-width="1"><path d="M66 176h8v36h-8zM118 176h8v36h-8zM274 176h8v36h-8zM326 176h8v36h-8z"/></g>
+  <path d="M54 134H346V178H54z" fill="url(#u)" stroke="url(#e)" stroke-width="2"/>
+  <g fill="#1E0A0B" stroke="url(#e)" stroke-width="1.6"><path d="M76 143h22v26H76zM116 143h22v26h-22zM262 143h22v26h-22zM302 143h22v26h-22z"/></g>
+  <g stroke="url(#e)" stroke-width="1"><path d="M87 143v26M127 143v26M273 143v26M313 143v26"/></g>
+  <g fill="url(#a)" stroke="url(#e)" stroke-width="2" stroke-linejoin="round">
+    <path d="M6 34C26 96 96 116 200 116S374 96 394 34C390 82 372 118 354 138H46C28 118 10 82 6 34z"/>
+    <path d="M88 6C102 66 144 86 200 86S298 66 312 6C312 56 300 92 284 114H116C100 92 88 56 88 6z"/>
+  </g>
+  <path d="M168 132H232V178H168z" fill="#8E1B26" stroke="url(#e)" stroke-width="2"/>
+  <path d="M184 144H216V178H184z" fill="#F6D98A"/><path d="M200 144v34" stroke="#7C1822" stroke-width="1.4"/>
+  <path d="M142 56C150 92 172 104 200 104S250 92 258 56C258 94 248 118 238 134H162C152 118 142 94 142 56z" fill="url(#a)" stroke="url(#e)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M180 178H220L228 212H172z" fill="#2A0D0F" stroke="url(#e)" stroke-width="1.4"/><path d="M178 187h44M176 195h48M174 204h52" stroke="url(#e)" stroke-width="1.4"/>
+  <g stroke="url(#e)" stroke-width=".8" opacity=".6" fill="none"><path d="M40 92C70 124 130 128 200 128S330 124 360 92M112 60C130 94 164 100 200 100S270 94 288 60"/></g>
+</svg>

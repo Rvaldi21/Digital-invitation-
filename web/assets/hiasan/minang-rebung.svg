@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="30" viewBox="0 0 28 30">
+  <!-- Pucuk rebung (songket Minang), diulang mendatar -->
+  <path fill="#5A1019" d="M0 0h28v30H0z"/>
+  <path d="M0 27L14 4 28 27z" fill="#D9A441"/><path d="M7 27L14 14 21 27z" fill="#8E1B26"/><path d="M11 27l3-6 3 6z" fill="#F6D98A"/>
+  <path d="M0 4l4 6-4 6zM28 4l-4 6 4 6z" fill="#D9A441"/><path d="M0 28.5h28" stroke="#F6D98A" stroke-width="2"/><path d="M0 1h28" stroke="#D9A441" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 260">
+  <!-- Marawa: umbul-umbul Minang hitam, merah, kuning -->
+  <path d="M6 0h16v236L6 220z" fill="#1A0B0B"/><path d="M22 0h16v252L22 236z" fill="#B3202E"/><path d="M38 0h16v236L38 252z" fill="#E8B544"/>
+  <path d="M6 0h48v236L38 252 6 220z" fill="none" stroke="#F6D98A" stroke-width="1"/><path d="M0 0h60v7H0z" fill="#D9A441"/>
+</svg>

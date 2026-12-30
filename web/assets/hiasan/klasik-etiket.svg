@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <!-- Bingkai etiket kain batik, sudut melengkung ke dalam; dipakai lewat border-image (potongan 50) -->
+  <path d="M34 2H146A32 32 0 0 0 178 34V146A32 32 0 0 0 146 178H34A32 32 0 0 0 2 146V34A32 32 0 0 0 34 2z" fill="#FBF7EC" stroke="#1F2A44" stroke-width="3"/>
+  <path d="M41 9H139A33 33 0 0 0 171 41V139A33 33 0 0 0 139 171H41A33 33 0 0 0 9 139V41A33 33 0 0 0 41 9z" fill="none" stroke="#B08D57" stroke-width="2"/>
+  <path d="M46 14H134A34 34 0 0 0 166 46V134A34 34 0 0 0 134 166H46A34 34 0 0 0 14 134V46A34 34 0 0 0 46 14z" fill="none" stroke="#B08D57" stroke-width=".8"/>
+</svg>

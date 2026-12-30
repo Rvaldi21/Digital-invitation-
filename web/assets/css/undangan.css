@@ -656,13 +656,13 @@ img { max-width: 100%; display: block; }
 /* Warna & motif sisi diatur token --sisi-* (bawaan = klasik), bisa ditimpa tiap
    template. Template modern memakai foto sampul (lihat template-modern.css). */
 @media (min-width: 60rem) {
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) {
     --kolom: 42rem;
   }
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) .layar > .layar__gambar {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) .layar > .layar__gambar {
     background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--motif) center / var(--motif-ukuran), var(--sisi-warna);
   }
-  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"]) .layar > .layar__gambar::after {
+  html:is([data-template="klasik"], [data-template="rustic"], [data-template="islami"], [data-template="jawa"], [data-template="modern"], [data-template="minang"]) .layar > .layar__gambar::after {
     content: '';
     position: absolute; top: 0; bottom: 0; left: 50%;
     width: var(--kolom); translate: -50% 0;
@@ -685,6 +685,45 @@ html[data-template="klasik"] .event + .event::before {
   background: var(--pemisah) center / contain no-repeat;
 }
 html[data-template="klasik"] .kalender__tgl.is-acara { border-radius: 50% 0; }   /* kelopak kawung */
+
+/* Sampul klasik: etiket kain batik. Kain kawung penuh, label kertas bersudut
+   lengkung di tengah, foto sampul (bila ada) dalam medali di puncak label. */
+html[data-template="klasik"] .cover { background: var(--gelap) url("/assets/hiasan/klasik-kain.svg") center / 72px; padding: 1rem 1.6rem; }
+html[data-template="klasik"] .cover .hiasan { display: none; }
+html[data-template="klasik"] .cover__inner {
+  width: min(100%, 23rem); gap: clamp(.6rem, 1.7svh, 1.1rem);
+  padding: clamp(1.6rem, 4.5svh, 2.75rem) 1.75rem clamp(1.5rem, 4svh, 2.5rem);
+  color: var(--gelap);
+}
+html[data-template="klasik"] .cover__inner::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border: 50px solid transparent;
+  border-image: url("/assets/hiasan/klasik-etiket.svg") 50 fill;
+  filter: drop-shadow(0 10px 22px rgba(10,15,28,.55));
+}
+html[data-template="klasik"] .cover__ikon { display: block; position: relative; height: clamp(56px, 11svh, 92px); margin: 0; background: url("/assets/hiasan/klasik-kawung.webp") center / contain no-repeat; }
+html[data-template="klasik"] .cover--foto .cover__ikon {
+  --medali: clamp(5rem, calc(38svh - 9rem), 11rem);
+  width: var(--medali); height: auto; aspect-ratio: 1; border-radius: 50%;
+  background: var(--foto-sampul) center 38% / cover no-repeat;
+  margin-bottom: calc(var(--medali) * .13);
+  box-shadow: 0 0 0 4px #FBF7EC, 0 0 0 5px var(--aksen), 0 0 0 8px #FBF7EC, 0 0 0 9px var(--aksen);
+}
+/* Hiasan kawung emas timbul mengikat kaki medali foto */
+html[data-template="klasik"] .cover--foto .cover__ikon::after {
+  content: ''; position: absolute; left: -12%; right: -12%; top: 68%; aspect-ratio: 640 / 240;
+  background: url("/assets/hiasan/klasik-kawung.webp") center / contain no-repeat;
+  filter: drop-shadow(0 4px 5px rgba(31,42,68,.3));
+}
+html[data-template="klasik"] .cover__names { font-size: clamp(2.5rem, min(15vw, 7.4svh), 4.5rem); }
+html[data-template="klasik"] .cover__amp { color: #94713B; margin: .05em 0; }
+html[data-template="klasik"] .cover__date { margin: 0; }
+html[data-template="klasik"] .cover__guest {
+  width: 100%; padding: .7rem 0 .75rem;
+  border-block: 1px solid var(--aksen);
+}
+html[data-template="klasik"] .cover__guest-name { font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+html[data-template="klasik"] .cover .btn--light { background: var(--gelap); color: #FBF7EC; }
 
 /* Isi undangan di atas latar diam */
 /* overflow-x: elemen yang bergeser dari samping saat animasi tidak boleh

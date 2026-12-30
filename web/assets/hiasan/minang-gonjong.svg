@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" preserveAspectRatio="none">
+  <!-- Atap gonjong di atas papan mempelai (template Minang) -->
+  <defs><linearGradient id="e" x1="0" x2="1"><stop offset="0" stop-color="#B57C22"/><stop offset=".5" stop-color="#EBC161"/><stop offset="1" stop-color="#B57C22"/></linearGradient></defs>
+  <g fill="#7C1822" stroke="url(#e)" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M3 22C24 76 96 92 200 92S376 76 397 22C395 62 388 88 380 106H20C12 88 5 62 3 22z"/>
+    <path d="M92 3C106 50 146 66 200 66S294 50 308 3C308 42 298 72 284 90H116C102 72 92 42 92 3z"/>
+  </g>
+  <g stroke="#EBC161" stroke-width="1" opacity=".7" fill="none"><path d="M22 66C60 98 130 102 200 102S340 98 378 66M108 46C126 72 164 80 200 80S274 72 292 46"/></g>
+</svg>

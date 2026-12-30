@@ -11,7 +11,7 @@
   const ymd = d.toISOString().slice(0, 10);
 
   // Ilustrasi pasangan (dibuat alat/gambar-pasangan.js) sesuai gaya template
-  const GAYA = { jawa: 'jawa', keraton: 'jawa', islami: 'islami' };   // lainnya: umum
+  const GAYA = { jawa: 'jawa', keraton: 'jawa', islami: 'islami', minang: 'minang' };   // lainnya: umum
   window.demoPhotos = function (inv, template) {
     const f = (nama) => `/assets/demo/${GAYA[template] || 'umum'}-${nama}.svg`;
     inv.cover_photo_path = f('pasangan-1');

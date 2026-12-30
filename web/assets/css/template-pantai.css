@@ -1,0 +1,148 @@
+/* =====================================================================
+   template-pantai.css — TEMPLATE "PANTAI SENJA"
+   Matahari terbenam di ufuk, ombak bergerak, pelepah kelapa, kerang.
+   Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Forum&display=swap');
+
+:root {
+  /* Warna */
+  --gelap:  #134553;  /* biru laut dalam: teks & bagian gelap */
+  --latar:  #F7F3EA;  /* pasir putih */
+  --utama:  #1C6570;  /* toska laut: tombol */
+  --aksen:  #C65F48;  /* koral: tanda "&" & garis */
+  --kartu:  #FFFFFF;
+  --redup:  #4E6B71;
+  --garis:  #CFDDD9;
+  --koral:  #F2A58C;
+
+  /* Huruf: Forum (judul) + Figtree (teks) */
+  --font-judul: 'Forum', Georgia, serif;
+  --font-teks:  'Figtree', system-ui, sans-serif;
+
+  --radius: 22px;
+  --foto-sudut: 999px;
+  --mempelai-sudut: 58% 42% 47% 53% / 48% 55% 45% 52%;   /* batu pantai */
+  --tanda: var(--koral);
+
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'%3E%3Cpath d='M0 14Q20 2 40 14T80 14' fill='none' stroke='%239CCBC8' stroke-opacity='.5' stroke-width='1.4'/%3E%3C/svg%3E");
+  --motif-ukuran: 80px;
+  --ornamen: url("/assets/hiasan/pantai-pemisah.svg");
+  --sampul-latar: #F6B99E;
+  --sampul-teks:  var(--gelap);
+  --gelap-lapis:  linear-gradient(rgba(19,69,83,.86), rgba(19,69,83,.94));
+
+  --pemisah: url("/assets/hiasan/pantai-pemisah.svg");
+  --pemisah-lebar: 160px;
+  --pemisah-tinggi: 34px;
+  --hiasan-sudut: url("/assets/hiasan/pantai-sudut.webp");   /* pelepah & kerang timbul */
+  --sudut-ukuran: clamp(130px, min(43vw, 27svh), 290px);
+  --bingkai-garis: none;
+
+  /* Latar diam: langit pucat turun ke pasir, ombak di tepi bawah */
+  --layar-gambar: linear-gradient(180deg, #DCEBE8 0%, #FBEBDD 45%, #F7F3EA 75%);
+  --layar-gambar-ukuran: 100% 100%;
+  --layar-sudut-ukuran: clamp(84px, 25vw, 210px);
+  --layar-redup: .9;
+  --ufuk: 60%;   /* letak garis laut di sampul, dari atas */
+}
+
+.section--dark { background-size: auto, 80px 28px; }
+
+/* ---------- Sampul: matahari di ufuk, ombak di bawahnya ---------- */
+.cover {
+  background:
+    linear-gradient(180deg, transparent var(--ufuk), #8CC2BF var(--ufuk), #4C9AA0 80%),
+    radial-gradient(circle at 50% calc(var(--ufuk) - 14%), #FFF3D9 0 min(37vw, 23svh), rgba(255,233,200,.55) calc(min(37vw, 23svh) + 1px), transparent min(80vw, 48svh)),
+    linear-gradient(180deg, #BFDDDC 0%, #F8E4CE 34%, #F3A98F var(--ufuk));
+  padding: 0 1.25rem;
+}
+.cover__inner {
+  height: 100%; width: 100%; gap: 0;
+  grid-template-rows: var(--ufuk) auto; align-content: start;
+}
+.cover__lead, .cover__names, .cover__date { grid-area: 1 / 1; }
+.cover__names { align-self: end; margin-bottom: 5.6rem; font-size: clamp(2.6rem, min(15vw, 7.6svh), 4.75rem); line-height: .92; }
+.cover__lead { align-self: start; margin-top: clamp(4.5rem, 13svh, 8rem); font-size: 1.05rem; opacity: 1; }
+.cover__date { align-self: end; margin: 0 0 2.6rem; font-weight: 500; opacity: 1; }
+.cover__amp, .hero__amp, .couple__amp { font-style: normal; }
+.cover__guest { grid-area: 2 / 1; margin-top: clamp(1.4rem, 4.5svh, 3rem); color: #0C3540; font-weight: 500; }
+.cover__guest-name { font-size: 1.75rem; }
+.cover .btn--light { grid-area: 3 / 1; margin-top: clamp(1rem, 3svh, 2rem); background: #FFF7EA; color: var(--gelap); }
+.cover .hiasan__sudut--kiri-bawah, .cover .hiasan__sudut--kanan-bawah,
+.closing .hiasan__sudut--kiri-bawah, .closing .hiasan__sudut--kanan-bawah,
+.layar__sudut--kiri-bawah, .layar__sudut--kanan-bawah { display: none; }
+
+/* Tiga lapis ombak yang bergerak dengan kecepatan berbeda */
+.hiasan > .hiasan__bawah {
+  height: clamp(90px, 17svh, 170px);
+  background:
+    url("/assets/hiasan/pantai-ombak-3.svg") 0 100% / 320px 34% repeat-x,
+    url("/assets/hiasan/pantai-ombak-2.svg") 0 100% / 320px 66% repeat-x,
+    url("/assets/hiasan/pantai-ombak-1.svg") 0 100% / 320px 100% repeat-x;
+  animation: ombak 16s linear infinite;
+}
+@keyframes ombak { to { background-position: 320px 100%, -320px 100%, 640px 100%; } }
+.closing .hiasan > .hiasan__bawah { opacity: .55; height: 80px; }
+
+/* Ombak kecil di tepi bawah semua layar */
+.layar > .layar__bawah {
+  height: 58px; opacity: .5;
+  background:
+    url("/assets/hiasan/pantai-ombak-2.svg") 0 100% / 320px 50% repeat-x,
+    url("/assets/hiasan/pantai-ombak-1.svg") 140px 100% / 320px 100% repeat-x;
+}
+
+/* ---------- Susunan khas ---------- */
+.hero__bingkai { box-shadow: 0 0 0 8px rgba(255,255,255,.75), 0 18px 40px rgba(19,69,83,.22); }
+.hero__names { font-size: clamp(3rem, 14vw, 4.25rem); }
+
+/* Mempelai: foto berbentuk batu pantai, zig-zag kiri lalu kanan */
+.person__foto { box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(19,69,83,.18); }
+.intro--foto .couple { gap: .5rem; }
+.intro--foto .person {
+  grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem;
+  justify-items: start; align-items: center; text-align: left;
+}
+.intro--foto .person__foto { grid-row: 1 / 3; width: min(37vw, 9.5rem, 19svh); margin: 0; }
+.intro--foto .person__name { align-self: end; }
+.intro--foto .person__parents { align-self: start; }
+.intro--foto .person:last-child { grid-template-columns: minmax(0, 1fr) auto; justify-items: end; text-align: right; }
+.intro--foto .person:last-child .person__foto { grid-column: 2; border-radius: 44% 56% 55% 45% / 56% 46% 54% 44%; }
+.intro--foto .person:last-child :is(.person__name, .person__parents) { grid-column: 1; }
+.intro--foto .person:not(:has(.person__foto:not([hidden]))) { display: block; width: 100%; }
+
+/* Acara: kepala kartu berwarna laut dengan tepi ombak */
+.event { padding-top: 0; border: 0; overflow: hidden; box-shadow: 0 10px 28px rgba(19,69,83,.1); }
+.event__title {
+  margin: 0 -1.25rem .6rem; padding: 1.1rem 1rem 2.1rem; color: #fff;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='16' viewBox='0 0 96 16'%3E%3Cpath d='M0 8Q24-4 48 8T96 8V16H0z' fill='%23fff'/%3E%3C/svg%3E") 0 calc(100% + 1px) / 96px 16px repeat-x, var(--utama);
+}
+
+/* Cerita: garis waktu bergelombang */
+.story { gap: .25rem; padding-left: 2.5rem; }
+.story::before {
+  left: .2rem; top: .75rem; bottom: .75rem; width: 16px; border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='48' viewBox='0 0 16 48'%3E%3Cpath d='M8 0Q-2 12 8 24T8 48' fill='none' stroke='%2323707B' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 16px 48px repeat-y;
+}
+.story__item { background: none; padding: .8rem 0 1rem; }
+.story__item::before { left: calc(-2.5rem + .2rem + 1px); top: 1rem; width: 14px; height: 14px; background: var(--koral); border: 2px solid var(--latar); }
+.story__date { font-size: .85rem; letter-spacing: 0; text-transform: none; }
+
+/* Galeri: foto membulat seperti batu pantai */
+.gallery { gap: .75rem; }
+.gallery button { border-radius: 38% 62% 48% 52% / 46% 44% 56% 54%; }
+.gallery button:nth-child(3n) { border-radius: 58% 42% 40% 60% / 52% 58% 42% 48%; }
+.gallery button:nth-child(3n+1) { border-radius: 46% 54% 60% 40% / 42% 54% 46% 58%; }
+.gallery--odd button:first-child { border-radius: 34% 66% 40% 60% / 56% 44% 56% 44%; }
+.gift { box-shadow: 0 10px 28px rgba(19,69,83,.1); }
+.promo__nama { color: var(--koral); }
+
+/* PC: sampul melebar, tulisan tetap di tengah matahari */
+@media (min-aspect-ratio: 1/1) {
+  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.25rem; align-items: baseline; margin-bottom: 5.25rem; font-size: clamp(3rem, 11svh, 5.5rem); }
+  .cover__inner { max-width: 60rem; }
+  .cover__lead { margin-top: 13svh; }
+}
+@media (prefers-reduced-motion: reduce) { .hiasan > .hiasan__bawah { animation: none; } }

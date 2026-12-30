@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 28">
+  <!-- Wajik songket berderet -->
+  <g fill="#A87420"><path d="M90 1l13 13-13 13-13-13z"/><path d="M62 6l8 8-8 8-8-8zM118 6l8 8-8 8-8-8z" opacity=".8"/><path d="M40 9l5 5-5 5-5-5zM140 9l5 5-5 5-5-5z" opacity=".6"/><path d="M23 11l3 3-3 3-3-3zM157 11l3 3-3 3-3-3z" opacity=".4"/></g>
+  <path d="M90 7l7 7-7 7-7-7z" fill="#8E1B26"/><circle cx="90" cy="14" r="2" fill="#F6D98A"/>
+</svg>

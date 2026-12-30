@@ -3,7 +3,7 @@
 //
 // Hasil: web/assets/demo/<gaya>-<nama>.svg, dipakai undangan demo & katalog.
 // Semua digambar oleh kode ini (tidak memakai gambar orang lain).
-// Gaya: umum (jas & gaun), jawa (beskap & kebaya), islami (peci & hijab).
+// Gaya: umum (jas & gaun), jawa (beskap & kebaya), islami (peci & hijab), minang (saluak & suntiang).
 // Cara pakai: node alat/gambar-pasangan.js
 // =====================================================================
 
@@ -16,6 +16,7 @@ const KULIT = '#D9A47C', KULIT2 = '#E3B48D', RAMBUT = '#2B1D18', EMAS = '#D3A650
 const GAYA = {
   umum:   { jas: '#2C3850', jas2: '#222C40', kemeja: '#F7F2EA', gaun: '#F8F1E8', gaun2: '#E6D8C8', bunga: ['#D98C7A', '#F0C5B0', '#F7E3D3'] },
   jawa:   { jas: '#33231A', jas2: '#251811', kemeja: '#33231A', gaun: '#5B2230', gaun2: '#431722', bunga: ['#F6EFE0', '#E9D7A8', '#FFFFFF'] },
+  minang: { jas: '#8E1B26', jas2: '#5E0E18', kemeja: '#8E1B26', gaun: '#8E1B26', gaun2: '#6B121C', bunga: ['#F6D98A', '#FFF3D6', '#D94B4B'] },
   islami: { jas: '#EFE7D6', jas2: '#D8CCB4', kemeja: '#FFFFFF', gaun: '#DCE5DA', gaun2: '#BDCDBF', bunga: ['#FFFFFF', '#EAD9B0', '#B9CDB9'] },
 };
 
@@ -61,6 +62,13 @@ function pria(gaya) {
 <path d='M-120 330H120L122 372H-122z' fill='${EMAS}'/><path d='M-124 372H124L128 720H-128z' fill='#7A5230'/>
 <g stroke='#E8C98A' stroke-width='5' opacity='.6' fill='none'>${[-190, -140, -90, -40, 10, 60].map((x) => `<path d='M${x} 720Q${x + 80} 560 ${x + 120} 376'/>`).join('')}</g>
 <path d='M30 110Q74 180 40 262' fill='none' stroke='#FFF8E8' stroke-width='9' stroke-dasharray='1 10' stroke-linecap='round'/>`;
+  } else if (gaya === 'minang') {
+    // Roki merah bersulam emas, sesamping songket
+    s += `<path d='M-28 66Q0 92 28 66L52 150Q0 190-52 150z' fill='${g.jas2}' stroke='${EMAS}' stroke-width='4'/>
+<path d='M-34 132Q0 164 34 132' stroke='#F6D98A' stroke-width='7' fill='none'/><path d='M0 150l12 14-12 14-12-14z' fill='#F6D98A'/>
+<g fill='${EMAS}'>${[[-60, 210], [60, 210], [-30, 236], [30, 236], [-64, 276], [64, 276], [0, 206], [0, 276]].map(([x, y]) => `<path d='M${x} ${y - 9}l9 9-9 9-9-9z'/>`).join('')}</g>
+<path d='M-120 318H120L124 376H-124z' fill='${EMAS}'/><path d='M-124 376H124L128 720H-128z' fill='#3A0C12'/>
+<g fill='none' stroke='${EMAS}' stroke-width='4'>${[420, 490, 560, 630, 700].map((y) => [-90, -30, 30, 90].map((x) => `<path d='M${x} ${y - 26}l24 26-24 26-24-26z'/>`).join('')).join('')}</g>`;
   } else {
     s += `<path d='M-28 66Q0 92 28 66L22 88Q0 102-22 88z' fill='${g.kemeja}'/><path d='M0 96V300' stroke='${EMAS}' stroke-width='3'/>
 <path d='M-13 96H13V250H-13z' fill='none' stroke='${EMAS}' stroke-width='2.5'/>${[122, 158, 194, 230].map((y) => `<circle cy='${y}' r='4' fill='${EMAS}'/>`).join('')}`;
@@ -71,6 +79,10 @@ function pria(gaya) {
   } else if (gaya === 'jawa') {
     s += `<path d='M-48-12C-58-68-24-82 0-82 28-82 58-66 48-12 28-32-28-32-48-12z' fill='#5A3A20'/>
 <g fill='none' stroke='#E0BE7C' stroke-width='3'><path d='M-47-20C-28-42 28-42 47-20'/><path d='M-40-52Q-14-34 0-32 14-34 40-52M-22-72Q-6-50 0-32 6-50 22-72'/></g>`;
+  } else if (gaya === 'minang') {
+    // Saluak: penutup kepala songket yang berlipat runcing
+    s += `<path d='M-48-10L-54-50-36-66-26-94-8-80 8-108 20-82 40-88 42-64 56-46 48-10Q0-38-48-10z' fill='${EMAS}' stroke='#8C5F1C' stroke-width='2.5' stroke-linejoin='round'/>
+<path d='M-50-26Q0-54 50-26M-36-66L-10-44M-8-80L6-46M20-82L18-46M42-64L30-42' stroke='#8E1B26' stroke-width='3.5' fill='none'/>`;
   } else {
     s += `<path d='M-46-14L-42-70Q0-86 42-70L46-14Q0-34-46-14z' fill='#1D1B1E'/><path d='M-45-26Q0-46 45-26' stroke='#4A464C' stroke-width='3' fill='none'/>`;
   }
@@ -85,12 +97,24 @@ function wanita(gaya) {
   if (gaya === 'jawa') belakang = `<ellipse cy='-44' rx='58' ry='38' fill='${RAMBUT}'/>${[-34, -17, 0, 17, 34].map((x) =>
     `<path d='M${x * 0.7}-62L${x * 1.5}-${112 - Math.abs(x) * 0.5}' stroke='${EMAS}' stroke-width='3'/>${kembang(x * 1.5, -(114 - Math.abs(x) * 0.5), 9, '#F0CF7F')}`).join('')}`;
 
+  if (gaya === 'minang') {
+    // Suntiang: mahkota kipas kembang goyang berlapis
+    const lapis = [[112, 17, 9], [92, 15, 10], [72, 12, 10]];
+    belakang = `<path d='M-92-14A92 96 0 0 1 92-14L50 6H-50z' fill='#B57C22'/>` + lapis.map(([r, n, b], k) =>
+      Array.from({ length: n }, (_, i) => { const a = Math.PI * (1.04 - 1.08 * (i / (n - 1))); const x = Math.cos(a) * r, y = -Math.sin(a) * r - 14;
+        return `<path d='M0-14L${x.toFixed(0)} ${y.toFixed(0)}' stroke='${EMAS}' stroke-width='1.6'/>` + kembang(+x.toFixed(1), +y.toFixed(1), b, ['#F6D98A', '#E8B544', '#FBE9B8'][k]); }).join('')).join('');
+  }
+
   let s = belakang + `<path d='M-24 66C-50 80-78 90-84 130-88 190-60 230-54 286-88 390-130 520-150 720H150C130 520 88 390 54 286 60 230 88 190 84 130 78 90 50 80 24 66Q0 96-24 66z' fill='${g.gaun}'/>
 <path d='M-54 286Q0 304 54 286' stroke='${g.gaun2}' stroke-width='6' fill='none'/>
 <path d='M-30 310Q-50 480-60 720M30 310Q50 480 60 720M0 312V720' stroke='${g.gaun2}' stroke-width='3' fill='none' opacity='.7'/>`;
   if (gaya === 'jawa') {
     s += `<path d='M-56 330H56Q96 460 120 720H-120Q-96 460-56 330z' fill='#7A5230'/><g stroke='#E8C98A' stroke-width='5' opacity='.6' fill='none'>${[-120, -70, -20, 30].map((x) => `<path d='M${x} 720Q${x + 60} 560 ${x + 70} 370'/>`).join('')}</g>
 <path d='M-24 70L0 190 24 70M0 190V340' stroke='${EMAS}' stroke-width='5' fill='none'/><circle cy='150' r='9' fill='${EMAS}'/>`;
+  } else if (gaya === 'minang') {
+    s += `<path d='M-24 66Q0 96 24 66L58 150Q0 200-58 150z' fill='${EMAS}'/><path d='M-40 112Q0 146 40 112M-50 136Q0 176 50 136' stroke='#8E1B26' stroke-width='4' fill='none'/>
+<path d='M-56 330H56Q96 460 120 720H-120Q-96 460-56 330z' fill='${EMAS}'/><g fill='none' stroke='#8E1B26' stroke-width='4'>${[400, 470, 540, 610, 680].map((y) => [-54, 0, 54].map((x) => `<path d='M${x} ${y - 28}l24 28-24 28-24-28z'/>`).join('')).join('')}</g>
+<g fill='${EMAS}'>${[[-34, 220], [34, 220], [0, 236], [-44, 262], [44, 262]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='5'/>`).join('')}</g>`;
   } else if (gaya === 'umum') {
     s += `<path d='M-24 66Q0 128 24 66Q0 96-24 66z' fill='${KULIT2}'/><path d='M-30 76Q0 136 30 76' stroke='${g.gaun2}' stroke-width='4' fill='none' stroke-dasharray='1 8' stroke-linecap='round'/>`;
   }
@@ -106,6 +130,10 @@ ${kembang(-34, -46, 12, g.bunga[1])}${kembang(-14, -60, 13, g.bunga[2])}${kemban
     atas = `<path d='M-46 4C-56-50-26-62 0-62 26-62 56-50 46 4L41-12 31-20 26-8 16-26 0-12-16-26-26-8-31-20-41-12z' fill='${RAMBUT}'/>
 <path d='M-46-34Q0-72 46-34' stroke='${EMAS}' stroke-width='7' fill='none'/><circle cy='-55' r='6' fill='#F7E2A6'/>
 <path d='M48-30Q74 60 60 180' fill='none' stroke='#FFF8E8' stroke-width='11' stroke-dasharray='1 11' stroke-linecap='round'/><circle cx='-45' cy='24' r='5' fill='${EMAS}'/><circle cx='45' cy='24' r='5' fill='${EMAS}'/>`;
+  } else if (gaya === 'minang') {
+    atas = `<path d='M-46 6C-54-44-26-60 0-60 26-60 54-44 46 6 40-20 20-36 0-36-20-36-40-20-46 6z' fill='${RAMBUT}'/>
+<path d='M-50-16Q0-74 50-16' stroke='#F6D98A' stroke-width='10' fill='none'/>${[-40, -24, -8, 8, 24, 40].map((x) => `<circle cx='${x}' cy='${(-46 + x * x * 0.014).toFixed(1)}' r='4.5' fill='#8E1B26'/>`).join('')}
+<path d='M-50-12v58M50-12v58' stroke='${EMAS}' stroke-width='6' stroke-dasharray='1 9' stroke-linecap='round'/>`;
   } else {
     atas = `<path fill-rule='evenodd' d='M0-70C-50-70-62-26-56 20-54 70-92 110-88 170-40 210 40 210 88 170 92 110 54 70 56 20 62-26 50-70 0-70zM0-42C28-42 37-20 36 6 35 34 18 50 0 50-18 50-35 34-36 6-37-20-28-42 0-42z' fill='#F4EDDF'/>
 <path d='M-42 52Q0 96 44 46M-60 104Q0 156 62 96' stroke='#D9CCB3' stroke-width='4' fill='none'/>
@@ -129,7 +157,7 @@ ${Array.from({ length: 25 }, (_, i) => { const a = Math.PI + (i / 24) * Math.PI;
 ${[[60, 90], [150, 150], [250, 180], [350, 180], [450, 150], [540, 90]].map(([x, y]) => `<circle cx='${x}' cy='${y + 14}' r='38' fill='#F9D58A' opacity='.18'/><circle cx='${x}' cy='${y + 14}' r='11' fill='#FBE3AC'/>`).join('')}
 <path d='M0 60Q300 290 600 60' stroke='#0F1322' stroke-width='3' fill='none'/><path d='M0 700Q300 620 600 700V900H0z' fill='#2A2438'/>`,
 };
-const POLOS = { umum: ['#C9D2D6', '#EFE3D6'], jawa: ['#8A6238', '#D9B77E'], islami: ['#5F8574', '#C6D6C4'] };
+const POLOS = { umum: ['#C9D2D6', '#EFE3D6'], jawa: ['#8A6238', '#D9B77E'], islami: ['#5F8574', '#C6D6C4'], minang: ['#4A0F17', '#A83A3A'] };
 
 // ---------- Susunan gambar ----------
 

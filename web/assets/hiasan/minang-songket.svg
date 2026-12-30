@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <!-- Tenun songket: wajik & bintang emas (latar gelap template Minang) -->
+  <g fill="none" stroke="#D9A441" stroke-width="1.2"><path d="M28 2L54 28 28 54 2 28z"/><path d="M28 11L45 28 28 45 11 28z" stroke-dasharray="3 2"/></g>
+  <path d="M28 19l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#D9A441"/>
+  <path d="M0-5l5 5-5 5zM56-5v10l-5-5zM0 51v10l5-5zM56 51v10l-5-5z" fill="#D9A441"/>
+</svg>

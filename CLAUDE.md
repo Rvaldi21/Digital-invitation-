@@ -91,7 +91,7 @@ Semua harus memakai paket gratis sampai ada pemasukan.
   hijau daun `#3E5C4A`, emas prada `#B08D57`, motif batik **kawung**;
   huruf Instrument Serif (judul) + Plus Jakarta Sans (teks). Diatur di `:root`
   pada `web/assets/css/undangan.css`.
-- **Sistem template** (7 template: klasik, rustic, islami, jawa, modern, taman, keraton):
+- **Sistem template** (9 template: klasik, rustic, islami, jawa, modern, taman, keraton, minang, pantai):
   - Daftar & teks khusus tiap template di `config.js → TEMPLATES`
     (label, description, color, TEXT opsional, QUOTE opsional).
   - HTML sama untuk semua template. `undangan.css` = tampilan dasar + klasik,
@@ -193,8 +193,21 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     modern = majalah rata kiri, tanpa kotak, foto hitam-putih; taman = foto bentuk kelopak +
     bunga di atas kartu; keraton = pendopo joglo (atap `hiasan/keraton-joglo.svg` di atas
     kartu mempelai & acara, mempelai berdampingan dalam gapura di papan gelap, pita batik
-    tegak sebagai garis waktu cerita, galeri berbingkai emas ganda). Miring memakai properti `rotate`, BUKAN
+    tegak sebagai garis waktu cerita, galeri berbingkai emas ganda);
+    minang = papan beratap gonjong, pita pucuk rebung di tepi kartu acara, garis waktu tiga
+    warna marawa; pantai = foto batu pantai zig-zag, kepala kartu bertepi ombak. Miring memakai properti `rotate`, BUKAN
     `transform` (transform dipakai animasi masuk).
+  - **Sampul klasik = etiket kain batik** (30 Des 2026): kain kawung penuh
+    (`hiasan/klasik-kain.svg`), label kertas `klasik-etiket.svg` lewat border-image, foto
+    sampul dalam medali (`.cover__ikon`) berhias kawung emas timbul; tanpa foto → hiasannya saja.
+  - **Gambar timbul** (30 Des 2026, usul pemilik): dibuat di ChatGPT lewat akun pemilik (PNG
+    transparan), dipotong & dikompres ke WebP ≤ ±110 KB di `web/assets/hiasan/`:
+    `klasik-kawung.webp`, `pantai-sudut.webp`, `minang-rumah.webp`.
+  - **Minang** (30 Des 2026): rumah gadang (`.cover::after`), umbul-umbul marawa, pita pucuk
+    rebung diam di tepi atas & bawah layar (`body::before/::after`, di depan isi); demo
+    memakai ilustrasi gaya `minang` (saluak & suntiang). Huruf Yeseva One + Mulish.
+  - **Pantai senja** (30 Des 2026): matahari di ufuk (letaknya token `--ufuk`), tiga lapis
+    ombak bergerak, pelepah kelapa. Huruf Forum + Figtree.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -227,7 +240,7 @@ web/assets/js/api.js           penghubung Supabase
 web/assets/js/undangan.js      render halaman (pakai textContent, anti-XSS)
 web/assets/js/demo-data.js     data contoh
 web/assets/css/undangan.css    tampilan dasar + template klasik
-web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, keraton
+web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, keraton, minang, pantai
 web/index.html                 beranda = halaman jualan (hero, fitur, template, paket, cara pesan, FAQ)
 web/assets/css/beranda.css     tampilan beranda (nila + emas)
 web/assets/js/beranda.js       isi beranda dari config.js (TEMPLATES + BERANDA)
@@ -361,13 +374,18 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       - Diuji 281 skenario undangan + 11 + 34 skenario admin & beranda (Supabase tiruan) — lulus.
         Belum dicek dengan akun & foto asli.
 
+- [x] **Sampul klasik baru + template ke-8 Adat Minang & ke-9 Pantai senja** (30 Des 2026).
+      Diuji 355 skenario undangan (9 template) + 11 + 34 skenario admin & beranda — lulus.
+      Belum dicek dengan foto asli & di HP sungguhan; istilah Minang ("Baralek Gadang",
+      "Tarimo kasih") sebaiknya dicek orang Minang.
+
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.
-2. Pemilik menilai 7 template (terutama Taman & tampilan per layar) dari HP; sesuaikan warna/huruf sesuai selera.
+2. Pemilik menilai 9 template (terutama Taman & tampilan per layar) dari HP; sesuaikan warna/huruf sesuai selera.
 3. Pemilik meninjau harga & isi paket di beranda.
 4. Opsi 2 (pelanggan login & edit sendiri) — dibahas 26 Okt 2026, ditunda sampai
    ada pelanggan. Perlu: tampilan khusus pelanggan di panel (sekarang non-admin
