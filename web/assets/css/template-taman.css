@@ -1,6 +1,8 @@
 /* =====================================================================
    template-taman.css — TEMPLATE "TAMAN BUNGA"
-   Biru kabut & krem, bunga cat air, gapura taman, kelopak berjatuhan.
+   Lorong gapura mawar timbul, bukit berkabut, padang bunga di tepi bawah
+   layar, kelopak berjatuhan. Gambar taman-gapura/-tiang/-krans/-padang
+   dibuat oleh alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: cukup menimpa nilai :root (warna, huruf,
    motif) dan beberapa gaya khusus template ini.
    ===================================================================== */
@@ -43,16 +45,42 @@
   --sudut-ukuran: clamp(150px, 46vw, 240px);
   --bingkai-garis: none;
 
-  /* Latar diam: gapura taman berkabut + bunga di sudut atas + kelopak berjatuhan */
-  --layar-gambar: url("/assets/hiasan/taman-latar.svg");
+  /* Latar diam: bukit berkabut + bunga di sudut atas + kelopak berjatuhan */
+  --layar-gambar: url("/assets/hiasan/taman-bukit.svg");
   --layar-sudut-ukuran: clamp(120px, 36vw, 190px);
   --layar-redup: .95;
   --layar-kelopak: url("/assets/hiasan/taman-kelopak.svg");
 }
 
-/* Sampul: pemandangan taman yang sama dengan latar */
-.cover { background: var(--latar) url("/assets/hiasan/taman-latar.svg") center bottom / auto 100% repeat-x; }
-.cover .hiasan__sudut--kiri-bawah, .cover .hiasan__sudut--kanan-bawah { display: none; }
+/* ---------- Sampul: gapura mawar (lengkung + tiang yang diulang) di tengah taman ---------- */
+.cover {
+  --gapura: min(100vw, 76svh, 44rem);   /* lebar gapura */
+  background: url("/assets/hiasan/taman-bukit.svg") center bottom / auto 44svh repeat-x, linear-gradient(180deg, #DCE8EC, #F6F1E8 55%);
+  padding: calc(var(--gapura) * .315) 1rem calc(3.2rem + env(safe-area-inset-bottom));
+}
+.cover .hiasan > .hiasan__sudut { display: none; }
+.cover .hiasan > .hiasan__atas {
+  left: 50%; right: auto; width: var(--gapura); height: calc(var(--gapura) * .65); translate: -50% 0;
+  background: url("/assets/hiasan/taman-gapura.webp") center / 100% 100%;
+}
+.cover .hiasan::before {
+  content: ''; position: absolute; left: 50%; translate: -50% 0; width: var(--gapura);
+  top: calc(var(--gapura) * .65 - 1px); bottom: 0;
+  background: url("/assets/hiasan/taman-tiang.webp") center top / 100% auto repeat-y;
+}
+.cover .hiasan > .hiasan__bawah { height: clamp(80px, 14svh, 130px); background: url("/assets/hiasan/taman-padang.webp") center bottom / auto 100% repeat-x; }
+.cover__inner { max-width: calc(var(--gapura) * .74); }
+.cover .amplop { width: min(calc(var(--gapura) * .7), 20rem, 38svh); }
+
+/* Padang bunga diam di tepi bawah layar, di DEPAN isi */
+body::after {
+  content: ''; position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: 54px; pointer-events: none;
+  background: url("/assets/hiasan/taman-padang.webp") center top / auto 84px repeat-x;
+}
+.layar > .layar__gambar { background: url("/assets/hiasan/taman-bukit.svg") center bottom / auto 40svh repeat-x, linear-gradient(180deg, #E6EEF0, #F6F1E8 60%); opacity: .5; }
+/* Hitung mundur & penutup: taman yang sama di waktu senja */
+.section--dark, .closing { background: linear-gradient(rgba(54,80,94,.95), rgba(54,80,94,.8)), url("/assets/hiasan/taman-bukit.svg") center bottom / auto 40svh repeat-x, #36505E; }
+.closing .hiasan__sudut--kiri-bawah, .closing .hiasan__sudut--kanan-bawah { display: none; }
 
 /* Di latar diam, bunga hanya di sudut atas (bagian bawah sudah ada semak bunga) */
 .layar__sudut--kiri-bawah, .layar__sudut--kanan-bawah { display: none; }
@@ -69,6 +97,8 @@
   color: var(--aksen); opacity: 1;
 }
 .cover__names, .hero__names, .person__name, .closing__names { font-weight: 500; }
+.cover__names { font-size: clamp(2.4rem, min(13vw, 6.8svh), 4.25rem); max-width: calc(var(--gapura) * .66); }
+@media (min-aspect-ratio: 1/1) { .cover__names { font-size: clamp(1.8rem, 5.5svh, 3.4rem); } }
 .cover__amp, .hero__amp, .couple__amp { font-family: 'Great Vibes', cursive; font-style: normal; }
 .section__title, .event__title, .messages__title, .gift__bank { font-weight: 600; }
 
@@ -86,6 +116,20 @@
 }
 
 /* ---------- Susunan khas: kelopak & kartu bertangkai bunga ---------- */
+/* Mempelai: foto di dalam rangkaian mawar, berselang kiri-kanan */
+.intro--foto .couple { --foto: min(28vw, 8rem, 15svh); gap: .25rem; }
+.intro--foto .person { position: relative; grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: left; column-gap: .5rem; }
+.intro--foto .person__foto { width: var(--foto); margin: calc(var(--foto) * .3); grid-row: 1 / 3; box-shadow: none; }
+.intro--foto .person::before {
+  content: ''; position: absolute; z-index: 1; left: calc(var(--foto) * .03); top: 50%; translate: 0 -50%;
+  width: calc(var(--foto) * 1.54); aspect-ratio: 1; background: url("/assets/hiasan/taman-krans.webp") center / contain no-repeat;
+}
+.intro--foto .person__name { align-self: end; font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+.intro--foto .person__parents { align-self: start; }
+.intro--foto .person:last-child { grid-template-columns: 1fr auto; justify-items: end; text-align: right; }
+.intro--foto .person:last-child .person__foto { grid-column: 2; }
+.intro--foto .person:last-child::before { left: auto; right: calc(var(--foto) * .03); }
+
 .gallery button { border-radius: 38% 8px 38% 8px; }
 .gallery button:nth-child(even) { border-radius: 8px 38% 8px 38%; }
 .gallery--odd button:first-child { border-radius: 90px 14px 90px 14px; }
@@ -98,6 +142,7 @@
 
 /* Layar pendek (HP kecil): bunga & nama sampul dikecilkan supaya tidak bertabrakan */
 @media (max-height: 700px) and (max-width: 40rem) {
-  .cover { --sudut-ukuran: 104px; }
-  .cover .cover__names { font-size: clamp(1.9rem, min(11vw, 6svh), 3.5rem); line-height: 1.02; }
+  .cover .cover__names { font-size: clamp(1.7rem, min(10.5vw, 5.4svh), 3.5rem); line-height: 1.02; }
+  .cover__lead { font-size: 1.7rem; }
+  .cover__inner { gap: .8rem !important; }
 }

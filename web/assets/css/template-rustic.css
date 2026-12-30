@@ -1,6 +1,8 @@
 /* =====================================================================
    template-rustic.css — TEMPLATE "RUSTIC"
-   Krem & cokelat hangat, ranting daun. Sampul terang.
+   Meja kenangan: papan kayu dilihat dari atas, kertas sobek, amplop kraft,
+   foto polaroid digantung di tali. Gambar kayu/kertas/jepitan dibuat
+   oleh alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: cukup menimpa nilai :root (warna, huruf,
    motif) dan beberapa gaya khusus template ini.
    ===================================================================== */
@@ -9,8 +11,9 @@
 
 :root {
   /* Sisi kiri-kanan di PC: kain cokelat bermotif ranting */
+  --kayu: url("/assets/hiasan/rustic-kayu.webp");
   --sisi-warna: #5B4433;
-  --sisi-lapis: rgba(91,68,51,.35);
+  --sisi-lapis: rgba(40,24,14,.12);
   --sisi-bingkai: 0 0 0 10px #EADCC8, 0 0 50px rgba(0,0,0,.4);
 
   /* Warna */
@@ -34,9 +37,9 @@
   --ornamen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B4875B' stroke-width='1.2' stroke-linecap='round'%3E %3Cpath d='M20 37 V5'/%3E%3Cpath d='M20 13 q-8 -2 -10 -9 q8 1 10 9z'/%3E%3Cpath d='M20 13 q8 -2 10 -9 q-8 1 -10 9z'/%3E %3Cpath d='M20 22 q-9 -1 -12 -8 q9 0 12 8z'/%3E%3Cpath d='M20 22 q9 -1 12 -8 q-9 0 -12 8z'/%3E %3Cpath d='M20 31 q-7 0 -10 -6 q7 0 10 6z'/%3E%3Cpath d='M20 31 q7 0 10 -6 q-7 0 -10 6z'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Sampul terang, bagian gelap cokelat */
-  --sampul-latar: var(--latar);
+  --sampul-latar: #5B4433;
   --sampul-teks:  var(--gelap);
-  --sampul-lapis: radial-gradient(ellipse at center, rgba(244,236,225,.97) 35%, rgba(244,236,225,.8) 100%);
+  --sampul-lapis: none;
   --gelap-lapis:  linear-gradient(rgba(74,55,40,.93), rgba(74,55,40,.93));
 
   /* Hiasan: buket mawar & daun kering di sudut kiri-atas dan kanan-bawah */
@@ -50,8 +53,29 @@
 /* Buket hanya di dua sudut yang berseberangan */
 .hiasan__sudut--kanan-atas, .hiasan__sudut--kiri-bawah { display: none; }
 
-/* Tombol di sampul terang */
-.cover .btn--light { background: var(--utama); color: var(--kartu); }
+/* ---------- Kayu: sampul, hitung mundur, penutup, dan sisi kiri-kanan di PC ---------- */
+.cover, .section--dark, .closing {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(20,10,4,.5)), linear-gradient(rgba(40,24,14,.12), rgba(40,24,14,.12)), var(--kayu) center top / 700px, #5B4433;
+}
+.section--dark, .closing { background: linear-gradient(rgba(40,24,14,.5), rgba(40,24,14,.5)), var(--kayu) center top / 700px, #5B4433; text-shadow: 0 1px 3px rgba(20,10,4,.6); }
+.section--dark .btn { text-shadow: none; }
+@media (min-width: 60rem) {
+  html[data-template="rustic"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--kayu) center top / 900px, var(--sisi-warna); }
+}
+
+/* Sampul: kertas sobek berisi nama, terselip di belakang amplop */
+.cover { --amplop-l: min(80vw, 20rem, 40svh); }
+.cover__inner { gap: 1.1rem; padding-top: 2.4rem; }
+.cover__inner::before {
+  content: ''; position: absolute; z-index: -1; top: -.5rem; left: 50%;
+  bottom: calc(48px + 1.1rem + var(--amplop-l) * .3);
+  width: min(88vw, 23rem); translate: -50% 0; rotate: -1.2deg;
+  background: url("/assets/hiasan/rustic-kertas.webp") center / 100% 100% no-repeat;
+}
+.cover .amplop { width: var(--amplop-l); }
+.cover__names { font-size: clamp(2.6rem, min(13.5vw, 7.4svh), 4.5rem); max-width: min(76vw, 19rem); }
+@media (min-aspect-ratio: 1/1) { .cover__names { font-size: clamp(1.8rem, 5.6svh, 2.9rem); } }
+.cover .btn--light { background: #FBF4E6; color: var(--gelap); box-shadow: 0 5px 14px rgba(20,10,4,.45); }
 
 /* Nama & judul memakai huruf miring yang lembut */
 .cover__names, .hero__names, .person__name, .closing__names { font-style: italic; font-weight: 500; }
@@ -69,12 +93,25 @@
 .amplop__nama { font-style: italic; }
 
 /* ---------- Susunan khas: meja kenangan (foto polaroid, kartu dijahit) ---------- */
-.person__foto {
-  width: min(30vw, 8.5rem, 13.5svh); aspect-ratio: 5 / 6;
-  border: 6px solid #FFFDF9; border-bottom-width: 16px; border-radius: 2px;
-  box-shadow: 0 6px 16px rgba(74,55,40,.22); rotate: -3deg;
+/* Mempelai: dua foto berdampingan, dijepit di tali */
+.intro--foto .couple { position: relative; grid-template-columns: 1fr auto 1fr; gap: .4rem; align-items: start; padding-top: 1.6rem; }
+.intro--foto .couple::before {
+  content: ''; position: absolute; top: 1.1rem; left: -3rem; right: -3rem; height: 11px;
+  background: url("/assets/hiasan/rustic-tali.svg") center / auto 100% repeat-x; filter: drop-shadow(0 3px 2px rgba(74,55,40,.3));
 }
-.couple .person:last-child .person__foto { rotate: 3deg; }
+.intro--foto .couple__amp { align-self: start; margin-top: 21svh; }
+.person { position: relative; }
+.person__foto {
+  width: min(39vw, 11rem, 24svh); aspect-ratio: 5 / 6; margin: .3rem 0 1.4rem;
+  border: 8px solid #FFFDF9; border-bottom-width: 26px; border-radius: 2px;
+  box-shadow: 0 8px 20px rgba(74,55,40,.3); rotate: -2.5deg;
+}
+.couple .person:last-child .person__foto { rotate: 2.5deg; }
+.intro--foto .person::before {
+  content: ''; position: absolute; z-index: 1; top: -1.35rem; left: 50%; width: 22px; height: 54px; translate: -50% 0;
+  background: url("/assets/hiasan/rustic-jepit.webp") center / contain no-repeat;
+}
+.intro--foto .person__name { font-size: clamp(1.6rem, 7vw, 2.1rem); }
 .gallery { gap: .8rem; }
 .gallery--odd button:first-child img { aspect-ratio: 9 / 5; }
 .gallery button {
@@ -85,10 +122,18 @@
 .gallery button:nth-child(3n) { rotate: -.6deg; }
 @media (min-width: 60rem) { :root { --layar-redup: .95; } }   /* buket di sisi PC tetap cerah */
 /* Kartu acara: jahitan benang di tepinya */
-.event { border: 0; outline: 1px dashed var(--aksen); outline-offset: -9px; box-shadow: 0 6px 18px rgba(74,55,40,.08); }
+.event { border: 0; outline: 1px dashed var(--aksen); outline-offset: -9px; box-shadow: 0 6px 18px rgba(74,55,40,.12); position: relative; }
+.event::before {   /* selotip kertas di tepi atas kartu */
+  content: ''; position: absolute; top: -13px; left: 50%; width: 92px; height: 26px; translate: -50% 0; rotate: -2deg;
+  background: repeating-linear-gradient(90deg, rgba(176,84,62,.62) 0 7px, rgba(190,104,80,.62) 7px 14px);
+  clip-path: polygon(0 0, 2% 20%, 0 40%, 2% 60%, 0 80%, 2% 100%, 98% 100%, 100% 80%, 98% 60%, 100% 40%, 98% 20%, 100% 0);
+}
+.events { gap: 1.6rem; }
 
 /* Layar pendek (HP kecil): bunga & nama sampul dikecilkan supaya tidak bertabrakan */
 @media (max-height: 700px) and (max-width: 40rem) {
   .cover { --sudut-ukuran: 118px; }
-  .cover .cover__names { font-size: clamp(1.9rem, min(11vw, 6svh), 3.5rem); line-height: 1.02; }
+  .layar__sudut--kiri-bawah, .layar__sudut--kanan-bawah { display: none; }   /* nama orang tua tidak tertimpa bunga */
+  .cover .cover__names { font-size: clamp(1.8rem, min(11vw, 5.8svh), 3.5rem); line-height: 1.02; }
+  .cover__inner { gap: .8rem; padding-top: 1.9rem; }
 }

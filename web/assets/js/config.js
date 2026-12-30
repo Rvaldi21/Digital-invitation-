@@ -87,7 +87,7 @@ window.APP_CONFIG = {
     },
     rustic: {
       label: 'Rustic',
-      description: 'Krem & cokelat hangat, sampul amplop bersegel lilin, buket mawar.',
+      description: 'Meja kayu, kertas sobek, amplop bersegel lilin, foto dijepit di tali.',
       color: '#F4ECE1',
       AMPLOP: true,
       TEXT: { coverLead: 'The Wedding of' },
@@ -138,7 +138,7 @@ window.APP_CONFIG = {
     },
     taman: {
       label: 'Taman bunga',
-      description: 'Biru kabut & krem, sampul amplop, bunga cat air, kelopak berjatuhan.',
+      description: 'Lorong gapura mawar, sampul amplop, rangkaian bunga, kelopak berjatuhan.',
       color: '#F4F1EA',
       AMPLOP: true,
       TEXT: { coverLead: 'The Wedding of' },
