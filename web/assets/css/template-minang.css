@@ -1,7 +1,8 @@
 /* =====================================================================
    template-minang.css — TEMPLATE "ADAT MINANG"
-   Merah marun, emas songket & hitam: rumah gadang bergonjong, umbul-umbul
-   marawa, pita pucuk rebung.
+   Rumah gadang di kaki gunung kembar saat senja, marawa bertiang tinggi,
+   hiasan pelaminan bersulam, songket timbul, pita pucuk rebung.
+   Gambar minang-*.webp (selain -rumah) dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
    ===================================================================== */
 
@@ -51,7 +52,8 @@
 
   /* Sisi kiri-kanan di PC: merah bertenun songket */
   --sisi-warna: #5E0E18;
-  --sisi-lapis: rgba(94,14,24,.6);
+  --songket: url("/assets/hiasan/minang-songket-timbul.webp");
+  --sisi-lapis: rgba(60,6,14,.25);
   --sisi-bingkai: 0 0 0 1px var(--emas), 0 0 0 9px var(--hitam), 0 0 0 10px var(--emas), 0 0 60px rgba(0,0,0,.5);
 }
 
@@ -67,10 +69,34 @@ body::before { top: 0; }
 body::after { bottom: 0; }
 
 /* ---------- Sampul: rumah gadang diapit marawa ---------- */
-.cover { padding-bottom: calc(min(58vw, 29svh, 19.5rem) + 2.6rem); }
+.cover {
+  --pelaminan: clamp(84px, 14svh, 128px);
+  --marawa: 40svh;                           /* tinggi tiang marawa */
+  --rumah: min(88vw, 43svh, 30rem);          /* lebar rumah gadang */
+  background: url("/assets/hiasan/minang-gunung.svg") center bottom / auto 48svh repeat-x,
+    linear-gradient(180deg, #4A0F17, #8E1B26 34%, #C8452C 56%, #F0A04B 72%, #F9D583 88%);
+  padding-top: calc(var(--pelaminan) + .4rem);
+  padding-bottom: calc(var(--rumah) * .642 + 2.6rem);
+}
+.cover .hiasan > .hiasan__atas { height: var(--pelaminan); background: url("/assets/hiasan/minang-pelaminan.webp") center top / auto 100% repeat-x; }
+.cover .hiasan > .hiasan__sudut {
+  top: auto; bottom: 26px; width: calc(var(--marawa) * .243); height: var(--marawa);
+  background: url("/assets/hiasan/minang-marawa-tiang.webp") center bottom / contain no-repeat; transform-origin: bottom;
+}
+.cover .hiasan > .hiasan__sudut--kiri-atas { left: max(-6px, calc(50% - var(--rumah) * .5 - var(--marawa) * .2)); }
+.cover .hiasan > .hiasan__sudut--kanan-atas { right: max(-6px, calc(50% - var(--rumah) * .5 - var(--marawa) * .2)); }
+
+/* Layar melebar: nama tamu tidak sampai ke tiang marawa */
+@media (min-aspect-ratio: 1/1) { .cover__guest { max-width: calc(var(--rumah) * .8); } }
+
+/* Songket timbul: hitung mundur, penutup, sisi PC */
+.section--dark, .closing { background: linear-gradient(rgba(84,12,22,.88), rgba(84,12,22,.88)), var(--songket) center top / 90px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="minang"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--songket) center top / 104px, var(--sisi-warna); }
+}
 .cover::after {   /* rumah gadang berdiri di atas pita pucuk rebung */
   content: ''; position: absolute; left: 50%; bottom: calc(var(--bawah-tinggi) - 2px); translate: -50% 0;
-  width: min(90vw, 45svh, 30rem); aspect-ratio: 900 / 577;
+  width: var(--rumah); aspect-ratio: 900 / 577; filter: drop-shadow(0 4px 10px rgba(30,4,8,.5));
   background: url("/assets/hiasan/minang-rumah.webp") center bottom / contain no-repeat;   /* gambar timbul */
 }
 .hiasan > .hiasan__sudut {   /* umbul-umbul marawa menjuntai dari pita atas */
@@ -80,7 +106,7 @@ body::after { bottom: 0; }
 .hiasan > .hiasan__sudut--kiri-atas { left: 6px; }
 .hiasan > .hiasan__sudut--kanan-atas { right: 6px; }
 .hiasan > .hiasan__sudut--kiri-bawah, .hiasan > .hiasan__sudut--kanan-bawah { display: none; }
-.cover__inner { gap: clamp(.7rem, 2svh, 1.3rem); padding-inline: 1.6rem; }
+.cover__inner { gap: clamp(.5rem, 1.5svh, 1.2rem); padding-inline: 1.6rem; }
 .cover__lead { color: var(--emas); font-size: 1.15rem; opacity: 1; }
 .cover__names { font-size: clamp(2.1rem, min(10.8vw, 7.2svh), 4rem); line-height: 1.05; color: var(--sampul-teks); }
 .cover__amp, .hero__amp, .couple__amp { font-style: normal; }
@@ -99,14 +125,14 @@ body::after { bottom: 0; }
 /* ---------- Susunan khas ---------- */
 /* Mempelai: papan di bawah atap gonjong, foto berdampingan */
 .couple {
-  --atap: clamp(64px, 20vw, 88px);
+  --atap: clamp(88px, 28vw, 150px);
   position: relative; margin-top: calc(var(--atap) - .5rem); padding: 1.4rem 1rem 1.5rem;
   background: var(--kartu); border: 2px solid var(--utama); border-top: 0;
   box-shadow: inset 0 0 0 4px var(--kartu), inset 0 0 0 5px var(--aksen);
 }
 .couple::before {
-  content: ''; position: absolute; left: -14px; right: -14px; bottom: calc(100% - 2px); height: var(--atap);
-  background: url("/assets/hiasan/minang-gonjong.svg") center / 100% 100% no-repeat;
+  content: ''; position: absolute; left: -14px; right: -14px; bottom: calc(100% - 8px); aspect-ratio: 800 / 250;
+  background: url("/assets/hiasan/minang-atap.webp") center / 100% 100% no-repeat;
 }
 .person__name { font-size: 1.9rem; line-height: 1.1; color: var(--utama); }
 .section.intro--foto .couple { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 .5rem; }

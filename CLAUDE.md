@@ -237,14 +237,24 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       bawah), lebarnya token `--gapura`; foto mempelai dalam krans bunga; padang bunga diam di
       tepi bawah layar (`body::after`, di depan isi). `taman-latar.svg` sudah tidak dipakai.
   - **Islami & Adat Jawa diperbarui** (31 Des 2026), gambar dari `alat/gambar-hiasan.js`:
-    - islami: dinding keramik zellige (`--keramik`) di sampul, hitung mundur, penutup & sisi PC;
-      mihrab emas di sampul (`--mihrab` = lebarnya; `.hiasan::after` lengkung, `::before` tiang),
-      langit malam + lentera + masjid ada di `.hiasan__bingkai` yang dipotong `islami-topeng.svg`;
-      foto mempelai dalam relung (`islami-relung*`).
+    - islami: **suasana akad nikah** (versi langit malam + sabit + lentera + masjid diganti di
+      hari yang sama karena menurut pemilik "seperti event Lebaran" → JANGAN pakai unsur itu
+      lagi). Gading + sage + emas: dinding keramik zellige gading (`--keramik`), mihrab emas di
+      sampul (`--mihrab` = lebarnya; `.hiasan::after` lengkung, `::before` tiang), cincin kawin
+      (`--cincin`) & cahaya di `.hiasan__bingkai` yang dipotong `islami-topeng.svg`, mawar putih
+      di sudut (`islami-mawar.webp`); foto mempelai dalam relung (`islami-relung*`).
     - jawa: panggung wayang di sampul (`--tirai`, `--lampu` blencong, `--gunungan`, `--gedebog`),
       batik parang timbul (`--batik`), tirai diam di tepi atas layar, foto mempelai dalam bingkai
       kayon (`jawa-kayon*`).
     - `islami-gapura.svg` & `jawa-parang.svg` di sampul sudah diganti (parang.svg masih di penutup).
+  - **Minang & Pantai diperbarui** (31 Des 2026), gambar dari `alat/gambar-hiasan.js`:
+    - minang: sampul = rumah gadang di kaki gunung kembar saat senja (`minang-gunung.svg`), marawa
+      bertiang (`--marawa` tingginya, `--rumah` lebar rumah), hiasan pelaminan di atas
+      (`--pelaminan`), songket timbul (`--songket`) di hitung mundur, penutup & sisi PC, atap
+      gonjong timbul di atas papan mempelai.
+    - pantai: ombak kertas berlapis `pantai-laut-1..3` (jarak geser animasi = 3,2 × tinggi gambar
+      supaya mulus), pasir, awan, pinisi (`.hiasan__bingkai`), hitung mundur & penutup di bawah
+      laut (karang), foto mempelai dalam lingkaran tali tambang.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -270,7 +280,7 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
-alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa (WebP & SVG)
+alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -436,6 +446,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Rustic (meja kayu) & Taman (gapura mawar) diperbarui** (31 Des 2026). Diuji ulang semua
       skenario undangan (15 template), 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
+
+- [x] **Minang & Pantai diperbarui, Islami diubah jadi suasana akad nikah** (31 Des 2026). Diuji
+      577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto
+      asli & di HP sungguhan. Hiasan pelaminan & marawa sebaiknya dicek orang Minang.
 
 - [x] **Islami (mihrab & keramik) & Adat Jawa (panggung wayang) diperbarui** (31 Des 2026). Diuji
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto

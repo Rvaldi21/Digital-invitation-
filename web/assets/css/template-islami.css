@@ -1,8 +1,9 @@
 /* =====================================================================
    template-islami.css — TEMPLATE "ISLAMI ELEGAN"
-   Dinding keramik zellige timbul dan mihrab emas; di dalam lengkungnya
-   langit malam, sabit, lentera & masjid. Ayat QS Ar-Rum: 21.
-   Gambar islami-zellige/-mihrab/-tiang/-relung dari alat/gambar-hiasan.js.
+   Suasana akad nikah: dinding zellige gading, mihrab emas, mawar putih,
+   sepasang cincin. Ayat QS Ar-Rum: 21. Sengaja TANPA sabit, lentera, dan
+   masjid malam hari (kesannya jadi seperti acara Lebaran).
+   Gambar islami-*.webp dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: cukup menimpa nilai :root (warna, huruf,
    motif) dan beberapa gaya khusus template ini.
    ===================================================================== */
@@ -10,18 +11,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Nunito+Sans:wght@400;600&display=swap');
 
 :root {
-  /* Sisi kiri-kanan di PC: zamrud bermotif bintang */
+  /* Sisi kiri-kanan di PC: zellige gading */
   --keramik: url("/assets/hiasan/islami-zellige.webp");
-  --sisi-lapis: rgba(8,38,31,.3);
+  --sisi-lapis: rgba(251,248,241,.45);
+  --sisi-bingkai: 0 0 0 1px #C9A864, 0 0 0 7px #FBF7EE, 0 0 0 8px #C9A864, 0 0 50px rgba(120,95,50,.35);
 
   /* Warna */
-  --gelap:  #0E3B31;  /* hijau zamrud tua: sampul & teks utama */
-  --latar:  #F4F1E8;  /* putih gading: latar halaman */
-  --utama:  #0F5A47;  /* hijau zamrud: tombol */
-  --aksen:  #C9A24A;  /* emas: ornamen & garis */
-  --kartu:  #FFFDF6;  /* kartu & kolom isian */
-  --redup:  #5C6A64;  /* teks pendukung */
-  --garis:  #DCD6C3;  /* garis tepi */
+  --gelap:  #33493F;  /* hijau sage tua: teks utama */
+  --latar:  #FBF8F1;  /* gading: latar halaman */
+  --utama:  #5B7767;  /* sage: tombol */
+  --aksen:  #A8813A;  /* emas: ornamen & garis */
+  --kartu:  #FFFFFF;  /* kartu & kolom isian */
+  --redup:  #65706A;  /* teks pendukung */
+  --garis:  #E6DDC9;  /* garis tepi */
 
   /* Huruf (Amiri juga dipakai untuk tulisan Arab) */
   --font-judul: 'Amiri', Georgia, serif;
@@ -32,60 +34,55 @@
   --motif-ukuran: 56px;
   --ornamen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='1.3'%3E %3Crect x='9' y='9' width='22' height='22'/%3E%3Cpath d='M20 4.5 L35.5 20 L20 35.5 L4.5 20Z'/%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3C/g%3E %3Ccircle cx='20' cy='20' r='1.8' fill='%23C9A24A'/%3E%3C/svg%3E");
 
-  --sampul-lapis: radial-gradient(ellipse at center, rgba(14,59,49,.96) 30%, rgba(14,59,49,.78) 100%);
-  --gelap-lapis:  linear-gradient(rgba(14,59,49,.92), rgba(14,59,49,.92));
+  --sampul-latar: var(--latar);
+  --sampul-teks:  var(--gelap);
+  --tanda: #E3C98F;
+  --sampul-lapis: none;
 
-  /* Hiasan: bingkai gapura, lentera gantung, siluet masjid */
+  /* Hiasan: mawar putih di sudut */
   --pemisah: url("/assets/hiasan/islami-pemisah.svg");
   --pemisah-lebar: 200px;
-  --hiasan-sudut: none;
-  --hiasan-atas: url("/assets/hiasan/islami-lentera.webp");
-  --atas-tinggi: clamp(110px, min(36vw, 19svh), 190px);
-  --hiasan-bawah: url("/assets/hiasan/islami-masjid.webp");
-  --bawah-tinggi: clamp(110px, min(50vw, 23svh), 240px);
+  --hiasan-sudut: url("/assets/hiasan/islami-mawar.webp");
+  --sudut-ukuran: clamp(130px, 40vw, 240px);
   --hiasan-bingkai: none;
   --bingkai-garis: none;
-
-  /* Latar diam: lentera menggantung di atas */
-  --layar-atas: url("/assets/hiasan/islami-lentera.webp");
-  --layar-atas-tinggi: clamp(44px, 13vw, 58px);
-  --layar-redup: .85;
+  --layar-sudut-ukuran: clamp(84px, 25vw, 200px);
+  --layar-redup: .95;
 }
-
-.hiasan > .hiasan__atas { background-position: top center; }
-.hiasan > .hiasan__bawah { background-position: bottom center; }
 
 /* ---------- Dinding keramik: sampul, hitung mundur, penutup, sisi PC ---------- */
-.cover { background: radial-gradient(ellipse at center, transparent 45%, rgba(3,20,16,.6)), var(--keramik) center top / 92px, var(--gelap); }
-.section--dark, .closing { background: linear-gradient(rgba(9,44,36,.86), rgba(9,44,36,.86)), var(--keramik) center top / 104px, var(--gelap); }
+.cover { background: linear-gradient(rgba(251,248,241,.45), rgba(251,248,241,.45)), var(--keramik) center top / 92px, var(--latar); }
+.section--dark, .closing { background: linear-gradient(rgba(74,98,85,.93), rgba(74,98,85,.93)), var(--keramik) center top / 104px, #4A6255; }
 @media (min-width: 60rem) {
-  html[data-template="islami"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--keramik) center top / 120px, var(--gelap); }
+  html[data-template="islami"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--keramik) center top / 120px, var(--latar); }
 }
 
-/* Sampul: mihrab (lengkung + tiang yang diulang), langit malam di dalamnya */
+/* Sampul: mihrab (lengkung + tiang yang diulang), cahaya lembut di dalamnya */
 .cover {
   --mihrab: min(100vw, 66svh, 40rem);                  /* lebar mihrab */
-  --lentera: min(calc(var(--mihrab) * .3), 15svh);     /* tinggi lentera */
-  --masjid: min(calc(var(--mihrab) * .48), 21svh);     /* tinggi masjid */
-  padding: calc(var(--mihrab) * .06 + var(--lentera) + .4rem) 1rem calc(var(--masjid) + .4rem);
+  --cincin: min(calc(var(--mihrab) * .2), 11svh);      /* tinggi gambar cincin */
+  padding: calc(var(--mihrab) * .13 + var(--cincin) + .2rem) 1rem min(15svh, 7.5rem);
 }
-.cover .hiasan > .hiasan__atas, .cover .hiasan > .hiasan__bawah { display: none; }
 .cover .hiasan > .hiasan__bingkai, .cover .hiasan::before, .cover .hiasan::after { position: absolute; inset: 0 auto 0 50%; width: var(--mihrab); translate: -50% 0; }
 .cover .hiasan > .hiasan__bingkai {
   border: 0;
   background:
-    url("/assets/hiasan/islami-lentera.webp") center calc(var(--mihrab) * .06) / auto var(--lentera) no-repeat,
-    url("/assets/hiasan/islami-masjid.webp") center bottom / auto var(--masjid) no-repeat,
-    url("/assets/hiasan/islami-sabit.svg") 77% calc(var(--mihrab) * .3) / 8% no-repeat,
-    radial-gradient(ellipse 70% 26% at 50% 100%, rgba(243,201,112,.6), transparent),
-    radial-gradient(circle, #FFF6DA 0 1px, transparent 1.6px) 11px 17px / 83px 97px,
-    radial-gradient(circle, rgba(255,246,218,.75) 0 .8px, transparent 1.3px) 47px 5px / 61px 71px,
-    linear-gradient(180deg, #04161C, #07302F 45%, #0E5A4C);
+    url("/assets/hiasan/islami-cincin.webp") center calc(var(--mihrab) * .13) / auto var(--cincin) no-repeat,
+    radial-gradient(ellipse 60% 40% at 50% 42%, #FFFFFF, transparent),
+    linear-gradient(180deg, #F6EBDD, #FDFAF4 45%, #EEF0E6);
   -webkit-mask: url("/assets/hiasan/islami-topeng.svg") top / 100% auto no-repeat, linear-gradient(#000, #000) 50% 100% / 85% calc(100% - var(--mihrab) * .7) no-repeat;
   mask: url("/assets/hiasan/islami-topeng.svg") top / 100% auto no-repeat, linear-gradient(#000, #000) 50% 100% / 85% calc(100% - var(--mihrab) * .7) no-repeat;
 }
 .cover .hiasan::after { content: ''; bottom: auto; height: calc(var(--mihrab) * .725); background: url("/assets/hiasan/islami-mihrab.webp") top / 100% 100% no-repeat; }
 .cover .hiasan::before { content: ''; z-index: 1; top: calc(var(--mihrab) * .725 - 1px); background: url("/assets/hiasan/islami-tiang.webp") top / 100% auto repeat-y; }
+/* Mawar putih: bahu kiri mihrab & kedua kakinya */
+.cover .hiasan > .hiasan__sudut { --m: calc(var(--mihrab) * .4); z-index: 2; width: var(--m); height: var(--m); animation: none; }
+.cover .hiasan > .hiasan__sudut--kiri-atas { left: calc(50% - var(--mihrab) * .5); top: calc(var(--mihrab) * .06); }
+.cover .hiasan > .hiasan__sudut--kanan-atas { display: none; }
+.cover .hiasan > .hiasan__sudut--kiri-bawah { --m: calc(var(--mihrab) * .34); left: calc(50% - var(--mihrab) * .5); }
+.cover .hiasan > .hiasan__sudut--kanan-bawah { --m: calc(var(--mihrab) * .44); right: calc(50% - var(--mihrab) * .5); }
+.layar > .layar__sudut--kanan-atas, .layar > .layar__sudut--kiri-bawah,
+.closing .hiasan > .hiasan__sudut--kanan-atas, .closing .hiasan > .hiasan__sudut--kiri-bawah { display: none; }
 .cover__inner { gap: clamp(.35rem, 1.35svh, 1.2rem); max-width: calc(var(--mihrab) * .72); }
 .cover__date { margin-top: 0; }
 
@@ -99,17 +96,14 @@
 .person__name, .section__title, .event__title, .messages__title, .closing__names { line-height: 1.3; }
 .quote__arab { font-family: 'Amiri', serif; }
 
-/* Tombol emas di sampul */
-.cover .btn--light { background: var(--aksen); color: var(--gelap); }
+/* Tombol sage di sampul */
+.cover .btn--light { background: var(--utama); color: #fff; }
 
 /* Kartu berbingkai ganda emas */
 .event, .gift {
   border-top: 0;
   box-shadow: inset 0 0 0 1px var(--garis), inset 0 0 0 5px var(--kartu), inset 0 0 0 6px rgba(201,162,74,.55);
 }
-
-/* Lentera menggantung dari tepi atas */
-.layar > .layar__atas { background-position: top center; }
 
 /* ---------- Susunan khas: lengkung mihrab ---------- */
 /* Mempelai: dua relung berdampingan, fotonya dipotong mengikuti lengkung */
@@ -126,3 +120,4 @@
   border-radius: 50% 50% 6px 6px / 26px 26px 6px 6px;
 }
 .countdown span { font-size: 2.4rem; }
+.promo__nama { color: #E9D3A0; }

@@ -1,6 +1,8 @@
 /* =====================================================================
    template-pantai.css — TEMPLATE "PANTAI SENJA"
-   Matahari terbenam di ufuk, ombak bergerak, pelepah kelapa, kerang.
+   Matahari terbenam, ombak kertas berlapis yang bergerak, perahu pinisi,
+   pasir berkerang; hitung mundur & penutup di bawah laut.
+   Gambar pantai-*.webp (selain -sudut) dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
    ===================================================================== */
 
@@ -48,7 +50,15 @@
   --ufuk: 60%;   /* letak garis laut di sampul, dari atas */
 }
 
-.section--dark { background-size: auto, 80px 28px; }
+/* Hitung mundur & penutup: di bawah laut */
+.section--dark, .closing {
+  background:
+    url("/assets/hiasan/pantai-karang.webp") center bottom / auto clamp(80px, 13svh, 130px) repeat-x,
+    radial-gradient(circle, transparent 3px, rgba(255,255,255,.28) 3.5px 4.5px, transparent 5px) 30px 60px / 170px 230px,
+    radial-gradient(circle, transparent 1.5px, rgba(255,255,255,.3) 2px 3px, transparent 3.5px) 110px 10px / 130px 190px,
+    conic-gradient(from 158deg at 50% -12%, transparent 0 6deg, rgba(190,235,230,.12) 8deg 13deg, transparent 15deg 21deg, rgba(190,235,230,.14) 23deg 29deg, transparent 31deg 37deg, rgba(190,235,230,.1) 39deg 42deg, transparent 44deg),
+    linear-gradient(180deg, #1F6E79, #0D3A47);
+}
 
 /* ---------- Sampul: matahari di ufuk, ombak di bawahnya ---------- */
 .cover {
@@ -74,42 +84,64 @@
 .closing .hiasan__sudut--kiri-bawah, .closing .hiasan__sudut--kanan-bawah,
 .layar__sudut--kiri-bawah, .layar__sudut--kanan-bawah { display: none; }
 
-/* Tiga lapis ombak yang bergerak dengan kecepatan berbeda */
-.hiasan > .hiasan__bawah {
-  height: clamp(90px, 17svh, 170px);
+/* Awan & perahu pinisi di ufuk */
+.cover .hiasan::before {
+  content: ''; position: absolute; inset: 0; opacity: .85;
   background:
-    url("/assets/hiasan/pantai-ombak-3.svg") 0 100% / 320px 34% repeat-x,
-    url("/assets/hiasan/pantai-ombak-2.svg") 0 100% / 320px 66% repeat-x,
-    url("/assets/hiasan/pantai-ombak-1.svg") 0 100% / 320px 100% repeat-x;
-  animation: ombak 16s linear infinite;
+    url("/assets/hiasan/pantai-awan.webp") calc(50% - min(38vw, 62svh)) 27svh / auto 7.5svh no-repeat,
+    url("/assets/hiasan/pantai-awan.webp") calc(50% + min(42vw, 58svh)) 35svh / auto 6svh no-repeat;
 }
-@keyframes ombak { to { background-position: 320px 100%, -320px 100%, 640px 100%; } }
-.closing .hiasan > .hiasan__bawah { opacity: .55; height: 80px; }
+.cover .hiasan > .hiasan__bingkai {
+  inset: auto auto calc(100% - var(--ufuk) - 1.2svh) max(2vw, calc(50% - 64svh)); width: 12.5svh; height: 10.5svh; border: 0;
+  background: url("/assets/hiasan/pantai-pinisi.webp") center bottom / contain no-repeat;
+  transform-origin: bottom; animation: goyang 5s ease-in-out infinite alternate;
+}
+
+/* Tiga lapis ombak kertas yang bergerak dengan kecepatan berbeda, pasir di depan */
+.hiasan > .hiasan__bawah {
+  height: calc(100% - var(--ufuk));
+  background:
+    url("/assets/hiasan/pantai-pasir.webp") 50% 100% / auto 10svh repeat-x,
+    url("/assets/hiasan/pantai-laut-3.webp") 0 calc(100% - 4svh) / auto 12.5svh repeat-x,
+    url("/assets/hiasan/pantai-laut-2.webp") 0 calc(100% - 9svh) / auto 15svh repeat-x,
+    url("/assets/hiasan/pantai-laut-1.webp") 0 calc(100% - 22.5svh) / auto 20svh repeat-x,   /* buihnya di atas tulisan tamu */
+    linear-gradient(180deg, #8CC2BF 20%, #74BBBA 40%);
+  animation: ombak 40s linear infinite;
+}
+/* Jarak geser = lebar satu ulangan gambar (3,2 × tingginya) supaya sambungannya mulus */
+@keyframes ombak { to { background-position: 50% 100%, 40svh calc(100% - 4svh), -48svh calc(100% - 9svh), 64svh calc(100% - 22.5svh), 0 0; } }
+.closing .hiasan > .hiasan__bawah { display: none; }
 
 /* Ombak kecil di tepi bawah semua layar */
 .layar > .layar__bawah {
-  height: 58px; opacity: .5;
+  height: 74px; opacity: .8;
   background:
-    url("/assets/hiasan/pantai-ombak-2.svg") 0 100% / 320px 50% repeat-x,
-    url("/assets/hiasan/pantai-ombak-1.svg") 140px 100% / 320px 100% repeat-x;
+    url("/assets/hiasan/pantai-pasir.webp") 50% 100% / auto 46px repeat-x,
+    url("/assets/hiasan/pantai-laut-1.webp") 50% 100% / auto 74px repeat-x;
 }
 
 /* ---------- Susunan khas ---------- */
 .hero__bingkai { box-shadow: 0 0 0 8px rgba(255,255,255,.75), 0 18px 40px rgba(19,69,83,.22); }
 .hero__names { font-size: clamp(3rem, 14vw, 4.25rem); }
 
-/* Mempelai: foto berbentuk batu pantai, zig-zag kiri lalu kanan */
-.person__foto { box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(19,69,83,.18); }
+/* Mempelai: foto dalam lingkaran tali tambang & kerang, zig-zag kiri lalu kanan */
+.intro--foto .couple { --foto: min(33vw, 8.5rem, 17svh); }
+.intro--foto .person { position: relative; }
+.intro--foto .person::before {
+  content: ''; position: absolute; z-index: 1; left: 0; top: 50%; translate: 0 -50%; width: calc(var(--foto) * 1.32); aspect-ratio: 1;
+  background: url("/assets/hiasan/pantai-tambang.webp") center / contain no-repeat;
+}
+.intro--foto .person:last-child::before { left: auto; right: 0; }
 .intro--foto .couple { gap: .5rem; }
 .intro--foto .person {
-  grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem;
+  grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem;
   justify-items: start; align-items: center; text-align: left;
 }
-.intro--foto .person__foto { grid-row: 1 / 3; width: min(37vw, 9.5rem, 19svh); margin: 0; }
+.intro--foto .person__foto { grid-row: 1 / 3; width: var(--foto); margin: calc(var(--foto) * .16); border-radius: 50%; box-shadow: none; }
 .intro--foto .person__name { align-self: end; }
 .intro--foto .person__parents { align-self: start; }
 .intro--foto .person:last-child { grid-template-columns: minmax(0, 1fr) auto; justify-items: end; text-align: right; }
-.intro--foto .person:last-child .person__foto { grid-column: 2; border-radius: 44% 56% 55% 45% / 56% 46% 54% 44%; }
+.intro--foto .person:last-child .person__foto { grid-column: 2; }
 .intro--foto .person:last-child :is(.person__name, .person__parents) { grid-column: 1; }
 .intro--foto .person:not(:has(.person__foto:not([hidden]))) { display: block; width: 100%; }
 
@@ -145,4 +177,4 @@
   .cover__inner { max-width: 60rem; }
   .cover__lead { margin-top: 13svh; }
 }
-@media (prefers-reduced-motion: reduce) { .hiasan > .hiasan__bawah { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hiasan > .hiasan__bawah, .cover .hiasan > .hiasan__bingkai { animation: none; } }

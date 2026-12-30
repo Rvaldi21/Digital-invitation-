@@ -94,8 +94,8 @@ window.APP_CONFIG = {
     },
     islami: {
       label: 'Islami elegan',
-      description: 'Dinding keramik zamrud, mihrab emas, langit malam, masjid, QS Ar-Rum: 21.',
-      color: '#0E3B31',
+      description: 'Gading & sage, mihrab emas, mawar putih, cincin kawin, QS Ar-Rum: 21.',
+      color: '#F3EBDB',
       TEXT: {
         coverLead: "Walimatul 'Ursy",
         openingDefault:
@@ -158,7 +158,7 @@ window.APP_CONFIG = {
     },
     minang: {
       label: 'Adat Minang',
-      description: 'Merah marun & emas songket, rumah gadang, marawa, pucuk rebung.',
+      description: 'Rumah gadang di kaki gunung saat senja, marawa, hiasan pelaminan, songket emas.',
       color: '#7C1420',
       TEXT: {
         coverLead: 'Baralek Gadang',   // pesta pernikahan besar
@@ -169,7 +169,7 @@ window.APP_CONFIG = {
     },
     pantai: {
       label: 'Pantai senja',
-      description: 'Toska & koral, matahari terbenam, ombak bergerak, pelepah kelapa.',
+      description: 'Matahari terbenam, ombak kertas bergerak, perahu pinisi, pasir & kerang.',
       color: '#BFDDDC',
       TEXT: { coverLead: 'The Wedding of' },
     },
