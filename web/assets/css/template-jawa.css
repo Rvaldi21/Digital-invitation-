@@ -1,6 +1,8 @@
 /* =====================================================================
    template-jawa.css — TEMPLATE "ADAT JAWA"
-   Cokelat sogan & emas, gunungan dan motif parang.
+   Panggung wayang: kelir diterangi blencong, tirai batik, gunungan
+   tertancap di gedebog; batik parang timbul, foto dalam bingkai kayon.
+   Gambar jawa-batik/-tirai/-gedebog/-blencong/-kayon dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: cukup menimpa nilai :root (warna, huruf,
    motif) dan beberapa gaya khusus template ini.
    ===================================================================== */
@@ -9,7 +11,8 @@
 
 :root {
   /* Sisi kiri-kanan di PC: sogan bermotif parang */
-  --sisi-lapis: rgba(58,40,27,.62);
+  --batik: url("/assets/hiasan/jawa-batik.webp");
+  --sisi-lapis: rgba(38,22,12,.45);
 
   /* Warna */
   --gelap:  #3A281B;  /* cokelat sogan tua: sampul & teks utama */
@@ -29,7 +32,8 @@
   --motif-ukuran: 48px;
   --ornamen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B8902F' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M20 2 C30 11 35 23 33 35 H7 C5 23 10 11 20 2Z'/%3E%3Cpath d='M20 35 V11'/%3E %3Cpath d='M20 17 l-5 -4 M20 17 l5 -4 M20 24 l-7 -5 M20 24 l7 -5 M20 30 l-8 -4 M20 30 l8 -4'/%3E%3Cpath d='M4 38 H36'/%3E%3C/g%3E%3C/svg%3E");
 
-  --sampul-lapis: radial-gradient(ellipse at center, rgba(58,40,27,.96) 30%, rgba(58,40,27,.8) 100%);
+  --sampul-teks:  var(--gelap);
+  --sampul-lapis: none;
   --gelap-lapis:  linear-gradient(rgba(58,40,27,.92), rgba(58,40,27,.92));
 
   /* Hiasan: gunungan di atas nama, pita parang atas-bawah, sulur di sudut */
@@ -43,16 +47,60 @@
   --hiasan-bawah: url("/assets/hiasan/jawa-parang.svg");
   --bawah-tinggi: 24px;
   --bingkai-garis: none;
-  --ikon-sampul: url("/assets/hiasan/jawa-gunungan.webp");   /* gambar timbul */
-  --ikon-tinggi: clamp(96px, calc(40svh - 126px), 230px);
+
+  /* Latar diam: tirai batik tipis di tepi atas */
+  --layar-atas: url("/assets/hiasan/jawa-tirai.webp");
+  --layar-atas-tinggi: 38px;
+  --layar-redup: .95;
 }
 
 /* Pita parang diulang mendatar; sulur sudut berada di dalam pita */
 .hiasan > .hiasan__atas, .hiasan > .hiasan__bawah { background-repeat: repeat-x; background-size: auto 100%; }
 .hiasan__sudut--kiri-atas, .hiasan__sudut--kanan-atas { top: var(--atas-tinggi); }
 .hiasan__sudut--kiri-bawah, .hiasan__sudut--kanan-bawah { bottom: var(--bawah-tinggi); }
-.cover__ikon { display: block; filter: drop-shadow(0 10px 16px rgba(0,0,0,.45)); }
-.cover__inner { gap: clamp(.55rem, 1.7svh, 1.1rem); }
+
+/* ---------- Sampul: panggung wayang ---------- */
+.cover {
+  --tirai: clamp(64px, 11svh, 116px);       /* tinggi tirai batik */
+  --lampu: clamp(76px, 13svh, 130px);       /* tinggi blencong */
+  --gunungan: min(19svh, 50vw);             /* tinggi gunungan */
+  --gedebog: clamp(40px, 6.5svh, 60px);     /* batang pisang di tepi bawah */
+  background: radial-gradient(ellipse max(75vw, 60svh) 62svh at 50% 30%, #FFF6DC, #F8DFA8 38%, #D59E52 72%, #8A5524);
+  padding: calc(var(--tirai) * .5 + var(--lampu) + .5rem) 1.25rem calc(var(--gedebog) * .6 + var(--gunungan) + .3rem);
+}
+.cover .hiasan > .hiasan__atas { height: var(--tirai); z-index: 2; background: url("/assets/hiasan/jawa-tirai.webp") center top / auto 100% repeat-x; }
+.cover .hiasan > .hiasan__bawah { height: var(--gedebog); z-index: 2; background: url("/assets/hiasan/jawa-gedebog.webp") center / auto 100% repeat-x; box-shadow: 0 -4px 10px rgba(60,30,10,.35); }
+.cover .hiasan > .hiasan__bingkai {   /* blencong */
+  inset: calc(var(--tirai) * .5) 0 auto; height: var(--lampu); border: 0;
+  background: url("/assets/hiasan/jawa-blencong.webp") center / contain no-repeat;
+  transform-origin: top; animation: goyang 6s ease-in-out infinite alternate;
+}
+.cover .hiasan::before {   /* bayangan gunungan di kelir */
+  content: ''; position: absolute; inset: 14svh 0 0; opacity: .17; filter: brightness(0) blur(5px);
+  background: url("/assets/hiasan/jawa-gunungan.webp") calc(50% - min(62vw, 58svh)) 60% / auto 62svh no-repeat, url("/assets/hiasan/jawa-gunungan.webp") calc(50% + min(62vw, 58svh)) 60% / auto 62svh no-repeat;
+}
+.cover .hiasan::after, .cover .hiasan > .hiasan__sudut {   /* gunungan yang ditancapkan */
+  position: absolute; left: 50%; right: auto; top: auto; bottom: calc(var(--gedebog) * .6); translate: -50% 0; transform: none;
+  width: calc(var(--gunungan) * .8); height: var(--gunungan);
+  background: url("/assets/hiasan/jawa-gunungan.webp") center bottom / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(50,25,8,.45));
+}
+.cover .hiasan::after { content: ''; z-index: 1; }
+.cover .hiasan > .hiasan__sudut { height: calc(var(--gunungan) * .8); transform-origin: bottom; animation: none; }
+.cover .hiasan > .hiasan__sudut--kiri-bawah  { margin-left: calc(var(--gunungan) * -.62); rotate: -13deg; }
+.cover .hiasan > .hiasan__sudut--kanan-bawah { margin-left: calc(var(--gunungan) * .62); rotate: 13deg; }
+.cover .hiasan > .hiasan__sudut--kiri-atas, .cover .hiasan > .hiasan__sudut--kanan-atas { display: none; }
+.cover__inner { gap: clamp(.4rem, 1.4svh, 1rem); }
+.cover__script, .cover__amp { color: #8A4314; }
+@media (prefers-reduced-motion: reduce) { .cover .hiasan > .hiasan__bingkai { animation: none; } }
+
+.layar > .layar__atas { background-repeat: repeat-x; background-position: center top; background-size: auto 100%; }
+.layar > .layar__sudut { display: none; }
+
+/* Batik parang timbul: hitung mundur, penutup, sisi PC */
+.section--dark, .closing { background: linear-gradient(rgba(44,26,14,.87), rgba(44,26,14,.87)), var(--batik) center top / 84px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="jawa"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--batik) center top / 96px, var(--gelap); }
+}
 
 /* "Pawiwahan" dalam aksara Jawa */
 .cover__script { font-family: 'Noto Sans Javanese', serif; font-size: clamp(1.25rem, 3.2svh, 1.6rem); margin: 0; }
@@ -69,8 +117,8 @@
 .closing__names { font-size: 1.75rem; }
 .countdown span { font-size: 2.4rem; }
 
-/* Tombol emas di sampul */
-.cover .btn--light { background: var(--aksen); color: var(--gelap); }
+/* Tombol merah tirai di sampul */
+.cover .btn--light { background: #6A211E; color: #FBEBC8; box-shadow: 0 5px 14px rgba(60,20,8,.35); }
 
 /* Garis emas ganda di atas kartu acara */
 .event { border-top: 4px double var(--aksen); }
@@ -78,10 +126,20 @@
 /* ---------- Susunan khas: kepala kartu parang & bingkai ganda ---------- */
 .event { overflow: hidden; padding-top: 0; border: 1px solid var(--aksen); }
 .event__title {
-  margin: 0 -1.25rem 1.25rem; padding: .85rem 1rem 1.6rem;
-  background: url("/assets/hiasan/jawa-parang.svg") center bottom / auto 14px repeat-x, var(--gelap);
-  color: #E3C27A;
+  margin: 0 -1.25rem 1.25rem; padding: .95rem 1rem;
+  background: linear-gradient(90deg, rgba(44,26,14,.25), rgba(44,26,14,.92) 28% 72%, rgba(44,26,14,.25)), var(--batik) center / 56px;
+  color: #F0D392; border-bottom: 3px solid var(--aksen);
 }
+/* Mempelai: foto dalam bingkai kayon, berselang kiri-kanan */
+.intro--foto .couple { gap: .1rem; }
+.intro--foto .person { grid-template-columns: auto 1fr; column-gap: 1rem; justify-items: start; text-align: left; }
+.intro--foto .person__foto, .intro--foto .person::before { grid-area: 1 / 1 / 3 / 2; width: min(35vw, 9.5rem, 17svh); aspect-ratio: 300 / 420; margin: 0; }
+.intro--foto .person__foto { border-radius: 0; box-shadow: none; -webkit-mask: url("/assets/hiasan/jawa-kayon-topeng.svg") center / 100% 100%; mask: url("/assets/hiasan/jawa-kayon-topeng.svg") center / 100% 100%; }
+.intro--foto .person::before { content: ''; z-index: 1; background: url("/assets/hiasan/jawa-kayon.webp") center / 100% 100%; }
+.intro--foto .person__name { align-self: end; font-size: clamp(1.35rem, 6vw, 1.9rem); }
+.intro--foto .person__parents { align-self: start; }
+.intro--foto .person:last-child { grid-template-columns: 1fr auto; justify-items: end; text-align: right; }
+.intro--foto .person:last-child .person__foto, .intro--foto .person:last-child::before { grid-column: 2; }
 /* Cerita: tanpa kartu, dipisah garis emas */
 .story { gap: 0; }
 .story__item { background: none; border-radius: 0; padding: 1rem 0 1.1rem .4rem; }

@@ -1,6 +1,8 @@
 /* =====================================================================
    template-islami.css — TEMPLATE "ISLAMI ELEGAN"
-   Hijau zamrud & emas, ornamen bintang geometris, ayat QS Ar-Rum: 21.
+   Dinding keramik zellige timbul dan mihrab emas; di dalam lengkungnya
+   langit malam, sabit, lentera & masjid. Ayat QS Ar-Rum: 21.
+   Gambar islami-zellige/-mihrab/-tiang/-relung dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: cukup menimpa nilai :root (warna, huruf,
    motif) dan beberapa gaya khusus template ini.
    ===================================================================== */
@@ -9,7 +11,8 @@
 
 :root {
   /* Sisi kiri-kanan di PC: zamrud bermotif bintang */
-  --sisi-lapis: rgba(14,59,49,.6);
+  --keramik: url("/assets/hiasan/islami-zellige.webp");
+  --sisi-lapis: rgba(8,38,31,.3);
 
   /* Warna */
   --gelap:  #0E3B31;  /* hijau zamrud tua: sampul & teks utama */
@@ -40,22 +43,50 @@
   --atas-tinggi: clamp(110px, min(36vw, 19svh), 190px);
   --hiasan-bawah: url("/assets/hiasan/islami-masjid.webp");
   --bawah-tinggi: clamp(110px, min(50vw, 23svh), 240px);
-  --hiasan-bingkai: url("/assets/hiasan/islami-gapura.svg");
+  --hiasan-bingkai: none;
   --bingkai-garis: none;
 
-  /* Latar diam: lentera samar di atas, kubah masjid samar di bawah */
+  /* Latar diam: lentera menggantung di atas */
   --layar-atas: url("/assets/hiasan/islami-lentera.webp");
-  --layar-atas-tinggi: clamp(50px, 15vw, 90px);
-  --layar-bawah: url("/assets/hiasan/islami-masjid.webp");
-  --layar-bawah-tinggi: clamp(54px, 15vw, 100px);
-  --layar-redup: .3;
+  --layar-atas-tinggi: clamp(44px, 13vw, 58px);
+  --layar-redup: .85;
 }
 
 .hiasan > .hiasan__atas { background-position: top center; }
 .hiasan > .hiasan__bawah { background-position: bottom center; }
-.cover .hiasan__bingkai { inset: 18px 18px 0; }
-.cover { padding-top: calc(var(--atas-tinggi) * .92); padding-bottom: calc(var(--bawah-tinggi) + .5rem); }
-.cover__inner { gap: clamp(.4rem, 1.5svh, 1.3rem); padding-inline: 1.1rem; }
+
+/* ---------- Dinding keramik: sampul, hitung mundur, penutup, sisi PC ---------- */
+.cover { background: radial-gradient(ellipse at center, transparent 45%, rgba(3,20,16,.6)), var(--keramik) center top / 92px, var(--gelap); }
+.section--dark, .closing { background: linear-gradient(rgba(9,44,36,.86), rgba(9,44,36,.86)), var(--keramik) center top / 104px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="islami"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--keramik) center top / 120px, var(--gelap); }
+}
+
+/* Sampul: mihrab (lengkung + tiang yang diulang), langit malam di dalamnya */
+.cover {
+  --mihrab: min(100vw, 66svh, 40rem);                  /* lebar mihrab */
+  --lentera: min(calc(var(--mihrab) * .3), 15svh);     /* tinggi lentera */
+  --masjid: min(calc(var(--mihrab) * .48), 21svh);     /* tinggi masjid */
+  padding: calc(var(--mihrab) * .06 + var(--lentera) + .4rem) 1rem calc(var(--masjid) + .4rem);
+}
+.cover .hiasan > .hiasan__atas, .cover .hiasan > .hiasan__bawah { display: none; }
+.cover .hiasan > .hiasan__bingkai, .cover .hiasan::before, .cover .hiasan::after { position: absolute; inset: 0 auto 0 50%; width: var(--mihrab); translate: -50% 0; }
+.cover .hiasan > .hiasan__bingkai {
+  border: 0;
+  background:
+    url("/assets/hiasan/islami-lentera.webp") center calc(var(--mihrab) * .06) / auto var(--lentera) no-repeat,
+    url("/assets/hiasan/islami-masjid.webp") center bottom / auto var(--masjid) no-repeat,
+    url("/assets/hiasan/islami-sabit.svg") 77% calc(var(--mihrab) * .3) / 8% no-repeat,
+    radial-gradient(ellipse 70% 26% at 50% 100%, rgba(243,201,112,.6), transparent),
+    radial-gradient(circle, #FFF6DA 0 1px, transparent 1.6px) 11px 17px / 83px 97px,
+    radial-gradient(circle, rgba(255,246,218,.75) 0 .8px, transparent 1.3px) 47px 5px / 61px 71px,
+    linear-gradient(180deg, #04161C, #07302F 45%, #0E5A4C);
+  -webkit-mask: url("/assets/hiasan/islami-topeng.svg") top / 100% auto no-repeat, linear-gradient(#000, #000) 50% 100% / 85% calc(100% - var(--mihrab) * .7) no-repeat;
+  mask: url("/assets/hiasan/islami-topeng.svg") top / 100% auto no-repeat, linear-gradient(#000, #000) 50% 100% / 85% calc(100% - var(--mihrab) * .7) no-repeat;
+}
+.cover .hiasan::after { content: ''; bottom: auto; height: calc(var(--mihrab) * .725); background: url("/assets/hiasan/islami-mihrab.webp") top / 100% 100% no-repeat; }
+.cover .hiasan::before { content: ''; z-index: 1; top: calc(var(--mihrab) * .725 - 1px); background: url("/assets/hiasan/islami-tiang.webp") top / 100% auto repeat-y; }
+.cover__inner { gap: clamp(.35rem, 1.35svh, 1.2rem); max-width: calc(var(--mihrab) * .72); }
 .cover__date { margin-top: 0; }
 
 /* Kaligrafi "Barakallahu lakuma" */
@@ -77,12 +108,17 @@
   box-shadow: inset 0 0 0 1px var(--garis), inset 0 0 0 5px var(--kartu), inset 0 0 0 6px rgba(201,162,74,.55);
 }
 
-/* Lentera menggantung dari tepi atas, kubah menempel di tepi bawah */
+/* Lentera menggantung dari tepi atas */
 .layar > .layar__atas { background-position: top center; }
-.layar > .layar__bawah { background-position: bottom center; }
 
 /* ---------- Susunan khas: lengkung mihrab ---------- */
-.person__foto { width: min(30vw, 8rem, 14svh); aspect-ratio: 8 / 9; border-radius: 50% 50% 8px 8px / 40% 40% 8px 8px; }
+/* Mempelai: dua relung berdampingan, fotonya dipotong mengikuti lengkung */
+.intro--foto .couple { grid-template-columns: 1fr auto 1fr; gap: .25rem; align-items: start; }
+.intro--foto .couple__amp { margin-top: min(20vw, 13svh); }
+.intro--foto .person__foto, .intro--foto .person::before { grid-area: 1 / 1; width: min(38vw, 11rem, 25svh); aspect-ratio: 300 / 420; margin: 0 0 .9rem; }
+.intro--foto .person__foto { border-radius: 0; box-shadow: none; -webkit-mask: url("/assets/hiasan/islami-relung-topeng.svg") center / 100% 100%; mask: url("/assets/hiasan/islami-relung-topeng.svg") center / 100% 100%; }
+.intro--foto .person::before { content: ''; z-index: 1; background: url("/assets/hiasan/islami-relung.webp") center / 100% 100%; }
+.intro--foto .person__name { font-size: clamp(1.45rem, 6.4vw, 2rem); line-height: 1.2; }
 .event { padding: 2.4rem 1.25rem 1.4rem; border-radius: 50% 50% 14px 14px / 84px 84px 14px 14px; }
 .gallery button { border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px; }
 .countdown div {

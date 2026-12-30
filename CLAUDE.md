@@ -236,6 +236,15 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     - taman: gapura mawar = `.hiasan__atas` (lengkung) + `.hiasan::before` (tiang, diulang ke
       bawah), lebarnya token `--gapura`; foto mempelai dalam krans bunga; padang bunga diam di
       tepi bawah layar (`body::after`, di depan isi). `taman-latar.svg` sudah tidak dipakai.
+  - **Islami & Adat Jawa diperbarui** (31 Des 2026), gambar dari `alat/gambar-hiasan.js`:
+    - islami: dinding keramik zellige (`--keramik`) di sampul, hitung mundur, penutup & sisi PC;
+      mihrab emas di sampul (`--mihrab` = lebarnya; `.hiasan::after` lengkung, `::before` tiang),
+      langit malam + lentera + masjid ada di `.hiasan__bingkai` yang dipotong `islami-topeng.svg`;
+      foto mempelai dalam relung (`islami-relung*`).
+    - jawa: panggung wayang di sampul (`--tirai`, `--lampu` blencong, `--gunungan`, `--gedebog`),
+      batik parang timbul (`--batik`), tirai diam di tepi atas layar, foto mempelai dalam bingkai
+      kayon (`jawa-kayon*`).
+    - `islami-gapura.svg` & `jawa-parang.svg` di sampul sudah diganti (parang.svg masih di penutup).
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -261,7 +270,7 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
-alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic & taman (WebP & SVG)
+alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -427,6 +436,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Rustic (meja kayu) & Taman (gapura mawar) diperbarui** (31 Des 2026). Diuji ulang semua
       skenario undangan (15 template), 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
+
+- [x] **Islami (mihrab & keramik) & Adat Jawa (panggung wayang) diperbarui** (31 Des 2026). Diuji
+      577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto
+      asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.

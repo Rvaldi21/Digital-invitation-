@@ -94,7 +94,7 @@ window.APP_CONFIG = {
     },
     islami: {
       label: 'Islami elegan',
-      description: 'Hijau zamrud & emas, gapura, lentera, kaligrafi, QS Ar-Rum: 21.',
+      description: 'Dinding keramik zamrud, mihrab emas, langit malam, masjid, QS Ar-Rum: 21.',
       color: '#0E3B31',
       TEXT: {
         coverLead: "Walimatul 'Ursy",
@@ -118,7 +118,7 @@ window.APP_CONFIG = {
     },
     jawa: {
       label: 'Adat Jawa',
-      description: 'Cokelat sogan & emas, gunungan, pita parang, aksara Jawa.',
+      description: 'Panggung wayang: kelir, blencong, gunungan, batik parang, aksara Jawa.',
       color: '#3A281B',
       // "Pawiwahan" (pernikahan) dalam aksara Jawa
       SCRIPT: { text: 'ꦥꦮꦶꦮꦲꦤ꧀', lang: 'jv' },

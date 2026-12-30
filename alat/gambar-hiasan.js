@@ -1,7 +1,8 @@
 // =====================================================================
 // alat/gambar-hiasan.js — MEMBUAT GAMBAR HIASAN TIMBUL (WebP TRANSPARAN)
 //
-// Dipakai template: bali, megamendung, batak, langit, deco, sakura, rustic, taman.
+// Dipakai template: bali, megamendung, batak, langit, deco, sakura, rustic, taman,
+// islami, jawa.
 // Semua digambar oleh kode ini: bentuknya SVG, efek timbulnya dari filter
 // cahaya (feDiffuseLighting), lalu difoto Chrome dan disimpan jadi WebP.
 // Hiasan kecil (pemisah, pola) disimpan sebagai SVG biasa.
@@ -256,6 +257,11 @@ const SVG = {
     return svg(W, 500, bukit(150, 46, 2, 0.6, '#E3EAEA') + bukit(235, 34, 1, 2.4, '#D3E0DD') + [[90, 330, 0.9], [150, 345, 0.65], [420, 320, 0.8], [700, 335, 1], [765, 345, 0.7], [1040, 330, 0.85]].map((p) => pohon(...p)).join('') + bukit(330, 18, 2, 1.2, '#C3D6CC'));
   },
   'rustic-tali': () => svg(60, 14, `<path d='M0 7H60' stroke='#A9855A' stroke-width='5'/><path d='${Array.from({ length: 8 }, (_, i) => `M${i * 7.5} 9.500l5-5`).join('')}' stroke='#F0D9B4' stroke-width='1.800'/>`),
+  // Topeng (mask): bagian hitam = yang terlihat
+  'islami-topeng': () => svg(800, 580, `<path d='${LENGKUNG}z'/>`),
+  'islami-relung-topeng': () => svg(300, 420, `<path d='${RELUNG}'/>`),
+  'jawa-kayon-topeng': () => svg(300, 420, `<path d='${KAYON}'/>`),
+  'islami-sabit': () => svg(100, 100, `<path d='M62 8A42 42 0 1 0 92 66A34 34 0 1 1 62 8z' fill='#F6E3A8'/>`),
   'sakura-ombak': ombakJepang,
   'sakura-kelopak': () => svg(40, 40, `<path d='M20 38C4 28 2 10 13 3L20 10L27 3C38 10 36 28 20 38z' fill='#F3A9BA'/>`),
   'sakura-pemisah': () => svg(200, 36, `<g transform='translate(100 18)'>${putar(5, "<path d='M0 0C-6-3-8-11-3-15L0-12L3-15C8-11 6-3 0 0z' fill='#EE9DB1'/>")}<circle r='3' fill='#B4455E'/></g><path d='M10 18Q45 8 74 18M126 18Q155 28 190 18' stroke='#7A4B45' stroke-width='1.500' fill='none'/>`),
@@ -360,8 +366,97 @@ function padang() {
   return { w: W, h: H, lebar: 900, mutu: 0.75, isi: `<defs>${defsTaman()}</defs>${s}` };
 }
 
+// ---------- ISLAMI: dinding keramik zellige (bintang delapan & salib, bisa diulang) ----------
+function zellige() {
+  const D = 200, q = [[100, 0], [70.7, 29.3], [29.3, 29.3], [29.3, 70.7]];   // tepi seperempat bintang
+  const seperempat = (sx, sy) => q.map(([x, y]) => [x * sx, y * sy]);
+  const salib = [...seperempat(1, 1), [0, 100], ...seperempat(-1, 1).reverse().slice(0, 3), [-100, 0], ...seperempat(-1, -1).slice(1), [0, -100], ...seperempat(1, -1).reverse().slice(0, 3)];
+  const bintang8 = (r) => Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, z = i % 2 ? r * 0.7654 : r; return [Math.cos(a) * z, Math.sin(a) * z]; });
+  const poli = (t, k, f, extra = '') => `<polygon points='${t.map(([x, y]) => `${n(x * k)},${n(y * k)}`).join(' ')}' fill='${f}' ${extra}/>`;
+  let a = '';
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    a += `<g transform='translate(${i * D + D} ${j * D + D})' filter='url(#t)'>${poli(salib, 0.945, 'url(#hijau)')}</g>`;
+    a += `<g transform='translate(${i * D + 100} ${j * D + 100})'><g filter='url(#t)'>${poli(bintang8(100), 0.95, 'url(#tua)')}</g><g filter='url(#t)'>${poli(bintang8(58), 1, 'url(#emas)')}</g><g filter='url(#t)'>${poli(bintang8(49), 1, 'url(#hijau)')}</g>
+<g filter='url(#t)' fill='url(#emas)'>${Array.from({ length: 8 }, (_, k) => `<path transform='rotate(${k * 45})' d='M0-6Q9-18 0-34Q-9-18 0-6z'/>`).join('')}<circle r='6'/></g></g>`;
+  }
+  return { w: D, h: D, lebar: 260, mutu: 0.7, isi: `<defs>${timbul('t', 3, 1.8, 0.22, 0.3)}${linear('hijau', ['#1E7A61', '#125444'])}${linear('tua', ['#0F4A3C', '#0B382E'])}${linear('emas', ['#EBCB7C', '#B98A33'])}</defs><rect width='${D}' height='${D}' fill='#8F6F2C'/>${a}` };
+}
+
+// ---------- ISLAMI: mihrab (lengkung runcing + tiang yang diulang) ----------
+const LENGKUNG = 'M62 600V360C62 214 190 176 292 112C346 78 384 48 400 22C416 48 454 78 508 112C610 176 738 214 738 360V600';
+const defsEmas = () => `${timbul('t', 5, 2.6, 0.45, 0.45)}${timbul('u', 3, 1.4, 0.4, 0.25)}${linear('emas', ['#F3D88E', '#C79A3E', '#E2BC63', '#A87B2B'])}`;
+function mihrab() {
+  const manik = Array.from({ length: 5 }, (_, i) => `<circle cx='62' cy='${380 + i * 48}' r='7'/><circle cx='738' cy='${380 + i * 48}' r='7'/>`).join('');
+  return { w: 800, h: 580, lebar: 800, isi: `<defs>${defsEmas()}</defs>
+<g filter='url(#t)'><path d='${LENGKUNG}' fill='none' stroke='#C79A3E' stroke-width='58' stroke-linejoin='round'/></g>
+<g filter='url(#u)'><path d='${LENGKUNG}' fill='none' stroke='#0E4536' stroke-width='30' stroke-linejoin='round'/></g>
+<g filter='url(#u)'><path d='${LENGKUNG}' fill='none' stroke='#EBCB7C' stroke-width='13' stroke-linecap='round' stroke-dasharray='0 24'/></g>
+<g filter='url(#t)'><path d='M400 5C422 20 428 40 400 72C372 40 378 20 400 5z' fill='url(#emas)'/></g>` };
+}
+function mihrabTiang() {
+  const satu = (x) => `<g filter='url(#t)'><rect x='${x - 29}' y='-60' width='58' height='380' fill='#C79A3E'/></g><g filter='url(#u)'><rect x='${x - 15}' y='-60' width='30' height='380' fill='#0E4536'/></g><g filter='url(#u)' fill='#EBCB7C'>${Array.from({ length: 14 }, (_, i) => `<circle cx='${x}' cy='${-28 + i * 24}' r='6.500'/>`).join('')}</g>`;
+  return { w: 800, h: 240, lebar: 800, isi: `<defs>${defsEmas()}</defs>${satu(62)}${satu(738)}` };
+}
+// Relung kecil untuk foto mempelai (foto dipotong dengan islami-relung-topeng.svg)
+const RELUNG = 'M24 396V176C24 104 82 84 118 60C136 48 146 36 150 24C154 36 164 48 182 60C218 84 276 104 276 176V396z';
+function relung() {
+  return { w: 300, h: 420, lebar: 320, isi: `<defs>${defsEmas()}</defs><g filter='url(#t)'><path d='${RELUNG}' fill='none' stroke='#C79A3E' stroke-width='20' stroke-linejoin='round'/></g>
+<g filter='url(#u)'><path d='${RELUNG}' fill='none' stroke='#0E4536' stroke-width='8' stroke-linejoin='round'/></g>
+<g filter='url(#t)'><path d='M8 392H292V412H8z' fill='url(#emas)'/></g><g filter='url(#t)'><path d='M150 2C162 14 164 24 150 40C136 24 138 14 150 2z' fill='url(#emas)'/></g>` };
+}
+
+// ---------- JAWA: batik parang timbul (bisa diulang) ----------
+function parang() {
+  const T = 120, L = T * Math.SQRT2, B = L / 2, P = L / 4; let a = '';
+  for (let j = -2; j <= 3; j++) {
+    for (let i = -5; i <= 9; i++) a += `<path transform='translate(${n(i * P)} ${n(j * B)})' d='M-20 34C-24 16-10 12-7 0C-5-10-14-16-3-36C-1-26 16-24 14-8C12 6 0 6 2 18C4 28-6 26-20 34z' fill='url(#prada)'/><circle cx='${n(i * P + 16)}' cy='${n(j * B + 19)}' r='4.500' fill='#D9AE62'/>`;
+    a += `<path d='M${-6 * P} ${n(j * B + B / 2)}H${10 * P}' stroke='#8A5B2C' stroke-width='3'/>` + Array.from({ length: 30 }, (_, i) => `<path transform='translate(${n((i - 10) * P / 2)} ${n(j * B + B / 2)})' d='M-7 0L0-4.500L7 0L0 4.500z' fill='#E6C27C'/>`).join('');
+  }
+  return { w: T, h: T, lebar: 240, mutu: 0.7, isi: `<defs>${timbul('t', 2.4, 1.2, 0.25, 0.35)}${linear('prada', ['#DDB06A', '#A87434'])}</defs><rect width='${T}' height='${T}' fill='#3D2718'/><g transform='rotate(45)' filter='url(#t)'>${a}</g>` };
+}
+
+// ---------- JAWA: tirai batik berumbai di atas kelir (bisa diulang mendatar) ----------
+function tirai() {
+  const W = 600, k = 200; let s = '';
+  for (let i = -1; i <= 3; i++) {
+    const x = i * k;
+    s += `<g filter='url(#t)'><path d='M${x} 0V96Q${x + 100} 176 ${x + k} 96V0z' fill='url(#kain)'/></g>`;
+    s += [24, 52, 80].map((d) => `<path d='M${x + 100 - d * 1.15} 34Q${x + 100 - d * 0.9} 90 ${x + 100 - d * 0.42} ${136 - d * 0.42}M${x + 100 + d * 1.15} 34Q${x + 100 + d * 0.9} 90 ${x + 100 + d * 0.42} ${136 - d * 0.42}' stroke='#2A0D0C' stroke-opacity='.38' stroke-width='5' fill='none' filter='url(#b)'/>`).join('');
+    s += `<g filter='url(#u)'><path d='M${x} 96Q${x + 100} 176 ${x + k} 96' stroke='#D9AE4E' stroke-width='8' fill='none'/></g>`;
+    s += Array.from({ length: 23 }, (_, j) => { const t = (j + 0.5) / 23, y = (1 - t) * (1 - t) * 96 + 2 * t * (1 - t) * 176 + t * t * 96; return `<path d='M${n(x + t * k)} ${n(y + 4)}v17' stroke='${j % 2 ? '#F0D08A' : '#C4933A'}' stroke-width='4' stroke-linecap='round'/>`; }).join('');
+  }
+  for (let i = 0; i <= 3; i++) s += `<g filter='url(#t)'><path d='M${i * k - 9} 92h18l6 46q-15 9-30 0z' fill='url(#emas)'/><circle cx='${i * k}' cy='90' r='12' fill='url(#emas)'/></g>`;
+  s += `<g filter='url(#t)'><rect x='-20' y='-10' width='${W + 40}' height='40' fill='#3D2718'/></g><path d='M0 27H${W}M0 4H${W}' stroke='#D9AE4E' stroke-width='3'/>` +
+    Array.from({ length: 20 }, (_, i) => `<g filter='url(#u)'><path transform='translate(${i * 30 + 15} 16)' d='M0-9L10 0L0 9L-10 0z' fill='url(#emas)'/></g>`).join('');
+  return { w: W, h: 180, lebar: 600, isi: `<defs>${defsEmas()}<filter id='b'><feGaussianBlur stdDeviation='3'/></filter>${linear('kain', ['#481413', '#6E211D', '#521816'])}</defs>${s}` };
+}
+// Gedebog (batang pisang) tempat gunungan ditancapkan
+function gedebog() {
+  const W = 600;
+  const pelepah = [0, 190, 400].map((x, i) => `<path d='M${x} ${i % 2 ? 26 : 20}Q${x + 90} ${i % 2 ? 60 : 46} ${x + 30} 104' stroke='#4E6B33' stroke-opacity='.55' stroke-width='4' fill='none'/>`).join('');
+  return { w: W, h: 100, lebar: 600, mutu: 0.7, isi: `<defs>${linear('g', ['#C9D49A', '#A9BD74', '#7E9A52', '#56733A'])}<filter id='s' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.005 .16' numOctaves='3' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .28  0 0 0 0 .1  1.300 0 0 0 -.48'/></filter></defs>
+<rect y='14' width='${W}' height='86' fill='url(#g)'/><rect y='14' width='${W}' height='86' filter='url(#s)'/>${pelepah}<rect y='14' width='${W}' height='4' fill='#F1F5D2' opacity='.7'/>` };
+}
+// Blencong: lampu minyak perunggu yang menerangi kelir
+function blencong() {
+  return { w: 260, h: 300, lebar: 200, isi: `<defs>${defsEmas()}${radial('api', [[0, '#FFFBE6'], [0.4, '#FFD45E'], [1, '#EE7A1C']], "cx='50%' cy='70%' r='70%'")}</defs>
+<g filter='url(#u)' stroke='#C79A3E' stroke-width='5' fill='none' stroke-dasharray='9 4'><path d='M130 0V70M130 70L62 176M130 70L198 176'/></g><g filter='url(#t)'><circle cx='130' cy='72' r='11' fill='url(#emas)'/></g>
+<g filter='url(#t)'><path d='M58 176C10 160-2 128 24 104C24 128 44 138 76 150zM202 176C250 160 262 128 236 104C236 128 216 138 184 150z' fill='url(#emas)'/></g>
+<g filter='url(#t)'><path d='M42 170H218Q212 232 156 240L150 258H110L104 240Q48 232 42 170z' fill='url(#emas)'/><path d='M130 262Q142 276 130 292Q118 276 130 262z' fill='url(#emas)'/></g><g filter='url(#u)'><rect x='36' y='164' width='188' height='13' rx='6' fill='#EBCB7C'/></g>
+<path d='M130 86C158 122 156 146 146 164H114C104 146 104 122 130 86z' fill='url(#api)'/>` };
+}
+// Bingkai foto berbentuk gunungan/kayon (foto dipotong dengan jawa-kayon-topeng.svg)
+const KAYON = 'M150 26C172 92 276 158 276 262C276 318 236 338 226 392H74C64 338 24 318 24 262C24 158 128 92 150 26z';
+function kayon() {
+  const daun = [[62, 196, -52], [48, 262, -90], [238, 196, 52], [252, 262, 90], [104, 134, -40], [196, 134, 40]].map(([x, y, a]) => `<g filter='url(#u)'><path transform='translate(${x} ${y}) rotate(${a})' d='M0 0C-13-10-10-28 0-36C10-28 13-10 0 0z' fill='url(#emas)'/></g>`).join('');
+  return { w: 300, h: 420, lebar: 320, isi: `<defs>${defsEmas()}</defs><g filter='url(#t)'><path d='${KAYON}' fill='none' stroke='#C79A3E' stroke-width='18' stroke-linejoin='round'/></g><g filter='url(#u)'><path d='${KAYON}' fill='none' stroke='#5E1C1A' stroke-width='6' stroke-linejoin='round'/></g>${daun}
+<g filter='url(#t)'><path d='M150 0C162 18 162 34 150 52C138 34 138 18 150 0zM60 388H240V408H60z' fill='url(#emas)'/></g>` };
+}
+
 const GAMBAR = { 'bali-gerbang': gerbang, 'bali-kamboja': kamboja, 'megamendung-awan': mendung, 'megamendung-kecil': mendungKecil, 'batak-gorga': gorga, 'langit-bulan': bulan, 'deco-kipas': kipas, 'sakura-dahan': dahan,
-  'rustic-kayu': kayu, 'rustic-kertas': kertas, 'rustic-jepit': jepit, 'taman-gapura': gapura, 'taman-tiang': tiang, 'taman-krans': krans, 'taman-padang': padang };
+  'rustic-kayu': kayu, 'rustic-kertas': kertas, 'rustic-jepit': jepit, 'taman-gapura': gapura, 'taman-tiang': tiang, 'taman-krans': krans, 'taman-padang': padang,
+  'islami-zellige': zellige, 'islami-mihrab': mihrab, 'islami-tiang': mihrabTiang, 'islami-relung': relung,
+  'jawa-batik': parang, 'jawa-tirai': tirai, 'jawa-gedebog': gedebog, 'jawa-blencong': blencong, 'jawa-kayon': kayon };
 
 (async () => {
   for (const [nama, buat] of Object.entries(SVG)) fs.writeFileSync(path.join(OUT, `${nama}.svg`), buat());
