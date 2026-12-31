@@ -1,7 +1,7 @@
 /* =====================================================================
    template-deco.css — TEMPLATE "ART DECO"
-   Plum & emas mawar gaya 1920-an: kipas emas timbul, sinar yang memancar,
-   bingkai bertingkat.
+   Plum & emas mawar gaya 1920-an. Sampul = sepasang pintu lift hotel tua
+   (kipas & mahkota sinar emas) yang bergeser membuka; nama di plakat.
    Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
    ===================================================================== */
 
@@ -32,7 +32,7 @@
   --ornamen: url("/assets/hiasan/deco-kipas.webp");
   --sampul-latar: var(--gelap);
   --sampul-teks:  #FBEBDD;
-  --gelap-lapis:  linear-gradient(rgba(58,21,48,.86), rgba(58,21,48,.94));
+  --sisik: url("/assets/hiasan/deco-sisik.webp");
 
   --pemisah: url("/assets/hiasan/deco-pemisah.svg");
   --pemisah-lebar: 200px;
@@ -42,10 +42,11 @@
   --bingkai-garis: none;
 
   --sisi-warna: #3A1530;
-  --sisi-lapis: rgba(58,21,48,.5);
+  --sisi-lapis: rgba(58,21,48,.35);
   --sisi-bingkai: 0 0 0 1px #C98A62, 0 0 0 9px #3A1530, 0 0 0 11px #F0C2A0, 0 0 60px rgba(0,0,0,.5);
 
-  --kipas: min(94vw, 47svh, 34rem);   /* lebar kipas di sampul */
+  --kipas: min(88vw, 42svh, 34rem);   /* lebar kipas di sampul */
+  --mahkota: min(84vw, 40svh, 32rem); /* lebar mahkota sinar */
   /* Sudut bertingkat untuk kartu & foto */
   --tangga: polygon(0 24px, 8px 24px, 8px 16px, 16px 16px, 16px 8px, 24px 8px, 24px 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 16px) 8px, calc(100% - 16px) 16px, calc(100% - 8px) 16px, calc(100% - 8px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 8px) calc(100% - 24px), calc(100% - 8px) calc(100% - 16px), calc(100% - 16px) calc(100% - 16px), calc(100% - 16px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 16px calc(100% - 8px), 16px calc(100% - 16px), 8px calc(100% - 16px), 8px calc(100% - 24px), 0 calc(100% - 24px));
 }
@@ -53,13 +54,33 @@
 body { line-height: 1.55; }
 .btn { border-radius: 0; padding-top: .95rem; }   /* Josefin duduk agak tinggi */
 
-/* ---------- Sampul: sinar memancar dari kipas emas ---------- */
-.cover {
-  padding: clamp(2.2rem, 7svh, 4.5rem) 2.2rem calc(var(--kipas) * .5 + 1.4rem);
-  background:
-    radial-gradient(ellipse at 50% 100%, transparent 30%, rgba(38,12,32,.8) 100%),
-    repeating-conic-gradient(from -90deg at 50% calc(100% - 26px), #54203F 0 4deg, #3A1530 4deg 9deg);
+/* Panel sisik emas: hitung mundur, penutup, sisi PC */
+.section--dark, .closing { background: linear-gradient(rgba(58,21,48,.84), rgba(58,21,48,.9)), var(--sisik) center top / 84px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="deco"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--sisik) center top / 96px, var(--sisi-warna); }
 }
+
+/* ---------- Sampul: sepasang pintu lift ---------- */
+.cover { padding: calc(var(--mahkota) * .43) 1.6rem calc(var(--kipas) * .5 + .6rem); background: none; }
+.cover.is-open { transform: none; }
+/* Pintu kiri; pintu kanan = cerminannya (scaleX(-1) dari undangan.css) */
+.cover .hiasan > .hiasan__sudut--kiri-atas, .cover .hiasan > .hiasan__sudut--kanan-atas {
+  width: calc(50% + 1px); height: 100%; animation: none;
+  background:
+    linear-gradient(90deg, #7E4433, #F6D3B4 40%, #C98A62) 100% 0 / 5px 100% no-repeat,
+    url("/assets/hiasan/deco-mahkota.webp") right calc(var(--mahkota) / -2) top 0 / var(--mahkota) auto no-repeat,
+    url("/assets/hiasan/deco-kipas.webp") right calc(var(--kipas) / -2) bottom 14px / var(--kipas) auto no-repeat,
+    radial-gradient(ellipse at 100% 100%, transparent 30%, rgba(38,12,32,.8) 100%),
+    repeating-conic-gradient(from -90deg at 100% calc(100% - 26px), #54203F 0 4deg, #3A1530 4deg 9deg);
+  transition: translate .9s cubic-bezier(.6,0,.25,1);
+}
+.cover .hiasan > .hiasan__sudut::after {
+  content: ''; position: absolute; inset: 12px 14px 12px 12px; border: 40px solid transparent;
+  border-image: url("/assets/hiasan/deco-bingkai.svg") 44 / 40px stretch;
+}
+.cover.is-open .hiasan > .hiasan__sudut--kiri-atas { translate: -101% 0; }
+.cover.is-open .hiasan > .hiasan__sudut--kanan-atas { translate: 101% 0; }
+.cover .hiasan > .hiasan__sudut--kiri-bawah, .cover .hiasan > .hiasan__sudut--kanan-bawah, .cover .hiasan > .hiasan__bawah, .cover .hiasan > .hiasan__bingkai { display: none; }
 .hiasan > .hiasan__bawah {
   height: calc(var(--kipas) * .5875); bottom: 14px;
   background: url("/assets/hiasan/deco-kipas.webp") center bottom / contain no-repeat;
@@ -68,9 +89,15 @@ body { line-height: 1.55; }
   inset: 12px; border: 40px solid transparent; background: none;
   border-image: url("/assets/hiasan/deco-bingkai.svg") 44 / 46px stretch;
 }
-.cover__inner { gap: clamp(.5rem, 1.9svh, 1.2rem); }
+/* Plakat nama di tengah kedua pintu */
+.cover__inner {
+  gap: clamp(.35rem, 1.4svh, 1rem); width: min(100%, 23rem); padding: clamp(1.3rem, 3.4svh, 2.2rem) 1.3rem;
+  background: linear-gradient(#4A1D3D, #34122B); clip-path: var(--tangga); transition: opacity .3s ease;
+}
+.cover__inner::after { content: ''; position: absolute; inset: 5px; pointer-events: none; border: 40px solid transparent; border-image: url("/assets/hiasan/deco-bingkai.svg") 44 / 42px stretch; }
+.cover.is-open .cover__inner { opacity: 0; }
 .cover__lead { font-size: 1.1rem; color: var(--mawar); opacity: 1; }
-.cover__names { font-size: clamp(2rem, min(12.5vw, 7.4svh), 4.4rem); line-height: 1.04; letter-spacing: 0; color: var(--mawar); }
+.cover__names { font-size: clamp(1.9rem, min(11vw, 6.2svh), 4.2rem); line-height: 1.04; letter-spacing: 0; color: var(--mawar); }
 .cover__amp, .hero__amp, .couple__amp { font-style: normal; }
 .cover__amp { color: #FBEBDD; margin: .05em 0; }
 .cover__date { margin: 0; opacity: 1; }
@@ -130,16 +157,20 @@ body { line-height: 1.55; }
 .promo__nama { color: var(--mawar); }
 
 @media (min-aspect-ratio: 1/1) {
-  :root { --kipas: min(70svh, 40rem); }
-  .cover { padding-top: 6svh; padding-bottom: calc(var(--kipas) * .52 + 1.4rem); }
-  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.1rem; align-items: baseline; font-size: clamp(2rem, min(8.5svh, 4.4vw), 4.6rem); }
+  :root { --kipas: min(56svh, 40rem); --mahkota: min(46svh, 34rem); }
+  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.1rem; align-items: baseline; font-size: clamp(1.8rem, min(7svh, 4vw), 4.2rem); }
+  .cover__inner { width: auto; min-width: 26rem; max-width: 72vw; padding-inline: 3rem; }
   .cover__guest { max-width: 34rem; }
-  .cover__inner { max-width: 80vw; gap: clamp(.4rem, 1.4svh, 1rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: opacity .5s ease; }
+  .cover.is-open { opacity: 0; }
+  .cover .hiasan > .hiasan__sudut { transition: none; translate: none !important; }
 }
 
-/* HP kecil: kipas & nama mengecil supaya tombol tidak menyentuh kipas */
+/* HP pendek: hiasan pintu & nama mengecil */
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) {
-  :root { --kipas: 40svh; }
-  .cover { padding-top: 2.4rem; }
-  .cover__names { font-size: clamp(1.7rem, min(10.4vw, 6svh), 3rem); }
+  :root { --kipas: 34svh; --mahkota: 33svh; }
+  .cover__names { font-size: clamp(1.6rem, min(9.6vw, 5.6svh), 3rem); }
+  .cover__guest-name { font-size: 1.15rem; }
 }

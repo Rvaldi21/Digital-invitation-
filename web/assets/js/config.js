@@ -189,7 +189,7 @@ window.APP_CONFIG = {
     },
     megamendung: {
       label: 'Mega mendung',
-      description: 'Batik Cirebon: awan biru bertingkat yang terbuka, krem & merah bata.',
+      description: 'Batik Cirebon: awan biru yang terbuka, sepasang burung paksi, kain mega mendung.',
       color: '#FFF3DC',
     },
     batak: {
@@ -205,19 +205,19 @@ window.APP_CONFIG = {
     },
     langit: {
       label: 'Langit malam',
-      description: 'Ungu malam & emas bulan, foto kalian di dalam purnama, rasi bintang, bintang jatuh.',
+      description: 'Foto kalian di dalam purnama bercincin fase bulan, rasi bintang, lautan awan.',
       color: '#14143C',
       TEXT: { coverLead: 'Di bawah langit yang sama' },
     },
     deco: {
       label: 'Art deco',
-      description: 'Plum & emas mawar gaya 1920-an, kipas emas timbul, bingkai bertingkat.',
+      description: 'Gaya 1920-an: sepasang pintu lift plum & emas mawar yang bergeser membuka.',
       color: '#3A1530',
       TEXT: { coverLead: 'The Wedding of' },
     },
     sakura: {
       label: 'Sakura',
-      description: 'Kertas washi merah muda, matahari merah, dahan sakura timbul, kelopak berjatuhan.',
+      description: 'Gunung Fuji & matahari merah, sepasang bangau, dahan sakura timbul, kipas uchiwa.',
       color: '#FBEDEC',
       SCRIPT: { text: '寿', lang: 'ja' },   // "kotobuki": ucapan bahagia untuk pernikahan
       TEXT: { coverLead: 'The Wedding of' },

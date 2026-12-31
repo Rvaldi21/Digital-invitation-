@@ -226,7 +226,8 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       Italiana + Outfit.
     - deco: kipas emas (`--kipas`), sinar memancar, sudut bertingkat (`--tangga`). Limelight + Josefin Sans.
     - sakura: matahari merah (`--surya`), dahan timbul, cap 寿, kelopak jatuh. Shippori Mincho + Zen Kaku.
-    Bali & megamendung: sampul memudar, bukan naik (`.cover.is-open { transform: none }`), harus
+    (Keempatnya diperbarui, lihat bawah.)
+    Bali, megamendung & deco: sampul memudar/bergeser, bukan naik (`.cover.is-open { transform: none }`), harus
     selesai < 0,95 dtk karena undangan.js menyembunyikan sampul setelah itu.
     Ilustrasi demo punya gaya `bali` & `batak` (alat/gambar-pasangan.js).
   - **Rustic & Taman diperbarui** (31 Des 2026), gambar dari `alat/gambar-hiasan.js`:
@@ -264,6 +265,18 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       (`--kain`), kain ulos penuh (`--tenun`) di hitung mundur, penutup & sisi PC.
     - Di alat gambar: filter cahaya jangan dipasang DI DALAM grup yang diputar/dicerminkan
       (hasilnya hitam) → cerminkan titiknya atau pasang filter di luar.
+  - **Mega mendung, Langit, Art deco & Sakura diperbarui** (31 Des 2026), gambar dari
+    `alat/gambar-hiasan.js`; dengan ini 15 template sudah memakai gambar timbul:
+    - megamendung: matahari berundak + sepasang burung paksi (`.hiasan::before/::after`), kain
+      batik penuh (`--kain`) di hitung mundur, penutup & sisi PC, foto mempelai berbingkai awan.
+    - langit: cincin emas fase bulan (`langit-fase.webp`, berputar pelan) di foto sampul & foto
+      mempelai; lautan awan bergerak (jarak geser animasi = 3,913 × tinggi gambar supaya mulus).
+      Pemisah = fase bulan, JANGAN bulan sabit + bintang (kesannya hiasan Lebaran).
+    - deco: sampul = sepasang pintu lift yang bergeser membuka (gambar pintu di
+      `.hiasan__sudut--kiri-atas`, pintu kanan cerminannya), nama di plakat; `--kipas`,
+      `--mahkota` = ukurannya; panel sisik emas (`--sisik`) di bagian gelap & sisi PC.
+    - sakura: Gunung Fuji (`--fuji` = lebarnya) & sepasang bangau, foto mempelai dalam kipas
+      uchiwa, seigaiha timbul di bagian gelap.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -289,7 +302,7 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
-alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak (WebP & SVG)
+alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak dan pembaruan 4 template terakhir (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -455,6 +468,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Rustic (meja kayu) & Taman (gapura mawar) diperbarui** (31 Des 2026). Diuji ulang semua
       skenario undangan (15 template), 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
+
+- [x] **Mega mendung, Langit malam, Art deco & Sakura diperbarui** (31 Des 2026). Diuji 577
+      skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli
+      & di HP sungguhan.
 
 - [x] **Bali (meru & kain prada) & Batak (Rumah Bolon) diperbarui** (31 Des 2026). Diuji 577
       skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli

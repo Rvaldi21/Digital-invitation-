@@ -2,7 +2,7 @@
 // alat/gambar-hiasan.js — MEMBUAT GAMBAR HIASAN TIMBUL (WebP TRANSPARAN)
 //
 // Dipakai template: bali, megamendung, batak, langit, deco, sakura, rustic, taman,
-// islami, jawa, minang, pantai, bali, batak.
+// islami, jawa, minang, pantai, bali, batak, dan pembaruan mega mendung, langit, deco, sakura.
 // Semua digambar oleh kode ini: bentuknya SVG, efek timbulnya dari filter
 // cahaya (feDiffuseLighting), lalu difoto Chrome dan disimpan jadi WebP.
 // Hiasan kecil (pemisah, pola) disimpan sebagai SVG biasa.
@@ -246,7 +246,8 @@ const SVG = {
   'batak-ulos': ulos, 'batak-rambu': rambu,
   'batak-pemisah': () => svg(200, 34, `<g fill='none' stroke='#8E1620' stroke-width='4' stroke-linecap='round'><path d='M100 28C70 28 62 6 42 8C26 10 28 28 42 26C50 24 48 16 42 18'/><path d='M100 28C130 28 138 6 158 8C174 10 172 28 158 26C150 24 152 16 158 18'/></g><path d='M100 2l9 12-9 12-9-12z' fill='#17110F'/><path d='M100 8l4.500 6-4.500 6-4.500-6z' fill='#E0A53A'/>`),
   'langit-bintang': bintang, 'langit-rasi': rasi, 'langit-bukit': bukit,
-  'langit-pemisah': () => svg(200, 30, `<g transform='translate(0 15)'>${garis(200, '#E9CF93', '', 34)}</g><path d='M104 4a11 11 0 1 0 7 19 9 9 0 0 1-7-19z' fill='#F3DDA6'/><path transform='translate(114 11)' d='M0-6Q.8-.8 6 0 .8.800 0 6-.8.800-6 0-.8-.8 0-6z' fill='#FFF3CF'/>`),
+  // Fase bulan (bukan bulan sabit + bintang, supaya tidak mirip hiasan Lebaran)
+  'langit-pemisah': () => svg(200, 30, `<g transform='translate(0 15)'>${garis(200, '#E9CF93', '', 58)}</g><g fill='none' stroke='#E9CF93'>${[[58, 5], [77, 7], [100, 10], [123, 7], [142, 5]].map(([x, q]) => `<circle cx='${x}' cy='15' r='${q}'/>`).join('')}</g><circle cx='100' cy='15' r='7.500' fill='#FFF3CF'/><path d='M77 8a7 7 0 0 1 0 14zM123 8a7 7 0 0 0 0 14z' fill='#FFF3CF'/><path d='M58 10a5 5 0 0 1 0 10a8 8 0 0 0 0-10zM142 10a5 5 0 0 0 0 10a8 8 0 0 1 0-10z' fill='#FFF3CF'/>`),
   'deco-pola': () => svg(80, 80, `<g fill='none' stroke='#E8B48F' stroke-width='1.1'>${[[40, 80], [0, 40], [80, 40]].map(([x, y]) => [38, 29, 20, 11].map((r) => `<path d='M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0'/>`).join('')).join('')}</g>`),
   'deco-bingkai': () => svg(120, 120, `<g fill='none' stroke='#E8B48F'><path d='M40 4H80V14H96V24H106V40H116V80H106V96H96V106H80V116H40V106H24V96H14V80H4V40H14V24H24V14H40z' stroke-width='2.500'/><path d='M43 10H77V20H90V30H100V43H110V77H100V90H90V100H77V110H43V100H30V90H20V77H10V43H20V30H30V20H43z' stroke-width='1' opacity='.7'/></g>`),
   'deco-pemisah': () => svg(200, 32, `<g transform='translate(100 30)' fill='none' stroke='#A8633F' stroke-width='1.6'><path d='M-92 0H92M-70-5H-34M70-5H34'/><path d='M-26 0a26 26 0 0 1 52 0M-15 0a15 15 0 0 1 30 0'/>${[30, 60, 90, 120, 150].map((a) => `<path d='M${n(Math.cos(a * Math.PI / 180) * 15)} ${n(-Math.sin(a * Math.PI / 180) * 15)}L${n(Math.cos(a * Math.PI / 180) * 26)} ${n(-Math.sin(a * Math.PI / 180) * 26)}'/>`).join('')}</g>`),
@@ -684,6 +685,89 @@ function tenunBatak() {
   return { w: W, h: H, lebar: 280, mutu: 0.7, isi: `<defs>${timbul('u', 1.6, 0.7, 0.18, 0.3)}<pattern id='b' width='3' height='3' patternUnits='userSpaceOnUse'><path d='M0 .7H3' stroke='#000' stroke-opacity='.3'/></pattern></defs><rect width='${W}' height='${H}' fill='#2A1014'/><g filter='url(#u)'>${a}</g><rect width='${W}' height='${H}' fill='url(#b)'/>` };
 }
 
+// ---------- MEGA MENDUNG: kain batik, bingkai awan, burung paksi ----------
+function kainAwan() {
+  const W = 620, H = 400; let a = '';
+  for (const [x, y, k, b, w] of [[150, 90, 0.42, 0], [460, 110, 0.4, 1], [300, 200, 0.44, 1, MERAH], [20, 215, 0.4, 0], [150, 320, 0.44, 1], [470, 310, 0.42, 0]]) for (const dy of [-H, 0, H]) for (const dx of [-W, 0, W]) if (x + dx > -200 && x + dx < W + 200 && y + dy > -90 && y + dy < H + 90) a += awan(x + dx, y + dy, k, b, w);
+  return { w: W, h: H, lebar: 560, mutu: 0.72, isi: `<defs>${KERTAS}</defs><rect width='${W}' height='${H}' fill='#1B4A90'/>${a}` };
+}
+function bingkaiAwan() {
+  const cincin = [['#FFFFFF', 214, 12], ['#CFE3F6', 205, 12], ['#9CC4EA', 196, 12], ['#5F9AD6', 187, 12], ['#2F6DB8', 178, 12]].map(([c, r, w]) => `<g filter='url(#k)'><circle cx='250' cy='240' r='${r}' fill='none' stroke='${c}' stroke-width='${w}'/></g>`).join('');
+  return { w: 500, h: 500, lebar: 380, isi: `<defs>${KERTAS}</defs>${cincin}${awan(118, 398, 0.36, 0)}${awan(372, 412, 0.42, 1)}${awan(246, 440, 0.34, 0, MERAH)}` };
+}
+// Paksi: burung hias bergaya batik Cirebon, menghadap kanan
+function paksi() {
+  const bulu = (t, w, c1, c2, c3) => `<g filter='url(#t)'><path d='${meruncing(t, (q) => w * (0.35 * (1 - q) + 0.65 * Math.sin(Math.PI * q ** 0.9)) + 1)}' fill='${c1}'/></g><path d='${meruncing(t, (q) => w * 0.55 * (0.35 * (1 - q) + 0.65 * Math.sin(Math.PI * q ** 0.9)))}' fill='${c2}'/><path d='${meruncing(t, (q) => w * 0.2 * Math.sin(Math.PI * Math.min(1, q * 1.12)))}' fill='${c3}'/>`;
+  const ekor = [[[236, 236], [150, 200], [96, 150], [30, 178]], [[232, 246], [150, 236], [90, 206], [14, 262]], [[234, 254], [160, 270], [100, 270], [34, 340]], [[240, 262], [190, 300], [140, 320], [92, 398]]]
+    .map((b, i) => { const t = bezier(b), [x, y] = t[40]; return bulu(t, 34, '#CFE3F6', ['#2F6DB8', '#B23A34'][i % 2], '#F2C566') + `<g filter='url(#t)'><circle cx='${n(x)}' cy='${n(y)}' r='15' fill='#CFE3F6'/></g><circle cx='${n(x)}' cy='${n(y)}' r='10' fill='#B23A34'/><circle cx='${n(x)}' cy='${n(y)}' r='4.500' fill='#F2C566'/>`; }).join('');
+  const sayap = [[150, 116], [168, 78], [200, 44], [240, 20], [286, 10]].map(([x, y], i) => bulu(bezier([[322 - i * 5, 214 - i * 3], [270 + i * 6, 178 - i * 10], [(x + 250) / 2, y + 30], [x, y]]), 40, '#FFFFFF', ['#1B4A90', '#5F9AD6'][i % 2], '#CFE3F6')).join('');
+  const badan = bezier([[432, 118], [372, 96], [372, 250], [226, 250]], 60), L = (t) => 30 + 52 * Math.sin(Math.PI * Math.min(1, t * 1.02)) ** 1.4 * (t > 0.3 ? 1 : t / 0.3 * 0.75 + 0.25);
+  return { w: 500, h: 420, lebar: 360, isi: `<defs>${lembut('t', 3, 1.8, '#081A3C', 0.4)}</defs>${ekor}<g filter='url(#t)'><path d='${meruncing(badan, L)}' fill='#FFFFFF'/></g><path d='${meruncing(badan, (t) => L(t) * 0.8)}' fill='#5F9AD6'/><path d='${meruncing(badan, (t) => L(t) * 0.55)}' fill='#1B4A90'/>
+${sayap}<g filter='url(#t)'><path d='M414 104C404 70 384 62 372 68C388 74 396 88 402 106zM424 100C424 66 408 44 394 44C408 58 410 78 412 102zM434 102C444 74 436 50 426 42C430 60 424 80 422 102z' fill='#F2C566'/><circle cx='426' cy='120' r='25' fill='#FFFFFF'/><path d='M444 108C468 108 480 120 482 138C466 128 456 130 444 132z' fill='#F2A33C'/></g><circle cx='426' cy='120' r='18' fill='#1B4A90'/><circle cx='431' cy='116' r='6.500' fill='#fff'/><circle cx='432' cy='116' r='3.500' fill='#102F66'/>` };
+}
+
+// ---------- LANGIT: cincin fase bulan & lautan awan ----------
+function fase() {
+  const c = 330, pusat = (a, r) => [c + Math.sin(a) * r, c - Math.cos(a) * r]; let s = '';
+  s += `<g filter='url(#t)'><circle cx='${c}' cy='${c}' r='312' fill='none' stroke='url(#e)' stroke-width='11'/></g><g filter='url(#t)'><circle cx='${c}' cy='${c}' r='240' fill='none' stroke='url(#e)' stroke-width='9'/></g><g filter='url(#u)'><path d='${Array.from({ length: 120 }, (_, i) => { const a = i / 120 * Math.PI * 2, [x, y] = pusat(a, 304), [u, v] = pusat(a, i % 5 ? 297 : 289); return `M${n(x)} ${n(y)}L${n(u)} ${n(v)}`; }).join('')}' stroke='#E9CF93' stroke-width='2.600'/></g>`;
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2, [x, y] = pusat(a, 268);
+    if (i % 2 === 0) { const f = [0, 0.33, 0.7, 1, 0.7, 0.33][i / 2], kiri = i / 2 > 3 ? -1 : 1; s += `<g filter='url(#t)'><circle cx='${n(x)}' cy='${n(y)}' r='20' fill='#2B2860'/></g><path d='M${n(x)} ${n(y - 17)}A17 17 0 0 ${kiri > 0 ? 1 : 0} ${n(x)} ${n(y + 17)}A${n(Math.abs(17 * (1 - 2 * f)) || 0.1)} 17 0 0 ${(f > 0.5) === (kiri > 0) ? 1 : 0} ${n(x)} ${n(y - 17)}z' fill='#FFF3D2'/><circle cx='${n(x)}' cy='${n(y)}' r='19' fill='none' stroke='#E9CF93' stroke-width='2.500'/>`; }
+    else s += `<g filter='url(#u)'><path d='M${n(x)} ${n(y - 15)}q2.500 12.500 15 15q-12.500 2.500-15 15q-2.500-12.500-15-15q12.500-2.500 15-15z' fill='#F6E2AE'/></g>`;
+  }
+  return { w: 660, h: 660, lebar: 560, isi: `<defs>${timbul('t', 4, 2, 0.4, 0.45)}${timbul('u', 2.4, 1, 0.4, 0.3)}${linear('e', ['#F6E2AE', '#B98B45'])}</defs>${s}` };
+}
+function lautanAwan(b, warna, terang) {
+  benih = b;
+  const W = 900, H = 230; let s = '';
+  warna.forEach((c, l) => { let d = '', x = 0; const y0 = 78 + l * 44; while (x < W) { const r = 34 + acak() * 44; for (const q of [x - W, x, x + W]) if (q > -160 && q < W + 160) d += `<circle cx='${n(q)}' cy='${n(y0 + 26 - r * 0.42)}' r='${n(r)}'/>`; x += r * 0.95; }
+    s += `<g filter='url(#a${l})' fill='${c}'>${d}<rect x='-20' y='${y0 + 20}' width='${W + 40}' height='260'/></g>`; });
+  return { w: W, h: H, lebar: 820, mutu: 0.76, isi: `<defs>${warna.map((_, l) => `<filter id='a${l}' x='-5%' y='-20%' width='110%' height='140%' color-interpolation-filters='sRGB'><feOffset in='SourceAlpha' dy='5' result='g'/><feGaussianBlur in='g' stdDeviation='3' result='g2'/><feComposite in='SourceAlpha' in2='g2' operator='out' result='tepi'/><feFlood flood-color='${terang}'/><feComposite in2='tepi' operator='in' result='sinar'/><feDropShadow in='SourceGraphic' dy='-3' stdDeviation='6' flood-color='#0B0A26' flood-opacity='.45' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='sinar'/></feMerge></filter>`).join('')}</defs>${s}` };
+}
+
+// ---------- ART DECO: mahkota sinar (menggantung dari atas) & panel sisik ----------
+function mahkota() {
+  const cx = 400; let s = '';
+  const baji = (a, w, r1, r2) => { const p = (q, r) => `${n(cx + Math.cos(q) * r)} ${n(-14 + Math.sin(q) * r)}`; return `M${p(a - w, r1)}L${p(a - w * 0.72, r2)}L${p(a, r2 + 20)}L${p(a + w * 0.72, r2)}L${p(a + w, r1)}z`; };
+  const N = 15;
+  for (let i = 0; i < N; i++) { const a = (i + 0.5) / N * Math.PI, z = [1, 0.74, 0.88, 0.7][Math.abs(i - 7) % 4]; s += `<g filter='url(#t)'><path d='${baji(a, 0.085, 104, 104 + 176 * z * (0.8 + 0.2 * Math.sin(a)))}' fill='url(#${Math.abs(i - 7) % 2 ? 'e2' : 'e1'})'/></g>`; }
+  for (const [q, c] of [[104, 'e1'], [78, 'e2'], [50, 'e1']]) s += `<g filter='url(#t)'><circle cx='${cx}' cy='-14' r='${q}' fill='url(#${c})'/></g>`;
+  s += [-1, 1].map((d) => [0, 1, 2].map((i) => `<g filter='url(#t)'><rect x='${d < 0 ? 20 + i * 34 : 520 - i * 0}' y='${10 + i * 15}' width='${260 - i * 34}' height='7' fill='url(#e1)'/></g>`).join('')).join('');
+  return { w: 800, h: 330, lebar: 640, isi: `<defs>${timbul('t', 5, 2.4, 0.45, 0.4)}<radialGradient id='e1' gradientUnits='userSpaceOnUse' cx='400' cy='-14' r='320'><stop stop-color='#F9DCC2'/><stop offset='1' stop-color='#C98A62'/></radialGradient><radialGradient id='e2' gradientUnits='userSpaceOnUse' cx='400' cy='-14' r='320'><stop stop-color='#A8633F'/><stop offset='1' stop-color='#8A4C3A'/></radialGradient></defs>${s}` };
+}
+function sisikDeco() {
+  const T = 120; let a = '';
+  for (const [x, y] of [[60, 0], [0, 60], [120, 60], [60, 120], [0, 180], [120, 180]].sort((p, q) => p[1] - q[1])) a += `<g filter='url(#t)'><circle cx='${x}' cy='${y}' r='58' fill='#4A1D3D' stroke='#D9A27C' stroke-width='3'/></g><g fill='none' stroke='#D9A27C'><circle cx='${x}' cy='${y}' r='44' stroke-width='1.600'/><path d='${[-60, -40, -20, 0, 20, 40, 60].map((g) => { const q = g * Math.PI / 180; return `M${n(x + Math.sin(q) * 16)} ${n(y - Math.cos(q) * 16)}L${n(x + Math.sin(q) * 44)} ${n(y - Math.cos(q) * 44)}`; }).join('')}' stroke-width='1.800'/></g><circle cx='${x}' cy='${y}' r='14' fill='#D9A27C'/>`;
+  return { w: T, h: T, lebar: 200, mutu: 0.74, isi: `<defs>${timbul('t', 3, 1.4, 0.2, 0.4)}</defs><rect width='${T}' height='${T}' fill='#3A1530'/>${a}` };
+}
+
+// ---------- SAKURA: Gunung Fuji, bangau, kipas uchiwa, ombak timbul ----------
+const kuntum = (x, y, k, r, tua) => `<g filter='url(#p)'>${taruh(x, y, r, k, Array.from({ length: 5 }, (_, i) => `<path transform='rotate(${i * 72})' d='M0 0C-34-18-44-62-16-86L0-72L16-86C44-62 34-18 0 0z' fill='${tua ? '#F2A3B6' : '#FBD5DD'}'/>`).join(''))}</g>${taruh(x, y, r, k, `<circle r='13' fill='#D65A7C'/><g stroke='#B4455E' stroke-width='3'>${Array.from({ length: 5 }, (_, i) => `<path transform='rotate(${i * 72 + 36})' d='M0-8V-36'/><circle transform='rotate(${i * 72 + 36})' cy='-38' r='4.500' fill='#F2C25B' stroke='none'/>`).join('')}</g>`)}`;
+function fuji() {
+  const L = (d, c) => `<g filter='url(#t)'><path d='${d}' fill='${c}'/></g>`;
+  return { w: 1200, h: 520, lebar: 1000, mutu: 0.8, isi: `<defs>${lembut('t', 3, 4, '#5B2F48', 0.35)}<linearGradient id='g' x2='0' y2='1'><stop stop-color='#6A5A7E'/><stop offset='1' stop-color='#B78FA8'/></linearGradient></defs>
+${L('M-40 420C200 380 360 230 520 60C560 28 640 28 680 60C840 230 1000 380 1240 420V560H-40z', 'url(#g)')}${L('M520 60C560 28 640 28 680 60C716 98 750 136 786 172L744 162L722 206L682 168L648 226L606 172L566 222L532 166L488 202L462 160L414 172C450 136 486 98 520 60z', '#FFFBFA')}
+${L('M-40 440C120 380 300 372 460 420C640 388 760 372 900 410C1040 372 1150 380 1240 400V560H-40z', '#D79BAE')}${L('M-40 480C160 440 340 430 560 470C760 432 960 440 1240 470V560H-40z', '#EBBFC9')}` };
+}
+function bangau() {
+  const helai = (x0, y0, x, y, w, ujung) => { const t = bezier([[x0, y0], [x0 + (x - x0) * 0.35 - 10, y0 + (y - y0) * 0.6], [x + (x0 - x) * 0.15, y + 14], [x, y]]); return `<g filter='url(#u)'><path d='${meruncing(t, (q) => w * (0.6 + 0.4 * Math.sin(Math.PI * q)) * (q > 0.86 ? (1 - q) / 0.14 : 1) + 1)}' fill='#FFFFFF'/></g><path d='${meruncing(t.slice(26), (q) => w * 0.86 * (1 - q * 0.9))}' fill='${ujung}'/>`; };
+  const jauh = [[330, 24], [366, 34], [398, 54], [420, 82]].map(([x, y]) => helai(262, 176, x, y, 24, '#5A4456')).join('');
+  const dekat = [[90, 20], [124, 6], [160, 2], [196, 8], [228, 24]].reverse().map(([x, y], i) => helai(236 - i * 3, 184, x, y, 30, '#3C2A38')).join('');
+  const leher = bezier([[236, 190], [330, 214], [372, 158], [462, 150]]);
+  return { w: 520, h: 300, lebar: 360, isi: `<defs>${lembut('u', 2.6, 1.6, '#5B2F48', 0.35)}</defs>${jauh}<path d='M150 206L20 236M150 212L26 250' stroke='#5A4456' stroke-width='5' stroke-linecap='round'/><g filter='url(#u)'><path d='M120 214C160 160 250 152 300 190C270 236 180 244 120 214z' fill='#FFFFFF'/><path d='${meruncing(leher, (q) => 34 - q * 20)}' fill='#FFFFFF'/></g><path d='${meruncing(leher.slice(22, 37), () => 9)}' fill='#3C2A38'/><g filter='url(#u)'><path d='M120 214C96 206 84 214 74 226C92 232 108 230 130 224z' fill='#3C2A38'/><ellipse cx='462' cy='149' rx='15' ry='11' fill='#FFFFFF'/><path d='M474 145L516 154L473 155z' fill='#C9A25A'/></g><path d='M452 141Q462 132 473 142Q462 145 452 141z' fill='#D64A4A'/><circle cx='466' cy='148' r='2.500' fill='#3C2A38'/>${dekat}` };
+}
+// Kipas uchiwa: foto mempelai tampil di dalam lingkarannya
+function uchiwa() {
+  benih = 33;
+  return { w: 500, h: 640, lebar: 360, isi: `<defs>${timbul('t', 4, 2.4, 0.2, 0.35)}${lembut('p', 3, 3, '#8A3A50', 0.3)}</defs><g filter='url(#t)'><path d='M236 440H264L270 622Q250 634 230 622z' fill='#A5705A'/></g><path d='M250 600C262 616 246 624 256 638' stroke='#B93A48' stroke-width='6' fill='none'/><g filter='url(#t)'><circle cx='250' cy='236' r='212' fill='none' stroke='#FFFBFA' stroke-width='26'/></g><g filter='url(#t)'><circle cx='250' cy='236' r='224' fill='none' stroke='#B93A48' stroke-width='8'/></g><g filter='url(#t)'><circle cx='250' cy='236' r='197' fill='none' stroke='#D9A9A0' stroke-width='5'/></g><g filter='url(#t)'><path d='M170 452Q250 424 330 452L318 474Q250 452 182 474z' fill='#B93A48'/></g>
+${[[92, 356, 0.52], [160, 420, 0.6, 1], [60, 286, 0.36, 1], [236, 452, 0.46], [118, 440, 0.34], [408, 92, 0.46, 1], [448, 158, 0.34]].map(([x, y, k, t]) => kuntum(x, y, k, acak() * 72, t)).join('')}` };
+}
+function seigaiha() {
+  const W = 120, H = 60; let a = '';
+  for (const [x, y] of [[0, 0], [120, 0], [60, 30], [0, 60], [120, 60], [60, 90], [0, 120], [120, 120]]) a += `<g filter='url(#t)'><circle cx='${x}' cy='${y}' r='58' fill='#5A3F54'/></g>${[46, 33, 20, 8].map((r, i) => `<circle cx='${x}' cy='${y}' r='${r}' fill='${i % 2 ? '#5A3F54' : '#6E4F66'}' stroke='#D99AAA' stroke-width='1.500'/>`).join('')}`;
+  return { w: W, h: H, lebar: 220, mutu: 0.74, isi: `<defs>${timbul('t', 2.6, 1.2, 0.15, 0.4)}</defs><rect width='${W}' height='${H}' fill='#5A3F54'/>${a}` };
+}
+
 const GAMBAR = { 'bali-gerbang': gerbang, 'bali-kamboja': kamboja, 'megamendung-awan': mendung, 'megamendung-kecil': mendungKecil, 'batak-gorga': gorga, 'langit-bulan': bulan, 'deco-kipas': kipas, 'sakura-dahan': dahan,
   'rustic-kayu': kayu, 'rustic-kertas': kertas, 'rustic-jepit': jepit, 'taman-gapura': gapura, 'taman-tiang': tiang, 'taman-krans': krans, 'taman-padang': padang,
   'islami-zellige': zellige, 'islami-mihrab': mihrab, 'islami-tiang': mihrabTiang, 'islami-relung': relung, 'islami-cincin': cincin, 'islami-mawar': mawarPutih,
@@ -692,7 +776,11 @@ const GAMBAR = { 'bali-gerbang': gerbang, 'bali-kamboja': kamboja, 'megamendung-
   'pantai-laut-1': () => ombakKertas(['#A9D8D2', '#8ECAC6', '#74BBBA'], 0.3), 'pantai-laut-2': () => ombakKertas(['#5FAFB2', '#4A9DA4', '#3B8C95'], 2.1), 'pantai-laut-3': () => ombakKertas(['#2F7F8A', '#246F7B', '#1C6570'], 4),
   'pantai-pasir': pasir, 'pantai-pinisi': pinisi, 'pantai-awan': awanKertas, 'pantai-tambang': tambang, 'pantai-karang': karang,
   'bali-meru': meru, 'bali-prada': prada, 'bali-tembok': tembok, 'bali-penjor-timbul': penjorTimbul, 'bali-tedung': tedung,
-  'batak-rumah': rumahBolon, 'batak-papan': papanBatak, 'batak-pita': pitaGorga, 'batak-ulos-timbul': ulosTimbul, 'batak-tenun': tenunBatak };
+  'batak-rumah': rumahBolon, 'batak-papan': papanBatak, 'batak-pita': pitaGorga, 'batak-ulos-timbul': ulosTimbul, 'batak-tenun': tenunBatak,
+  'megamendung-kain': kainAwan, 'megamendung-bingkai': bingkaiAwan, 'megamendung-paksi': paksi,
+  'langit-fase': fase, 'langit-awan-1': () => lautanAwan(7, ['#6B5596', '#574684'], '#E6C6E0'), 'langit-awan-2': () => lautanAwan(23, ['#3F3673', '#2C2759'], '#B9A2DC'),
+  'deco-mahkota': mahkota, 'deco-sisik': sisikDeco,
+  'sakura-fuji': fuji, 'sakura-bangau': bangau, 'sakura-uchiwa': uchiwa, 'sakura-seigaiha': seigaiha };
 
 (async () => {
   for (const [nama, buat] of Object.entries(SVG)) fs.writeFileSync(path.join(OUT, `${nama}.svg`), buat());

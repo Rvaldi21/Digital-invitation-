@@ -1,6 +1,7 @@
 /* =====================================================================
    template-megamendung.css — TEMPLATE "MEGA MENDUNG" (BATIK CIREBON)
-   Awan biru bertingkat di atas & bawah layar, langit krem, merah bata.
+   Awan biru bertingkat di atas & bawah layar, matahari berundak, sepasang
+   burung paksi, kain batik mega mendung, foto mempelai berbingkai awan.
    Saat undangan dibuka, awan menyibak ke atas & ke bawah.
    Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
    ===================================================================== */
@@ -43,22 +44,28 @@
   --layar-sudut: none;
 
   --sisi-warna: #1B4A90;
-  --sisi-lapis: rgba(16,47,102,.45);
+  --kain: url("/assets/hiasan/megamendung-kain.webp");
+  --sisi-lapis: rgba(16,47,102,.3);
   --sisi-bingkai: 0 0 0 5px #fff, 0 0 0 10px #9CC4EA, 0 0 0 15px #5F9AD6, 0 0 0 20px #2F6DB8, 0 0 60px rgba(0,0,0,.35);
 }
-.section--dark { background-size: auto, 120px 64px; }
+/* Kain batik: hitung mundur, penutup, sisi PC */
+.section--dark, .closing { background: linear-gradient(rgba(16,47,102,.86), rgba(16,47,102,.9)), var(--kain) center top / 300px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="megamendung"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--kain) center top / 340px, var(--sisi-warna); }
+}
 .kawung-mark { width: 120px; height: 52px; }
 
 /* ---------- Sampul: awan bertingkat menutup atas & bawah ---------- */
 .cover {
-  padding: 17svh 1.25rem calc(12svh + env(safe-area-inset-bottom));
-  background: radial-gradient(circle at 50% 44%, #FFFDF6 0, #FFF3DC 45%, #FCDDBF 100%);
+  padding: 26svh 1.25rem calc(12svh + env(safe-area-inset-bottom));
+  /* Matahari berundak, bertingkat seperti awannya */
+  background: radial-gradient(circle at 50% 46%, #FFFDF6 0 23svh, #FFF7E6 calc(23svh + 1px) 28svh, #FFEFD3 calc(28svh + 1px) 33svh, #FEE5C0 calc(33svh + 1px) 39svh, #FCDAB0 calc(39svh + 1px) 46svh, #F9CEA2 calc(46svh + 1px));
   transition: opacity .45s .5s ease;
 }
 .cover.is-open { transform: none; opacity: 0; }
 .cover__inner { gap: clamp(.5rem, 1.8svh, 1.1rem); }
 .cover__lead { font-size: 1.05rem; opacity: 1; }
-.cover__names { font-size: clamp(2.6rem, min(16.5vw, 8.6svh), 5.25rem); font-weight: 700; line-height: .98; letter-spacing: 0; }
+.cover__names { font-size: clamp(2.3rem, min(13.5vw, 7svh), 5.25rem); font-weight: 700; line-height: .98; letter-spacing: 0; }
 .hero__names, .person__name, .section__title, .closing__names, .messages__title, .event__title, .story__title, .gift__bank { font-weight: 700; }
 .cover__amp, .hero__amp, .couple__amp { font-style: normal; font-weight: 700; }
 .cover__date { margin: 0; font-weight: 600; opacity: 1; }
@@ -75,9 +82,16 @@
 .hiasan > .hiasan__atas { height: 17svh; transform: scale(-1); background-position: 30% 0; animation-duration: 12s; }
 .cover.is-open .hiasan__atas { translate: 0 -100%; }
 .cover.is-open .hiasan__bawah { translate: 0 100%; }
+/* Sepasang burung paksi terbang berhadapan di atas nama */
+.cover .hiasan::before, .cover .hiasan::after {
+  content: ''; position: absolute; top: 16.5svh; width: 15.5svh; aspect-ratio: 500 / 420;
+  background: url("/assets/hiasan/megamendung-paksi.webp") center / contain no-repeat; animation: hanyut 6s ease-in-out infinite alternate;
+}
+.cover .hiasan::before { left: calc(50% - 19svh); }
+.cover .hiasan::after { right: calc(50% - 19svh); transform: scaleX(-1); }
 /* Dua awan kecil melayang di samping nama */
 .cover .hiasan > .hiasan__sudut { animation: hanyut 7s ease-in-out infinite alternate; height: auto; aspect-ratio: 460 / 177; background-size: contain; }
-.hiasan > .hiasan__sudut--kiri-atas { top: 21svh; left: max(-52px, -10vw); width: clamp(104px, 27vw, 240px); }
+.hiasan > .hiasan__sudut--kiri-atas { top: 38svh; left: max(-52px, -10vw); width: clamp(104px, 27vw, 240px); }
 .hiasan > .hiasan__sudut--kanan-atas { top: auto; bottom: 33svh; right: max(-60px, -12vw); width: clamp(110px, 29vw, 280px); animation-delay: -4s !important; }
 .hiasan > .hiasan__sudut--kiri-bawah, .hiasan > .hiasan__sudut--kanan-bawah { display: none; }
 @keyframes hanyut { from { margin-left: -10px; } to { margin-left: 10px; } }
@@ -95,15 +109,20 @@ body::after {
 .hero__hiasan::after { inset: 18%; filter: none; }
 .hero__names { font-size: clamp(2.8rem, 13.5vw, 4.1rem); }
 
-/* Mempelai: foto bulat dengan lingkaran biru bertingkat, saling menyerong */
+/* Mempelai: foto dalam bingkai awan bertingkat, saling menyerong */
 .person__name { font-size: 2.2rem; }
-.person__foto { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #9CC4EA, 0 0 0 12px #5F9AD6, 0 0 0 16px #2F6DB8; }
-.intro--foto .couple { gap: 1.25rem; }
-.intro--foto .person { grid-template-columns: auto minmax(0, 1fr); column-gap: 2.1rem; justify-items: start; align-items: center; text-align: left; padding-left: 1rem; }
-.intro--foto .person__foto { grid-row: 1 / 3; width: min(31vw, 8.25rem, 17svh); margin: 0; }
-.intro--foto .person__name { align-self: end; font-size: 1.85rem; overflow-wrap: anywhere; }
+.intro--foto .couple { --foto: min(30vw, 8rem, 16.5svh); gap: .5rem; }
+.intro--foto .person { position: relative; }
+.intro--foto .person::before {
+  content: ''; position: absolute; z-index: 1; left: 0; top: 50%; translate: 0 -50%; width: calc(var(--foto) * 1.4); aspect-ratio: 1;
+  background: url("/assets/hiasan/megamendung-bingkai.webp") center / contain no-repeat;
+}
+.intro--foto .person:last-child::before { left: auto; right: 0; }
+.intro--foto .person { grid-template-columns: auto minmax(0, 1fr); column-gap: .5rem; justify-items: start; align-items: center; text-align: left; }
+.intro--foto .person__foto { grid-row: 1 / 3; width: var(--foto); margin: calc(var(--foto) * .17) calc(var(--foto) * .2) calc(var(--foto) * .23); box-shadow: none; }
+.intro--foto .person__name { align-self: end; font-size: clamp(1.4rem, 6.4vw, 1.85rem); overflow-wrap: anywhere; }
 .intro--foto .person__parents { align-self: start; }
-.intro--foto .person:last-child { grid-template-columns: minmax(0, 1fr) auto; justify-items: end; text-align: right; padding: 0 1rem 0 0; }
+.intro--foto .person:last-child { grid-template-columns: minmax(0, 1fr) auto; justify-items: end; text-align: right; }
 .intro--foto .person:last-child .person__foto { grid-column: 2; }
 .intro--foto .person:last-child :is(.person__name, .person__parents) { grid-column: 1; }
 .intro--foto .person:not(:has(.person__foto:not([hidden]))) { display: block; width: 100%; }
@@ -137,19 +156,25 @@ body::after {
   .cover__inner { max-width: 86vw; }
   .hiasan > .hiasan__bawah { height: 36svh; }
   .hiasan > .hiasan__atas { height: 21svh; }
-  .hiasan > .hiasan__sudut--kiri-atas { left: 2vw; top: 24svh; width: 12vw; }
+  .cover { padding-top: 24svh; }
+  .cover .hiasan::before, .cover .hiasan::after { top: 17svh; width: 26svh; }
+  .cover .hiasan::before { left: 14vw; }
+  .cover .hiasan::after { right: 14vw; }
+  .hiasan > .hiasan__sudut--kiri-atas { left: -4vw; top: 42svh; width: 12vw; }
   .hiasan > .hiasan__sudut--kanan-atas { right: 2vw; bottom: 41svh; width: 13vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover { transition: opacity .5s ease; }
+  .cover .hiasan::before, .cover .hiasan::after { animation: none; }
   .cover .hiasan > span, .hiasan > span { animation: none !important; transition: none !important; translate: none !important; }
 }
 
 /* HP kecil: awan & nama mengecil supaya tulisan tidak menyentuh awan */
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) {
-  .cover { padding: 13svh 1.25rem calc(8svh + env(safe-area-inset-bottom)); }
+  .cover { padding: 25svh 1.25rem calc(8svh + env(safe-area-inset-bottom)); }
   .hiasan > .hiasan__bawah { height: 19svh; }
   .hiasan > .hiasan__atas { height: 12svh; }
+  .cover .hiasan::before, .cover .hiasan::after { top: 11svh; }
   .cover .hiasan > .hiasan__sudut { display: none; }
   .cover__names { font-size: clamp(2rem, min(13vw, 6.7svh), 3.5rem); }
 }
