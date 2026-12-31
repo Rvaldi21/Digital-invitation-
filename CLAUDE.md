@@ -277,6 +277,12 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       `--mahkota` = ukurannya; panel sisik emas (`--sisik`) di bagian gelap & sisi PC.
     - sakura: Gunung Fuji (`--fuji` = lebarnya) & sepasang bangau, foto mempelai dalam kipas
       uchiwa, seigaiha timbul di bagian gelap.
+  - **Musik bawaan** (31 Des 2026): 15 instrumental, satu per template, disusun sendiri oleh
+    `alat/buat-musik.py` (bebas hak cipta; JANGAN menaruh lagu orang lain di repo).
+    File `web/assets/musik/<template>.mp3` (±1 menit, ±0,6–1,2 MB, dari Cloudflare sehingga tidak
+    memakai kuota Supabase). Nama & keterangan: `config.js → MUSIK`. Dipilih di admin → Foto &
+    musik; disimpan di `music_path` sebagai `/assets/musik/<nama>.mp3` (tanpa SQL baru). Kosong =
+    tanpa suara. Demo otomatis memakai musik templatenya. Musik berhenti saat tamu pindah aplikasi.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -304,6 +310,7 @@ supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_pa
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
 alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak dan pembaruan 4 template terakhir (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
+alat/buat-musik.py             penyusun 15 musik bawaan (Python + numpy, scipy, ffmpeg)
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
 web/assets/js/api.js           penghubung Supabase
@@ -468,6 +475,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Rustic (meja kayu) & Taman (gapura mawar) diperbarui** (31 Des 2026). Diuji ulang semua
       skenario undangan (15 template), 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
+
+- [x] **15 musik bawaan + pilihan musik di panel admin** (31 Des 2026). Diuji 73 skenario musik,
+      577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Nada & volume diperiksa
+      lewat pengukuran, BELUM dinilai telinga: pemilik perlu mendengarkan dan memilih.
 
 - [x] **Mega mendung, Langit malam, Art deco & Sakura diperbarui** (31 Des 2026). Diuji 577
       skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli

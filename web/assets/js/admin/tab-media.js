@@ -165,15 +165,61 @@
 
   // ---------- Musik ----------
 
+  // Musik bawaan (config.js → MUSIK) disimpan sebagai /assets/musik/<nama>.mp3,
+  // jadi tidak memakai kuota Supabase. Lagu sendiri di-upload ke Storage.
+  const builtin = (name) => `/assets/musik/${name}.mp3`;
+  const isBuiltin = (path) => !!path && path.startsWith('/assets/');
+
   function musicSection(inv) {
     const box = el('div', { class: 'stack' });
 
     async function setMusic(path) {
       const old = inv.music_path;
       Object.assign(inv, await db.update('invitations', inv.id, { music_path: path }));
-      db.storage.forget(old);
+      if (!isBuiltin(old)) db.storage.forget(old);
       draw();
     }
+
+    // Satu pemutar dipakai bersama: mencoba lagu lain menghentikan lagu sebelumnya
+    const player = el('audio', { preload: 'none', loop: true });
+    const list = el('ul', { class: 'musik' });
+
+    function row(name, [title, hint]) {
+      const path = builtin(name);
+      const used = inv.music_path === path;
+      const play = el('button', { class: 'musik__putar', type: 'button', 'aria-label': `Dengarkan ${title}` }, '▶');
+      play.addEventListener('click', () => {
+        if (player.dataset.name === name && !player.paused) { player.pause(); return; }
+        player.dataset.name = name;
+        player.src = path;
+        player.play().catch(() => { if (player.error) ui.toast('Musik gagal diputar.'); });
+      });
+      const pick = el('button', { class: `btn ${used ? 'btn--ghost' : ''}`, type: 'button' }, used ? 'Dipakai' : 'Pakai');
+      pick.disabled = used;
+      pick.addEventListener('click', () => ui.busy(pick, null, async () => {
+        await setMusic(path);
+        ui.toast(`Musik "${title}" dipakai.`);
+      }));
+      const li = el('li', { class: `musik__baris ${used ? 'is-dipakai' : ''}` },
+        play,
+        el('div', { class: 'musik__nama' },
+          el('strong', {}, title),
+          el('span', { class: 'muted small' }, name === inv.template ? `${hint}. Cocok dengan template ini` : hint)),
+        pick);
+      li.dataset.name = name;
+      return li;
+    }
+
+    function syncList() {
+      for (const li of list.children) {
+        const on = li.dataset.name === player.dataset.name && !player.paused;
+        const b = li.querySelector('.musik__putar');
+        b.textContent = on ? '❚❚' : '▶';
+        b.setAttribute('aria-pressed', String(on));
+      }
+    }
+    player.addEventListener('play', syncList);
+    player.addEventListener('pause', syncList);
 
     function draw() {
       const remove = inv.music_path && el('button', { class: 'btn btn--ghost btn--danger-text', type: 'button' }, 'Hapus');
@@ -182,7 +228,7 @@
         await ui.busy(remove, 'Menghapus…', async () => { await setMusic(null); ui.toast('Musik dihapus.'); });
       });
 
-      const picker = ui.filePicker(inv.music_path ? 'Ganti musik' : 'Pilih MP3', 'audio/mpeg,.mp3', async ([file], label) => {
+      const picker = ui.filePicker('Upload MP3 sendiri', 'audio/mpeg,.mp3', async ([file], label) => {
         const isMp3 = file.type === 'audio/mpeg' || file.type === 'audio/mp3' || /\.mp3$/i.test(file.name);
         if (!isMp3) throw new Error('Pilih file MP3.');
         if (file.size > A.MUSIC_MAX_MB * 1024 * 1024) {
@@ -195,19 +241,35 @@
       });
 
       box.replaceChildren(
-        inv.music_path
+        inv.music_path && !isBuiltin(inv.music_path)
           ? el('audio', { controls: true, preload: 'none', src: API.mediaUrl(inv.music_path) })
-          : el('p', { class: 'muted' }, 'Belum ada musik.'),
+          : el('p', { class: 'muted' }, inv.music_path
+            ? `Dipakai: ${titleOf(inv.music_path)} (musik bawaan).`
+            : 'Belum ada musik. Undangan tampil tanpa suara.'),
         el('div', { class: 'actions' }, remove, picker),
       );
+
+      // Musik yang cocok dengan template ditaruh paling atas
+      const names = Object.keys(cfg.MUSIK.DAFTAR);
+      names.sort((a, b) => (b === inv.template) - (a === inv.template));
+      list.replaceChildren(...names.map((n) => row(n, cfg.MUSIK.DAFTAR[n])));
+      syncList();
+    }
+
+    function titleOf(path) {
+      const name = Object.keys(cfg.MUSIK.DAFTAR).find((n) => builtin(n) === path);
+      return name ? cfg.MUSIK.DAFTAR[name][0] : path;
     }
 
     draw();
     return el('section', { class: 'card stack' },
       el('h2', { class: 'card-title' }, 'Musik'),
       el('p', { class: 'muted small' },
-        `MP3, maksimal ${A.MUSIC_MAX_MB} MB. Saran: potong lagu jadi 1–2 menit (±2 MB) supaya hemat kuota.`),
+        'Pilih musik bawaan (bebas hak cipta, tidak memakai kuota) atau upload lagu sendiri: '
+        + `MP3, maksimal ${A.MUSIC_MAX_MB} MB, sebaiknya 1–2 menit (±2 MB).`),
       box,
+      list,
+      player,
     );
   }
 

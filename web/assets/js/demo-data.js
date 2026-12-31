@@ -18,6 +18,7 @@
     inv.closing_photo_path = f('pasangan-2');
     inv.groom_photo_path = f('pria');
     inv.bride_photo_path = f('wanita');
+    inv.music_path = `/assets/musik/${template}.mp3`;   // musik bawaan template (config.js → MUSIK)
     inv.photos = [f('pasangan-3'), f('pasangan-2'), f('buket'), '/assets/demo/cincin.svg', f('pasangan-1')]
       .map((storage_path) => ({ storage_path, caption: null }));
   };

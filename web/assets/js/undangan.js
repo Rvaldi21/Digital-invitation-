@@ -570,6 +570,7 @@
     const audio = $('music');
     const btn = $('music-btn');
     audio.src = API.mediaUrl(inv.music_path);
+    audio.volume = cfg.MUSIK.VOLUME;
     btn.hidden = false;
 
     const sync = () => {
@@ -580,6 +581,13 @@
     audio.addEventListener('play', sync);
     audio.addEventListener('pause', sync);
     btn.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+
+    // Tamu pindah aplikasi/tab atau mengunci HP → musik berhenti; kembali → lanjut lagi
+    let resume = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { resume = !audio.paused; audio.pause(); }
+      else if (resume) audio.play().catch(() => { /* browser menolak: tamu bisa menekan tombol */ });
+    });
     return audio;
   }
 

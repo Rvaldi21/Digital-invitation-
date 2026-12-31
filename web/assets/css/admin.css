@@ -470,6 +470,22 @@ p { margin: 0; }
   padding: .35rem;
 }
 audio { width: 100%; }
+audio:not([controls]) { display: none; }
+
+/* Daftar musik bawaan: digulir di dalam kotaknya supaya halaman tidak panjang */
+.musik {
+  list-style: none; margin: 0; padding: 0; max-height: 23rem; overflow-y: auto;
+  border: 1px solid var(--garis); border-radius: 10px;
+}
+.musik__baris { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-bottom: 1px solid var(--garis); }
+.musik__baris:last-child { border-bottom: 0; }
+.musik__baris.is-dipakai { background: rgba(176,141,87,.14); }
+.musik__putar {
+  flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--nila); color: var(--putih); font-size: .85rem; line-height: 1; cursor: pointer;
+}
+.musik__nama { flex: 1; min-width: 0; display: grid; }
+.musik__baris .btn { flex: none; width: auto; min-height: 44px; padding: .4rem .9rem; }
 
 /* ---------- RSVP ---------- */
 .stats {

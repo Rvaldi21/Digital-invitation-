@@ -65,6 +65,33 @@ window.APP_CONFIG = {
   },
 
   // -------------------------------------------------------------------
+  // MUSIK BAWAAN
+  // Instrumental buatan sendiri (alat/buat-musik.py), bebas hak cipta.
+  // File: assets/musik/<nama>.mp3. Dipilih di panel admin → Foto & musik.
+  // Undangan contoh (demo) otomatis memakai musik bernama sama dengan template.
+  // -------------------------------------------------------------------
+  MUSIK: {
+    VOLUME: 0.7,            // 0 = senyap, 1 = penuh (iPhone memakai volume HP)
+    DAFTAR: {
+      klasik:      ['Vals klasik', 'Piano dan biola, tiga ketuk'],
+      rustic:      ['Gitar sore', 'Gitar petik dan flute'],
+      islami:      ['Akad', 'Harpa, oud, dan ney, tenang'],
+      jawa:        ['Slendro', 'Gender dan suling Jawa, pelan'],
+      modern:      ['Piano sunyi', 'Piano lembut dan biola tipis'],
+      taman:       ['Taman pagi', 'Harpa, flute, dan kotak musik'],
+      keraton:     ['Pelog agung', 'Saron, gong, kendang, dan suling'],
+      minang:      ['Talempong', 'Talempong dan suling, riang'],
+      pantai:      ['Senja di pantai', 'Ukulele dan marimba, santai'],
+      bali:        ['Rindik', 'Bambu Bali dan suling'],
+      megamendung: ['Kacapi suling', 'Kacapi dan suling Sunda'],
+      batak:       ['Tepi danau', 'Hasapi, gitar, dan sulim'],
+      langit:      ['Langit malam', 'Kotak musik dan biola panjang'],
+      deco:        ['Jazz 1920', 'Piano jazz dan kontrabas, pelan'],
+      sakura:      ['Koto', 'Koto dan shakuhachi Jepang'],
+    },
+  },
+
+  // -------------------------------------------------------------------
   // TEMPLATE
   // Tiap template punya file tampilan sendiri: assets/css/template-<nama>.css
   // (klasik memakai tampilan dasar undangan.css). Nama di sini harus sama
