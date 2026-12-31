@@ -2,7 +2,7 @@
 // alat/gambar-hiasan.js — MEMBUAT GAMBAR HIASAN TIMBUL (WebP TRANSPARAN)
 //
 // Dipakai template: bali, megamendung, batak, langit, deco, sakura, rustic, taman,
-// islami, jawa, minang, pantai.
+// islami, jawa, minang, pantai, bali, batak.
 // Semua digambar oleh kode ini: bentuknya SVG, efek timbulnya dari filter
 // cahaya (feDiffuseLighting), lalu difoto Chrome dan disimpan jadi WebP.
 // Hiasan kecil (pemisah, pola) disimpan sebagai SVG biasa.
@@ -129,13 +129,13 @@ function mendung() {
 const mendungKecil = () => ({ w: 860, h: 330, lebar: 460, isi: `<defs>${KERTAS}</defs>${awan(425, 180, 1, 0)}` });
 
 // ---------- BATAK: ukiran gorga (sulur melingkar merah-hitam-putih) untuk sudut ----------
+const pilin = (cx, cy, R, mulai, putaran, arah) => Array.from({ length: 90 }, (_, i) => {
+  const t = i / 89, a = mulai + arah * t * putaran * Math.PI * 2, r = R * (1 - t) ** 0.85 + 5;
+  return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+});
+const sulur = (titik, w) => [[1, '#F6EFE2'], [0.72, '#B3202A'], [0.26, '#17110F']].map(([k, c], i) =>
+  `<g filter='url(#${i ? 'u' : 't'})'><path d='${meruncing(titik, (t) => Math.max(3, w * k * (1 - t * 0.62)))}' fill='${c}'/></g>`).join('');
 function gorga() {
-  const pilin = (cx, cy, R, mulai, putaran, arah) => Array.from({ length: 90 }, (_, i) => {
-    const t = i / 89, a = mulai + arah * t * putaran * Math.PI * 2, r = R * (1 - t) ** 0.85 + 5;
-    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
-  });
-  const sulur = (titik, w) => [[1, '#F6EFE2'], [0.72, '#B3202A'], [0.26, '#17110F']].map(([k, c], i) =>
-    `<g filter='url(#${i ? 'u' : 't'})'><path d='${meruncing(titik, (t) => Math.max(3, w * k * (1 - t * 0.62)))}' fill='${c}'/></g>`).join('');
   const s = [
     sulur([...bezier([[0, 40], [170, 10], [392, 60], [392, 168]], 40), ...pilin(300, 168, 92, 0, 1.6, 1).slice(1)], 46),
     sulur([...bezier([[40, 0], [10, 170], [60, 392], [168, 392]], 40), ...pilin(168, 300, 92, Math.PI / 2, 1.6, -1).slice(1)], 46),
@@ -267,6 +267,8 @@ const SVG = {
     return svg(1200, 500, `<path d='M0 330C110 300 190 210 262 120C280 98 296 112 312 108C330 104 344 92 362 116C430 214 500 262 600 286C680 250 740 170 806 100C826 78 846 78 864 100C930 180 1040 300 1200 330V500H0z' fill='#7B2230'/><path d='M262 120C280 98 296 112 312 108C330 104 344 92 362 116L340 150L322 134L300 158L284 138z M806 100C826 78 846 78 864 100L850 126L834 112L818 130z' fill='#A84238' opacity='.7'/>
 <path d='M0 372C160 330 330 360 470 338C640 312 800 366 960 344C1060 330 1130 356 1200 372V500H0z' fill='#581522'/><g fill='#3B0D16'>${kelapa(80, 420, 0.85)}${kelapa(128, 424, 0.62, -1)}${kelapa(420, 412, 0.7)}${kelapa(760, 412, 0.72, -1)}${kelapa(1060, 420, 0.9)}${kelapa(1118, 424, 0.66, -1)}</g><path d='M0 420C200 396 400 410 600 400C800 410 1000 396 1200 420V500H0z' fill='#3B0D16'/>`);
   },
+  // Danau Toba & Pulau Samosir (melebar, dipasang dengan background-size: cover)
+  'batak-toba': () => svg(1600, 900, `<defs><linearGradient id='l' x2='0' y2='1'><stop stop-color='#6E93A0'/><stop offset='.6' stop-color='#C9D3C6'/><stop offset='1' stop-color='#F6DDB0'/></linearGradient><linearGradient id='d' x2='0' y2='1'><stop stop-color='#A9BEB6'/><stop offset='1' stop-color='#2F5563'/></linearGradient></defs><path d='M0 0H1600V900H0z' fill='url(#l)'/><path d='M0 380C130 330 220 300 330 336C450 280 560 300 700 350C850 300 960 290 1080 330C1240 270 1400 300 1600 356V560H0z' fill='#8FA9A6'/><path d='M0 440C160 380 300 400 420 430C560 396 660 430 800 452C1000 410 1160 380 1290 412C1420 380 1520 400 1600 430V560H0z' fill='#5E8284'/><path d='M0 520H1600V900H0z' fill='url(#d)'/><path d='M0 526C110 470 250 470 380 506C450 512 500 520 540 526zM1060 526C1180 480 1330 452 1460 480C1520 486 1570 500 1600 506V526z' fill='#355A55'/><g stroke='#F4E6C6' stroke-opacity='.4' stroke-width='3' stroke-linecap='round'>${[[120, 580, 190], [420, 610, 120], [250, 660, 240], [1080, 590, 160], [1300, 630, 210], [1160, 690, 260], [60, 730, 200], [1400, 740, 150]].map(([x, y, w]) => `<path d='M${x} ${y}h${w}'/>`).join('')}</g><path d='M0 900V800C140 760 300 780 430 830C500 860 560 880 600 900zM1600 900V790C1470 756 1300 776 1180 826C1100 860 1040 880 1000 900z' fill='#24413B'/>`),
   'sakura-ombak': ombakJepang,
   'sakura-kelopak': () => svg(40, 40, `<path d='M20 38C4 28 2 10 13 3L20 10L27 3C38 10 36 28 20 38z' fill='#F3A9BA'/>`),
   'sakura-pemisah': () => svg(200, 36, `<g transform='translate(100 18)'>${putar(5, "<path d='M0 0C-6-3-8-11-3-15L0-12L3-15C8-11 6-3 0 0z' fill='#EE9DB1'/>")}<circle r='3' fill='#B4455E'/></g><path d='M10 18Q45 8 74 18M126 18Q155 28 190 18' stroke='#7A4B45' stroke-width='1.500' fill='none'/>`),
@@ -567,13 +569,130 @@ function karang() {
   return { w: W, h: H, lebar: 760, isi: `<defs>${defsLaut()}</defs>${s}` };
 }
 
+// ---------- BALI: meru, kain prada, tembok bata, penjor, tedung ----------
+function meru() {
+  const X = 250, atap = (y, b, a, t) => {
+    const helai = Array.from({ length: 15 }, (_, i) => { const q = (i - 7) / 7.4; return `M${n(X + q * a)} ${n(y - t + 4)}Q${n(X + q * (a + b) * 0.44)} ${n(y - t * 0.4)} ${n(X + q * b)} ${y - 2}`; }).join('');
+    return `<g filter='url(#t)'><path d='M${X - b} ${y - 6}Q${X - b * 0.6} ${y - t * 0.3} ${X - a} ${y - t}H${X + a}Q${X + b * 0.6} ${y - t * 0.3} ${X + b} ${y - 6}Q${X} ${y + 12} ${X - b} ${y - 6}z' fill='url(#ijuk)'/></g><path d='${helai}' stroke='#0F0A08' stroke-opacity='.5' stroke-width='2' fill='none'/>
+<g filter='url(#u)'><path d='M${X - b} ${y - 6}Q${X} ${y + 12} ${X + b} ${y - 6}' stroke='#EBBB4E' stroke-width='6' fill='none' stroke-linecap='round'/>${[-1, 1].map((d) => `<path transform='translate(${X + d * b} ${y - 5}) scale(${d} 1)' d='M-6 0C8 2 16-6 12-20C22-8 20 10 2 9z' fill='#F1C861'/>`).join('')}</g>`;
+  };
+  let s = `<g filter='url(#t)' fill='url(#batu)'><rect x='70' y='900' width='360' height='60'/><rect x='92' y='862' width='316' height='42'/></g><g filter='url(#t)'><rect x='112' y='826' width='276' height='40' fill='url(#bata)'/></g><g filter='url(#t)' fill='url(#batu)'><rect x='104' y='818' width='292' height='13'/>${[0, 1, 2, 3].map((i) => `<rect x='${206 - i * 7}' y='${832 + i * 32}' width='${88 + i * 14}' height='32'/>`).join('')}</g>
+<g filter='url(#u)' fill='#E3D5BB'>${[98, 146, 354, 402].map((x) => `<path d='M${x} 912l12 18-12 18-12-18z'/>`).join('')}</g>
+<g filter='url(#t)'><rect x='142' y='716' width='216' height='104' fill='url(#bata)'/></g><g filter='url(#t)'><path d='M206 820V750Q206 730 250 722Q294 730 294 750V820z' fill='url(#emas)'/></g><path d='M220 820V756Q220 744 250 738Q280 744 280 756V820zM250 738V820' fill='#5A1E12' stroke='#EBBB4E' stroke-width='3'/>
+<g filter='url(#u)' fill='url(#emas)'>${[150, 184, 306, 340].map((x) => `<rect x='${x}' y='722' width='10' height='98'/>`).join('')}</g>`;
+  // Tujuh tumpang (jumlahnya selalu ganjil)
+  let y = 722;
+  for (let i = 0; i < 7; i++) {
+    const b = 212 - i * 23, a = 88 - i * 10.5, t = 76 - i * 4;
+    const atas = y - t, k = 20 - i;
+    if (i < 6) s += `<g filter='url(#u)'><rect x='${n(X - a + 6)}' y='${n(atas - k)}' width='${n(a * 2 - 12)}' height='${k + 8}' fill='#A8452C'/></g><g filter='url(#u)' fill='#F1C861'>${[-0.7, -0.25, 0.25, 0.7].map((q) => `<rect x='${n(X + q * (a - 6) - 3)}' y='${n(atas - k)}' width='6' height='${k + 4}'/>`).join('')}</g>`;
+    s += atap(y, b, a, t);
+    y = atas - k + 6;
+  }
+  s += `<g filter='url(#t)'><path d='M250 ${n(y - 62)}C256 ${n(y - 40)} 272 ${n(y - 34)} 264 ${n(y - 16)}Q276 ${n(y - 6)} 268 ${n(y + 16)}H232Q224 ${n(y - 6)} 236 ${n(y - 16)}C228 ${n(y - 34)} 244 ${n(y - 40)} 250 ${n(y - 62)}z' fill='url(#emas)'/></g>`;
+  return { w: 500, h: 970, lebar: 380, isi: `<defs>${timbul('t', 4.5, 2.4, 0.18, 0.4)}${timbul('u', 3, 1.3, 0.3, 0.3)}${linear('ijuk', ['#4B3A30', '#241914'])}${linear('bata', ['#C4633F', '#A34A2F'])}${linear('batu', ['#CDBFA8', '#9C8D77'])}${linear('emas', ['#F6D987', '#C28B2C'])}</defs>${s}` };
+}
+// Kain prada: hijau tua bersulur emas (bisa diulang)
+function prada() {
+  const T = 200, bunga = (x, y, k) => taruh(x, y, 0, k, `<g filter='url(#u)' fill='url(#e)'>${[0, 45, 90, 135, 180, 225, 270, 315].map((r) => `<path transform='rotate(${r})' d='M0-9Q${r % 90 ? '9-20 0-31Q-9-20' : '16-26 0-46Q-16-26'} 0-9z'/>`).join('')}<circle r='7'/></g>`);
+  const patra = (x, y, r) => `<g filter='url(#u)'>${taruh(x, y, r, 1, `<path d='M0 0C20-28 56-22 52 2C49 18 30 16 32 4' fill='none' stroke='#E2B75C' stroke-width='5' stroke-linecap='round'/><path d='M14-12C16-26 28-34 40-34C36-24 28-14 14-12z' fill='#E2B75C'/>`)}</g>`;
+  let a = '';
+  for (const [x, y] of [[0, 0], [T, 0], [0, T], [T, T], [100, 100]]) a += [0, 90, 180, 270].map((r) => patra(x + (r === 0 ? 44 : r === 180 ? -44 : 0), y + (r === 90 ? 44 : r === 270 ? -44 : 0), r)).join('') + bunga(x, y, 0.9);
+  for (const [x, y] of [[100, 0], [0, 100], [T, 100], [100, T]]) a += `<g filter='url(#u)'><path d='M${x} ${y - 12}l9 12-9 12-9-12z' fill='url(#e)'/></g>`;
+  return { w: T, h: T, lebar: 300, mutu: 0.7, isi: `<defs>${timbul('u', 2, 0.9, 0.35, 0.35)}<linearGradient id='e' x2='0' y2='1'><stop stop-color='#F3D27C'/><stop offset='1' stop-color='#B9852F'/></linearGradient><pattern id='b' width='3' height='4' patternUnits='userSpaceOnUse'><path d='M.5 0V4' stroke='#062017' stroke-opacity='.35'/></pattern></defs><rect width='${T}' height='${T}' fill='#1E5140'/><rect width='${T}' height='${T}' fill='url(#b)'/>${a}` };
+}
+// Tembok bata berukir (bisa diulang)
+function tembok() {
+  benih = 53;
+  const W = 240, H = 240; let a = '';
+  for (let b = 0; b < 8; b++) for (let k = -1; k < 4; k++) a += `<rect x='${k * 80 + (b % 2) * 40 + 2}' y='${b * 30 + 2}' width='76' height='26' rx='2' fill='${['#A54C30', '#B5583A', '#9A4329'][(b * 5 + ((k + 3) % 3) * 2) % 3]}'/>`;
+  const ukir = `<g filter='url(#t)'><path d='M120 50L190 120L120 190L50 120z' fill='#B9AA91'/></g><g filter='url(#u)' fill='#DCCDB2'>${[0, 45, 90, 135, 180, 225, 270, 315].map((r) => `<path transform='translate(120 120) rotate(${r})' d='M0-6Q12-24 0-44Q-12-24 0-6z'/>`).join('')}<circle cx='120' cy='120' r='8' fill='#EBBB4E'/></g>`;
+  return { w: W, h: H, lebar: 300, mutu: 0.7, isi: `<defs>${timbul('t', 4, 2, 0.15, 0.4)}${timbul('u', 3, 1.3, 0.2, 0.3)}${timbul('v', 2, 1, 0.1, 0.25)}</defs><rect width='${W}' height='${H}' fill='#6B2A18'/><g filter='url(#v)'>${a}</g>${ukir}` };
+}
+// Penjor janur: bambu melengkung, daun janur, lamak & sampian
+function penjorTimbul() {
+  const g = bezier([[52, 900], [30, 470], [60, 70], [330, 96]], 70); let s = '';
+  g.forEach(([x, y], i) => { if (i < 12 || i > 66 || i % 2) return; const [ax, ay] = g[i - 1], a = Math.atan2(y - ay, x - ax) * 180 / Math.PI, k = 0.75 + 0.35 * Math.sin(i / 70 * Math.PI);
+    s += [[62, '#F0CC63'], [-128, '#DDB03F']].map(([d, c]) => taruh(x, y, a + d, k, `<g filter='url(#u)'><path d='M0 0C22-12 54-8 78 8C50 14 20 12 0 0z' fill='${c}'/></g>`)).join(''); });
+  s += `<g filter='url(#t)'><path d='${meruncing(g, (t) => 15 - t * 10)}' fill='#C79A45'/></g>`;
+  const x = 330, y = 98;
+  s += `<path d='M${x} ${y}v40' stroke='#C79A45' stroke-width='4'/><g filter='url(#t)'><path d='M${x} ${y + 26}l34 26h-68z' fill='#A8452C'/><rect x='${x - 26}' y='${y + 52}' width='52' height='46' fill='#F6E3A8'/></g><g filter='url(#u)'><circle cx='${x}' cy='${y + 75}' r='12' fill='#A8452C'/><rect x='${x - 32}' y='${y + 96}' width='64' height='11' fill='#E4AE3A'/></g>
+${[-26, -13, 0, 13, 26].map((d, i) => `<g filter='url(#u)'><path d='M${x + d - 6} ${y + 106}h12Q${x + d * 1.5 + 8} ${y + 170} ${x + d * 1.4} ${y + 236 - Math.abs(d) * 1.6}Q${x + d * 1.2 - 10} ${y + 170} ${x + d - 6} ${y + 106}z' fill='${i % 2 ? '#DDB03F' : '#F7E6AE'}'/></g>`).join('')}`;
+  return { w: 460, h: 900, lebar: 300, isi: `<defs>${timbul('t', 4, 2, 0.25, 0.3)}${timbul('u', 2.6, 1.3, 0.2, 0.22)}</defs><g transform='translate(66 0)'>${s}</g>` };
+}
+// Tedung (payung upacara) kuning-putih, dipasang di atas foto mempelai
+function tedung() {
+  const juring = [-1, -0.62, -0.22, 0.22, 0.62, 1], X = 250; let s = `<path d='M250 60L46 146Q250 176 454 146z' fill='#8A2F1C'/>`;
+  for (let i = 0; i < 5; i++) { const a = juring[i] * 212, b = juring[i + 1] * 212, m = (a + b) / 2; s += `<g filter='url(#t)'><path d='M${X} 46Q${X + a * 0.62} 66 ${X + a} 148Q${X + m} ${166} ${X + b} 148Q${X + b * 0.62} 66 ${X} 46z' fill='${i % 2 ? '#FFFBEF' : '#F3BE45'}'/></g>`; }
+  for (let i = 0; i < 24; i++) { const q = -1 + (i + 0.5) / 12, x = X + q * 210, y = 150 + (1 - q * q) * 8; s += `<g filter='url(#u)'><path d='M${n(x - 8)} ${n(y)}h16v26l-8 14-8-14z' fill='${i % 2 ? '#B0432B' : '#F6D987'}'/></g>`; }
+  s += `<g filter='url(#u)'><path d='M38 148Q250 172 462 148' stroke='#E4AE3A' stroke-width='9' fill='none' stroke-linecap='round'/></g><g filter='url(#t)'><path d='M250 2C255 16 264 20 259 32Q272 38 264 54H236Q228 38 241 32C236 20 245 16 250 2z' fill='#E9BC55'/></g>`;
+  return { w: 500, h: 206, lebar: 420, isi: `<defs>${timbul('t', 4, 2.2, 0.15, 0.3)}${timbul('u', 2.6, 1.2, 0.25, 0.25)}</defs>${s}` };
+}
+
+// ---------- BATAK: rumah bolon, pita gorga, tenunan ulos ----------
+const isiSvg = (x) => { const [, w, h] = x.match(/viewBox='0 0 ([\d.]+) ([\d.]+)'/); return { w: +w, h: +h, isi: x.replace(/^<svg[^>]*>|<\/svg>$/g, '') }; };
+// Sulur berombak: naik dari pilin sebelumnya, lalu menggulung (R = jari-jari, jarak = antar pilin)
+const ombakSulur = (x, y, R, jarak, d) => [...bezier([[x - jarak, y + d * R], [x - jarak * 0.52, y + d * R], [x - jarak * 0.52, y - d * R], [x, y - d * R]], 30), ...bezier([[x, y - d * R], [x + R * 0.55, y - d * R], [x + R, y - d * R * 0.55], [x + R, y]], 12).slice(1), ...pilin(x, y, R - 5, 0, 1.3, d).slice(1)];
+function rumahBolon() {
+  const X = 450, kembar = (titik, w) => sulur(titik, w) + sulur(titik.map(([x, y]) => [900 - x, y]), w);   // dicerminkan titiknya: cahaya tetap dari atas
+  const papan = 'M450 96C500 250 610 400 742 486H158C290 400 400 250 450 96z';
+  const kiri = [
+    kembar([...bezier([[190, 470], [280, 476], [404, 470], [404, 408]], 40), ...pilin(345, 408, 54, 0, 1.5, -1).slice(1)], 32),
+    kembar([...bezier([[214, 456], [236, 420], [268, 408], [280, 432]], 24), ...pilin(258, 434, 17, 0, 1, 1).slice(1)], 14),
+    kembar([...bezier([[412, 466], [452, 420], [446, 350], [441, 304]], 40), ...pilin(407, 304, 29, 0, 1.4, -1).slice(1)], 22),
+    kembar([...bezier([[444, 280], [452, 250], [448, 232], [445, 216]], 20), ...pilin(427, 216, 13, 0, 1, -1).slice(1)], 12),
+  ].join('');
+  // Boraspati: cicak, lambang kesuburan pada rumah Batak
+  const cicak = (x, y, r) => `<g filter='url(#u)'>${taruh(x, y, r, 1, `<path d='M-24-20L-19-8L-4-6M24-20L19-8L4-6M-24 26L-18 13L-3 10M24 26L18 13L3 10M0 14C2 34 12 38 5 56' fill='none' stroke='#F6EFE2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M0-38C9-36 10-24 5-17C11-6 9 10 0 20C-9 10-11-6-5-17C-10-24-9-36 0-38z' fill='#F6EFE2'/>`)}</g>`;
+  let s = `<g filter='url(#t)'><path d='M450 8C486 190 640 390 884 500L868 526H32L16 500C260 390 414 190 450 8z' fill='url(#ijuk)'/></g>
+<clipPath id='atap'><path d='M450 8C486 190 640 390 884 500L868 526H32L16 500C260 390 414 190 450 8z'/></clipPath><path clip-path='url(#atap)' d='${Array.from({ length: 13 }, (_, i) => { const q = i / 13; return [-1, 1].map((d) => `M${n(X + d * (10 + 380 * q ** 1.25))} ${n(90 + 372 * q ** 0.8)}l${n(d * 34)} ${n(26 - q * 8)}`).join(''); }).join('')}' stroke='#090605' stroke-opacity='.6' stroke-width='3'/>
+<g filter='url(#t)'><path d='${papan}' fill='#1A1210'/></g>${kiri}
+<g filter='url(#u)'><path d='${papan}' fill='none' stroke='#F6EFE2' stroke-width='7'/><path d='M450 60C500 232 622 400 790 492M450 60C400 232 278 400 110 492' fill='none' stroke='#A81D28' stroke-width='14'/></g>
+<g filter='url(#t)'><circle cx='450' cy='376' r='34' fill='#E0A53A'/></g><g filter='url(#u)'><circle cx='450' cy='376' r='22' fill='#A81D28'/>${[0, 45, 90, 135, 180, 225, 270, 315].map((r) => `<path transform='translate(450 376) rotate(${r})' d='M0 0Q7-10 0-20Q-7-10 0 0z' fill='#F6EFE2'/>`).join('')}</g>
+<g filter='url(#t)'><path d='M450 0C462 26 484 30 480 52C476 66 460 62 462 52L450 74L438 52C440 62 424 66 420 52C416 30 438 26 450 0z' fill='#E0A53A'/></g>`;
+  // Balok berukir tempat ulos digantung
+  s += `<g filter='url(#t)'><rect x='6' y='490' width='888' height='92' rx='5' fill='#2A1713'/></g><g filter='url(#u)'><rect x='14' y='496' width='872' height='9' fill='#F6EFE2'/><rect x='14' y='567' width='872' height='9' fill='#A81D28'/></g>`;
+  s += [[318, -1], [232, 1], [146, -1], [60, 1]].map(([x, d]) => kembar(ombakSulur(x + 12, 536, 27, 86, d), 15)).join('') + cicak(410, 536, 90) + cicak(490, 536, -90);
+  return { w: 900, h: 590, lebar: 860, mutu: 0.78, isi: `<defs>${timbul('t', 5, 2.6, 0.2, 0.45)}${timbul('u', 2.6, 1.3, 0.22, 0.25)}${linear('ijuk', ['#5A4436', '#251914'])}</defs>${s}` };
+}
+// Dinding papan kayu berukir (bisa diulang)
+function papanBatak() {
+  benih = 29;
+  const W = 320; let s = '';
+  for (let i = 0; i < 4; i++) { s += `<g filter='url(#t)'><rect x='${i * 80 + 2}' y='-20' width='76' height='300' fill='${['#4A271D', '#532D21', '#45241B', '#4E2A1F'][i]}'/></g>`; for (let k = 0; k < 5; k++) { const x = i * 80 + 12 + k * 13 + acak() * 5, d = 3 + acak() * 5; s += `<path d='M${n(x)} 0C${n(x + d)} 80 ${n(x - d)} 160 ${n(x)} 240' stroke='#1E0E0A' stroke-opacity='.3' stroke-width='1.6' fill='none'/>`; } }
+  return { w: W, h: 240, lebar: 400, mutu: 0.7, isi: `<defs>${timbul('t', 3, 1.8, 0.12, 0.4)}</defs><rect width='${W}' height='240' fill='#1E0E0A'/>${s}` };
+}
+// Pita gorga menerus (bisa diulang mendatar)
+function pitaGorga() {
+  const W = 240; let s = '';
+  for (let i = 3; i >= -1; i--) { const x = i * 120, d = i % 2 ? -1 : 1; s += sulur(ombakSulur(x + 12, 48, 32, 120, d), 19) + `<g filter='url(#u)'><circle cx='${x - 34}' cy='${50 - d * 22}' r='5' fill='#E0A53A'/></g>`; }
+  return { w: W, h: 96, lebar: 380, mutu: 0.75, isi: `<defs>${timbul('t', 3.5, 1.8, 0.22, 0.4)}${timbul('u', 2.4, 1.2, 0.2, 0.2)}</defs><rect width='${W}' height='96' fill='#1A1210'/>${s}<g filter='url(#u)'><rect x='-20' y='-4' width='280' height='11' fill='#F6EFE2'/><rect x='-20' y='89' width='280' height='11' fill='#A81D28'/></g>` };
+}
+// Jalur ulos dengan tekstur tenun timbul
+function ulosTimbul() {
+  const u = isiSvg(ulos());
+  return { w: u.w, h: u.h, lebar: Math.round(u.w * 3), mutu: 0.8, isi: `<defs>${timbul('u', 1.2, 0.5, 0.18, 0.3)}<pattern id='b' width='1.600' height='1.600' patternUnits='userSpaceOnUse'><path d='M0 .4H1.600' stroke='#000' stroke-opacity='.28' stroke-width='.6'/></pattern></defs><g filter='url(#u)'>${[-u.w, 0, u.w].map((x) => `<g transform='translate(${x} 0)'>${u.isi}</g>`).join('')}</g><rect width='${u.w}' height='${u.h}' fill='url(#b)'/>` };
+}
+// Kain ulos penuh: lajur ikat di atas hitam kemerahan (bisa diulang)
+function tenunBatak() {
+  const W = 160, H = 240; let a = '';
+  for (let x = 0; x <= W; x += 40) for (const y of [0, H]) a += wajik(x, y, 15, 19, '#B3202A') + wajik(x, y, 8, 11, '#F6EFE2');
+  for (let x = 20; x <= W; x += 40) a += wajik(x, 0, 5, 7, '#E0A53A') + wajik(x, H, 5, 7, '#E0A53A');
+  for (let x = 0; x <= W; x += 20) a += `<path d='M${x - 10} 44l10-13 10 13zM${x - 10} 196l10 13 10-13z' fill='#F6EFE2'/>` + wajik(x + 10, 120, 7, 9, x % 40 ? '#E0A53A' : '#B3202A');
+  for (const y of [28, 47, 100, 140, 193, 212]) a += `<rect x='-10' y='${y - 1.5}' width='${W + 20}' height='3' fill='${y === 100 || y === 140 ? '#B3202A' : '#E0A53A'}'/>`;
+  for (let x = 5; x < W; x += 10) a += `<path d='M${x} 58v30M${x} 152v30' stroke='#F6EFE2' stroke-opacity='.5' stroke-width='2' stroke-dasharray='${x % 20 === 5 ? '4 5' : '2 7'}'/>`;
+  return { w: W, h: H, lebar: 280, mutu: 0.7, isi: `<defs>${timbul('u', 1.6, 0.7, 0.18, 0.3)}<pattern id='b' width='3' height='3' patternUnits='userSpaceOnUse'><path d='M0 .7H3' stroke='#000' stroke-opacity='.3'/></pattern></defs><rect width='${W}' height='${H}' fill='#2A1014'/><g filter='url(#u)'>${a}</g><rect width='${W}' height='${H}' fill='url(#b)'/>` };
+}
+
 const GAMBAR = { 'bali-gerbang': gerbang, 'bali-kamboja': kamboja, 'megamendung-awan': mendung, 'megamendung-kecil': mendungKecil, 'batak-gorga': gorga, 'langit-bulan': bulan, 'deco-kipas': kipas, 'sakura-dahan': dahan,
   'rustic-kayu': kayu, 'rustic-kertas': kertas, 'rustic-jepit': jepit, 'taman-gapura': gapura, 'taman-tiang': tiang, 'taman-krans': krans, 'taman-padang': padang,
   'islami-zellige': zellige, 'islami-mihrab': mihrab, 'islami-tiang': mihrabTiang, 'islami-relung': relung, 'islami-cincin': cincin, 'islami-mawar': mawarPutih,
   'jawa-batik': parang, 'jawa-tirai': tirai, 'jawa-gedebog': gedebog, 'jawa-blencong': blencong, 'jawa-kayon': kayon,
   'minang-songket-timbul': songket, 'minang-pelaminan': pelaminan, 'minang-marawa-tiang': marawa, 'minang-atap': gonjong,
   'pantai-laut-1': () => ombakKertas(['#A9D8D2', '#8ECAC6', '#74BBBA'], 0.3), 'pantai-laut-2': () => ombakKertas(['#5FAFB2', '#4A9DA4', '#3B8C95'], 2.1), 'pantai-laut-3': () => ombakKertas(['#2F7F8A', '#246F7B', '#1C6570'], 4),
-  'pantai-pasir': pasir, 'pantai-pinisi': pinisi, 'pantai-awan': awanKertas, 'pantai-tambang': tambang, 'pantai-karang': karang };
+  'pantai-pasir': pasir, 'pantai-pinisi': pinisi, 'pantai-awan': awanKertas, 'pantai-tambang': tambang, 'pantai-karang': karang,
+  'bali-meru': meru, 'bali-prada': prada, 'bali-tembok': tembok, 'bali-penjor-timbul': penjorTimbul, 'bali-tedung': tedung,
+  'batak-rumah': rumahBolon, 'batak-papan': papanBatak, 'batak-pita': pitaGorga, 'batak-ulos-timbul': ulosTimbul, 'batak-tenun': tenunBatak };
 
 (async () => {
   for (const [nama, buat] of Object.entries(SVG)) fs.writeFileSync(path.join(OUT, `${nama}.svg`), buat());

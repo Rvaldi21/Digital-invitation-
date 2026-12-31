@@ -175,7 +175,7 @@ window.APP_CONFIG = {
     },
     bali: {
       label: 'Adat Bali',
-      description: 'Bata merah & kuning senja, candi bentar yang terbuka, penjor, kamboja, poleng.',
+      description: 'Meru di balik candi bentar yang terbuka, penjor, kain prada, tedung, kamboja.',
       color: '#F6C56F',
       TEXT: {
         coverLead: 'Pawiwahan',
@@ -194,7 +194,7 @@ window.APP_CONFIG = {
     },
     batak: {
       label: 'Adat Batak',
-      description: 'Hitam, merah & putih: kain ulos berumbai, ukiran gorga.',
+      description: 'Rumah Bolon di tepi Danau Toba, kain ulos berumbai, ukiran gorga.',
       color: '#17110F',
       TEXT: {
         coverLead: 'Pesta Unjuk',   // pesta pernikahan adat Batak Toba

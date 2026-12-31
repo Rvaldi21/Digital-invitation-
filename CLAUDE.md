@@ -217,10 +217,10 @@ Semua harus memakai paket gratis sampai ada pemasukan.
   - **Enam template tambahan** (31 Des 2026, permintaan "minimal 15"). Gambarnya dibuat oleh
     `alat/gambar-hiasan.js` (SVG + filter cahaya → WebP timbul), jadi tidak perlu ChatGPT:
     - bali: candi bentar yang bergeser membuka saat tombol ditekan (`--gerbang` = tingginya),
-      penjor, kamboja, kain poleng (`--poleng`). Huruf Rozha One + Mukta.
+      penjor, kamboja, kain poleng (`--poleng`). Huruf Rozha One + Mukta. (Diperbarui, lihat bawah.)
     - megamendung: awan biru bertingkat (gambarnya bisa diulang mendatar) yang menyibak saat
       dibuka; awan diam di tepi bawah layar (`body::after`, di depan isi). Bellota + Nunito Sans.
-    - batak: sampul = kain ulos berumbai (`--kain`, `--jalur`, `--rumbai`), sudut gorga.
+    - batak: kain ulos berumbai (`--kain`, `--jalur`, `--rumbai`), sudut gorga. (Diperbarui, lihat bawah.)
       Patua One + Karla.
     - langit: template GELAP; foto sampul di dalam purnama (`.cover__ikon`), rasi, bintang jatuh.
       Italiana + Outfit.
@@ -255,6 +255,15 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     - pantai: ombak kertas berlapis `pantai-laut-1..3` (jarak geser animasi = 3,2 × tinggi gambar
       supaya mulus), pasir, awan, pinisi (`.hiasan__bingkai`), hitung mundur & penutup di bawah
       laut (karang), foto mempelai dalam lingkaran tali tambang.
+  - **Bali & Batak diperbarui** (31 Des 2026), gambar dari `alat/gambar-hiasan.js`:
+    - bali: meru tujuh tingkat (`--meru`, di `.hiasan__bingkai`) di antara candi bentar
+      (`--gerbang`) yang tetap bergeser membuka; nama tamu di kain prada hijau (`--alas` =
+      tingginya, `--prada`), penjor timbul, foto mempelai dinaungi tedung, sisi PC tembok bata.
+    - batak: sampul = muka Rumah Bolon di tepi Danau Toba (`--rumah` lebar, `--atap` tinggi atap;
+      `.hiasan::after` atap + balok gorga, `::before` dinding papan), ulos tergantung di balok
+      (`--kain`), kain ulos penuh (`--tenun`) di hitung mundur, penutup & sisi PC.
+    - Di alat gambar: filter cahaya jangan dipasang DI DALAM grup yang diputar/dicerminkan
+      (hasilnya hitam) → cerminkan titiknya atau pasang filter di luar.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -280,7 +289,7 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
-alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai (WebP & SVG)
+alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -446,6 +455,11 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Rustic (meja kayu) & Taman (gapura mawar) diperbarui** (31 Des 2026). Diuji ulang semua
       skenario undangan (15 template), 11 + 34 skenario admin & beranda — lulus. Belum dicek
       dengan foto asli & di HP sungguhan.
+
+- [x] **Bali (meru & kain prada) & Batak (Rumah Bolon) diperbarui** (31 Des 2026). Diuji 577
+      skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli
+      & di HP sungguhan. Meru, tedung, ukiran gorga & cicak boraspati sebaiknya dicek orang
+      Bali dan Batak.
 
 - [x] **Minang & Pantai diperbarui, Islami diubah jadi suasana akad nikah** (31 Des 2026). Diuji
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto

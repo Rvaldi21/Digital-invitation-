@@ -1,7 +1,7 @@
 /* =====================================================================
    template-batak.css — TEMPLATE "ADAT BATAK"
-   Sampul berupa kain ulos berumbai yang tergantung; ukiran gorga
-   merah-hitam-putih. Saat dibuka, kain ulos terangkat ke atas.
+   Sampul = muka Rumah Bolon di tepi Danau Toba; ulos berumbai tergantung
+   di balok berukir gorga. Gambar batak-* dari alat/gambar-hiasan.js.
    Dimuat SETELAH undangan.css: menimpa nilai :root + gaya khusus.
    ===================================================================== */
 
@@ -31,8 +31,8 @@
   --motif-ukuran: 48px;
   --ornamen: url("/assets/hiasan/batak-pemisah.svg");
   --sampul-latar: var(--latar);
-  --sampul-teks:  var(--gelap);
-  --gelap-lapis:  linear-gradient(rgba(23,17,15,.84), rgba(23,17,15,.93));
+  --sampul-teks:  #FFF6E6;
+  --tenun: url("/assets/hiasan/batak-tenun.webp");   /* kain ulos penuh */
 
   --pemisah: url("/assets/hiasan/batak-pemisah.svg");
   --hiasan-sudut: url("/assets/hiasan/batak-gorga.webp");
@@ -42,49 +42,65 @@
   --layar-redup: 1;
 
   --sisi-warna: #17110F;
-  --sisi-lapis: rgba(23,17,15,.45);
+  --sisi-lapis: rgba(23,17,15,.3);
   --sisi-bingkai: 0 0 0 6px var(--utama), 0 0 0 9px #F6EFE2, 0 0 0 16px #17110F, 0 0 0 18px var(--emas), 0 0 60px rgba(0,0,0,.5);
 
-  --kain: 64%;                              /* tinggi kain ulos di sampul */
-  --jalur: clamp(48px, 8.4svh, 84px);       /* tinggi jalur tenun */
-  --rumbai: clamp(30px, 5.5svh, 54px);
+  --rumah: min(108vw, 58svh);               /* lebar Rumah Bolon di sampul */
+  --atap: calc(var(--rumah) * .655);        /* tinggi atap + balok */
+  --kain: calc((100svh - var(--atap)) * .63);   /* tinggi kain ulos */
+  --jalur: clamp(34px, 6svh, 60px);         /* tinggi jalur tenun */
+  --rumbai: clamp(24px, 4.4svh, 44px);
 }
 
-/* ---------- Sampul: kain ulos tergantung ---------- */
-.cover {
-  padding: 0 1.25rem env(safe-area-inset-bottom);
-  background: radial-gradient(ellipse at 50% 80%, #FFFAEF, var(--latar) 60%, #EBDCC0);
+/* ---------- Sampul: Rumah Bolon di tepi Danau Toba ---------- */
+.cover { padding: 0 1.25rem env(safe-area-inset-bottom); background: url("/assets/hiasan/batak-toba.svg") center / cover no-repeat, #2F5563; }
+/* Dinding papan di bawah balok */
+.cover .hiasan::before {
+  content: ''; position: absolute; left: 50%; translate: -50% 0; top: calc(var(--atap) - 14px); bottom: 0; width: calc(var(--rumah) * .95);
+  background: linear-gradient(rgba(20,9,6,.35), rgba(20,9,6,.55)), url("/assets/hiasan/batak-papan.webp") center top / 170px;
+  box-shadow: 0 0 34px rgba(10,20,22,.55);
 }
-.hiasan > .hiasan__atas {
-  height: var(--kain);
-  filter: drop-shadow(0 12px 14px rgba(23,17,15,.38));
+/* Pita gorga di kaki rumah */
+.cover .hiasan > .hiasan__bawah {
+  left: 50%; right: auto; translate: -50% 0; width: calc(var(--rumah) * .95); height: clamp(24px, 4.4svh, 40px);
+  background: url("/assets/hiasan/batak-pita.webp") center / auto 100% repeat-x;
+}
+/* Kain ulos tergantung di balok */
+.cover .hiasan > .hiasan__atas {
+  top: calc(var(--atap) - 12px); left: 50%; right: auto; translate: -50% 0; width: calc(var(--rumah) * .85); height: calc(var(--kain) + 12px);
+  filter: drop-shadow(0 10px 12px rgba(8,4,3,.6));
   background:
-    url("/assets/hiasan/batak-rambu.svg") 0 100% / auto var(--rumbai) repeat-x,
-    url("/assets/hiasan/batak-ulos.svg") 50% calc(100% - var(--rumbai) + 1px) / auto var(--jalur) repeat-x,
-    url("/assets/hiasan/batak-ulos.svg") 50% 0 / auto var(--jalur) repeat-x,
-    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px) 0 0 / 100% calc(100% - var(--rumbai)) no-repeat,
-    linear-gradient(90deg, #8E1620 0 9px, #F6EFE2 9px 12px, #2A1512 12px 15px, #17110F 15px calc(100% - 15px), #2A1512 calc(100% - 15px) calc(100% - 12px), #F6EFE2 calc(100% - 12px) calc(100% - 9px), #8E1620 calc(100% - 9px)) 0 0 / 100% calc(100% - var(--rumbai)) no-repeat;
+    url("/assets/hiasan/batak-rambu.svg") 50% 100% / auto var(--rumbai) repeat-x,
+    url("/assets/hiasan/batak-ulos-timbul.webp") 50% calc(100% - var(--rumbai) + 1px) / auto var(--jalur) repeat-x,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px) 0 0 / 100% calc(100% - var(--rumbai)) no-repeat,
+    linear-gradient(90deg, #8E1620 0 9px, #F6EFE2 9px 12px, #2A1512 12px 15px, #1B1210 15px calc(100% - 15px), #2A1512 calc(100% - 15px) calc(100% - 12px), #F6EFE2 calc(100% - 12px) calc(100% - 9px), #8E1620 calc(100% - 9px)) 0 0 / 100% calc(100% - var(--rumbai)) no-repeat;
 }
-.cover .hiasan > .hiasan__sudut--kiri-atas, .cover .hiasan > .hiasan__sudut--kanan-atas { top: calc(var(--jalur) + 6px); animation: none; }
-.cover .hiasan > .hiasan__sudut--kiri-atas { left: 18px; }
-.cover .hiasan > .hiasan__sudut--kanan-atas { right: 18px; }
-.cover .hiasan > .hiasan__sudut--kiri-bawah, .cover .hiasan > .hiasan__sudut--kanan-bawah { width: calc(var(--sudut-ukuran) * .8); height: calc(var(--sudut-ukuran) * .8); animation: none; }
+/* Atap bergorga + balok, di depan kain */
+.cover .hiasan::after {
+  content: ''; position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--rumah); height: var(--atap);
+  background: url("/assets/hiasan/batak-rumah.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 6px 10px rgba(8,4,3,.5));
+}
+.cover .hiasan > .hiasan__sudut { display: none; }
 
-.cover__inner { height: 100%; width: 100%; gap: 0; grid-template-rows: var(--kain) auto auto; align-content: start; }
+.cover__inner { height: 100%; width: 100%; max-width: calc(var(--rumah) * .78); gap: 0; padding-top: var(--atap); grid-template-rows: var(--kain) auto auto; align-content: start; }
 .cover__lead, .cover__names, .cover__date { grid-area: 1 / 1; color: #F6EFE2; }
-.cover__names {
-  align-self: center; margin-top: clamp(1rem, 5svh, 3.5rem); padding: 0 1.25rem; font-size: clamp(2.2rem, min(12.5vw, 6.6svh), 4.5rem); line-height: 1; letter-spacing: .01em;
-}
-.cover__lead { align-self: start; margin-top: calc(var(--jalur) + clamp(.9rem, 3.2svh, 2.2rem)); font: 400 1.15rem/1.2 var(--font-judul); color: var(--emas); opacity: 1; }
-.cover__date { align-self: end; margin: 0 0 calc(var(--rumbai) + var(--jalur) + clamp(.6rem, 2svh, 1.3rem)); opacity: 1; }
+.cover__names { align-self: center; margin-bottom: calc(var(--rumbai) + var(--jalur) - 1.4rem); font-size: clamp(1.7rem, min(10.5vw, 5.3svh), 3.75rem); line-height: 1; letter-spacing: .01em; }
+.cover__lead { align-self: start; margin-top: clamp(.5rem, 1.8svh, 1.3rem); font: 400 1.1rem/1.2 var(--font-judul); color: var(--emas); opacity: 1; }
+.cover__date { align-self: end; margin: 0 0 calc(var(--rumbai) + var(--jalur) + clamp(.35rem, 1.1svh, .8rem)); opacity: 1; }
 .cover__amp, .hero__amp, .couple__amp { font-style: normal; }
-.cover__amp { color: var(--emas); margin: .05em 0; }
-.cover__guest { grid-area: 2 / 1; margin-top: clamp(.6rem, 2.4svh, 1.6rem); max-width: 19rem; line-height: 1.4; }
-.cover__guest-name { font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
-.cover .btn--light { grid-area: 3 / 1; margin-top: clamp(.6rem, 2svh, 1.3rem); background: var(--utama); color: #FFF6E6; }
+.cover__amp { color: var(--emas); margin: 0; font-size: .62em; }
+.cover__guest { grid-area: 2 / 1; margin-top: clamp(.3rem, 1.4svh, 1rem); line-height: 1.35; }
+.cover__guest-name { font-size: 1.35rem; line-height: 1.2; margin-top: 0 !important; overflow-wrap: anywhere; }
+.cover .btn--light { grid-area: 3 / 1; margin-top: clamp(.4rem, 1.4svh, 1rem); background: var(--emas); color: var(--gelap); }
 .btn { border-radius: 4px; }
 
-.closing .hiasan > .hiasan__bawah { height: 44px; background: url("/assets/hiasan/batak-ulos.svg") 50% 0 / auto 44px repeat-x; }
+/* Kain ulos penuh: hitung mundur, penutup, sisi PC */
+.section--dark, .closing { background: linear-gradient(rgba(27,12,13,.88), rgba(27,12,13,.88)), var(--tenun) center top / 130px, var(--gelap); }
+@media (min-width: 60rem) {
+  html[data-template="batak"]:root .layar > .layar__gambar { background: linear-gradient(var(--sisi-lapis), var(--sisi-lapis)), var(--tenun) center top / 150px, var(--sisi-warna); }
+}
+
+.closing .hiasan > .hiasan__bawah { height: 44px; background: url("/assets/hiasan/batak-ulos-timbul.webp") 50% 0 / auto 44px repeat-x; }
 .closing .hiasan > .hiasan__sudut--kiri-bawah, .closing .hiasan > .hiasan__sudut--kanan-bawah { display: none; }
 .closing { padding-bottom: 6.5rem; }
 
@@ -98,7 +114,7 @@
 /* Hitung mundur diapit dua jalur ulos */
 #countdown-section::after, #countdown-section::before {
   content: ''; position: absolute; left: 0; right: 0; height: 40px; display: block; margin: 0;
-  background: url("/assets/hiasan/batak-ulos.svg") 50% 0 / auto 40px repeat-x; width: 100%;
+  background: url("/assets/hiasan/batak-ulos-timbul.webp") 50% 0 / auto 40px repeat-x; width: 100%;
 }
 #countdown-section::before { top: 0; }
 #countdown-section::after { bottom: 0; }
@@ -107,13 +123,15 @@
 .person__name { font-size: 2.1rem; line-height: 1.1; }
 .intro--foto .couple {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; position: relative;
-  padding: 0 0 1.1rem; background: var(--kartu); border: 2px solid var(--gelap);
+  padding: 0 0 1.1rem; background: var(--kartu); border: 2px solid var(--gelap); margin-top: 32px;
 }
+/* Kartu dimahkotai pita gorga */
+.intro--foto .couple::after { content: ''; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 32px; background: url("/assets/hiasan/batak-pita.webp") center / auto 100% repeat-x; }
 .intro--foto .person { align-content: start; padding: 0 .75rem; }
 .intro--foto .person__foto { width: calc(100% + 1.5rem); height: min(52vw, 14rem, 30svh); aspect-ratio: auto; margin: 0 -.75rem calc(1rem + 36px); box-shadow: none; object-position: center 20%; }
 .intro--foto .person__name { font-size: 1.3rem; overflow-wrap: anywhere; }
 .intro--foto .person__parents { font-size: .85rem; }
-.intro--foto .couple::before { content: ''; position: absolute; left: 0; right: 0; top: min(52vw, 14rem, 30svh); height: 40px; background: url("/assets/hiasan/batak-ulos.svg") 50% 0 / auto 40px repeat-x; }
+.intro--foto .couple::before { content: ''; position: absolute; left: 0; right: 0; top: min(52vw, 14rem, 30svh); height: 40px; background: url("/assets/hiasan/batak-ulos-timbul.webp") 50% 0 / auto 40px repeat-x; }
 .intro--foto .couple__amp {
   position: absolute; z-index: 1; left: 50%; top: calc(min(52vw, 14rem, 30svh) - 5px); width: 50px; height: 50px; margin-left: -25px;
   display: grid; place-items: center; background: var(--emas); color: var(--gelap); font-size: 1.7rem; border: 3px solid var(--gelap);
@@ -122,7 +140,7 @@
 
 /* Acara: helai ulos, rumbai di tepi bawah */
 .event { border: 0; border-top: 0; padding: 0 1.25rem 3.6rem; background: linear-gradient(var(--kartu), var(--kartu)) 0 0 / 100% calc(100% - 34px) no-repeat, url("/assets/hiasan/batak-rambu.svg") 0 100% / auto 34px repeat-x; }
-.event::before { content: ''; display: block; height: 36px; margin: 0 -1.25rem 1.1rem; background: url("/assets/hiasan/batak-ulos.svg") 50% 0 / auto 36px repeat-x; }
+.event::before { content: ''; display: block; height: 36px; margin: 0 -1.25rem 1.1rem; background: url("/assets/hiasan/batak-ulos-timbul.webp") 50% 0 / auto 36px repeat-x; }
 .event__title { font-size: 1.8rem; }
 
 /* Cerita: jalur tenun tegak */
@@ -140,14 +158,11 @@
 .closing__foto { box-shadow: 0 0 0 5px var(--utama), 0 0 0 7px #F6EFE2; }
 .promo__nama { color: var(--emas); }
 
-@media (min-aspect-ratio: 1/1) {
-  .cover__names { grid-template-columns: auto auto auto; gap: 0 1.1rem; align-items: baseline; font-size: clamp(2.4rem, min(11svh, 4.9vw), 5.5rem); }
-  .cover__inner { max-width: 86vw; }
-  .cover__guest { max-width: 30rem; }
-}
-
-/* HP kecil: nama mengecil supaya tidak menimpa tanggal */
+/* HP pendek: kain sedikit lebih pendek supaya tombol tidak menyentuh pita bawah */
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) {
-  :root { --kain: 67%; --jalur: 46px; }
-  .cover__names { font-size: clamp(1.8rem, min(10.5vw, 5.8svh), 3.5rem); margin-top: .6rem; }
+  :root { --rumah: min(108vw, 55svh); --kain: calc((100svh - var(--atap)) * .56); }
+  .cover__names { font-size: clamp(1.5rem, 8.2vw, 2.1rem); }
+  .cover__guest { margin-top: .3rem; font-size: .9rem; }
+  .cover__guest-name { font-size: 1.05rem; line-height: 1.15; }
+  .cover .btn--light { padding-block: .6rem; }
 }
