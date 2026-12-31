@@ -283,6 +283,9 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     memakai kuota Supabase). Nama & keterangan: `config.js → MUSIK`. Dipilih di admin → Foto &
     musik; disimpan di `music_path` sebagai `/assets/musik/<nama>.mp3` (tanpa SQL baru). Kosong =
     tanpa suara. Demo otomatis memakai musik templatenya. Musik berhenti saat tamu pindah aplikasi.
+    **Harus RIANG**: versi pertama menurut pemilik "sedih kaya orang meninggal" → disusun ulang:
+    tempo 104+, nada mayor / pentatonis cerah, ada irama (tepuk tangan, rebana, kendang, tasa),
+    gema pendek. JANGAN kembali ke tempo pelan, nada minor, ney/shakuhachi, atau gema panjang.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -478,7 +481,8 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 
 - [x] **15 musik bawaan + pilihan musik di panel admin** (31 Des 2026). Diuji 73 skenario musik,
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Nada & volume diperiksa
-      lewat pengukuran, BELUM dinilai telinga: pemilik perlu mendengarkan dan memilih.
+      lewat pengukuran. Versi pertama terlalu sedih menurut pemilik → disusun ulang jadi riang di hari
+      yang sama; versi riang belum dinilai pemilik.
 
 - [x] **Mega mendung, Langit malam, Art deco & Sakura diperbarui** (31 Des 2026). Diuji 577
       skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli
