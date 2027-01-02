@@ -34,6 +34,8 @@ minggu ke berapa, jadi bulan berikutnya otomatis lanjut: desain & tips/pilihan b
 video setelah 7,5 minggu. Terbitnya lewat fitur jadwal bawaan: Instagram web (sakelar "Jadwalkan konten"), TikTok Studio
 ("Jadwalkan"). Komputer pemilik memakai zona waktu Tokyo: 19.00 WIB = 21.00 di layar. Di TikTok nyalakan
 "Ungkapkan konten posting" → "Merek Anda"; di Instagram jangan nyalakan bagikan ke Facebook pribadi.
+Instagram hanya menerima jadwal paling jauh 29 hari ke depan (kurang sedikit), jadi jadwalkan bulan berikutnya
+setelah tanggal 2.
 
 **Identitas visual:** logo = bunga kawung emas `#B08D57` (sama dengan `web/favicon.svg`),
 warna utama biru nila `#1F2A44`, huruf Instrument Serif. Foto profil IG & TikTok yang
@@ -571,8 +573,11 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto
       asli & di HP sungguhan.
 
+- [x] **20 konten Januari 2027 terjadwal** (2 Jan 2027): 12 Instagram (5–31 Jan) & 8 TikTok (6–30 Jan), 19.00 WIB;
+      khusus Instagram 31 Jan 18.00 WIB karena batas 29 hari. Dicek di kalender kedua akun. Hasil terbitnya belum dicek.
+
 - [x] **Nama usaha diganti jadi Bebarengan** (2 Jan 2027) di situs, panel admin, pesan, file kalender, gambar profil, dan
-      20 konten Januari (dibuat ulang; belum dijadwalkan). Postingan pertama di IG & TikTok masih bertuliskan Lawangsari.
+      20 konten Januari. Postingan pertama di IG & TikTok masih bertuliskan Lawangsari.
 
 - [x] **Nama usaha diganti jadi Lawangsari** (2 Jan 2027) di semua halaman, pesan WhatsApp, file
       kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.
