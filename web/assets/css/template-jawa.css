@@ -147,3 +147,10 @@
 .gallery button { padding: 4px; border: 1px solid var(--aksen); border-radius: 0; }
 .countdown { gap: 0; }
 .countdown div + div { border-left: 1px solid rgba(184,144,47,.55); }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(44,26,14,.94) 15%, rgba(44,26,14,.45) 100%), var(--batik) center / 84px, var(--gelap);
+  --atm-teks: #FAF0DC;
+  --atm-aksen: #E0B95A;   /* nama bank & chip */
+}

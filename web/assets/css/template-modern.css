@@ -202,3 +202,13 @@
   }
   html .layar > .layar__bawah { inset: 0 0 0 auto; transform: scaleX(-1); }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(18,18,18,.85) 15%, rgba(18,18,18,.1)), var(--relief-hitam) center 30% / 130% auto, #121212;
+  --atm-teks: #F4F3F1;
+  --atm-aksen: #CFCBC4;   /* nama bank & chip */
+}
+html[data-template] .gift.gift--rekening { border-radius: 4px; margin-inline: 0; }
+html[data-template] .gift.gift--qris { padding-inline: 0; border-top: 0; margin: .75rem 0 0; }
+.gift .btn--ghost { padding-inline: .75rem; letter-spacing: .04em; }

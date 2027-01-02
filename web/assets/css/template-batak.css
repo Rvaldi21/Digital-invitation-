@@ -166,3 +166,10 @@
   .cover__guest-name { font-size: 1.05rem; line-height: 1.15; }
   .cover .btn--light { padding-block: .6rem; }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(27,12,13,.94) 15%, rgba(27,12,13,.45) 100%), var(--tenun) center / 130px, var(--gelap);
+  --atm-teks: #FFF6E6;
+  --atm-aksen: var(--emas);   /* nama bank & chip */
+}

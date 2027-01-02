@@ -178,3 +178,10 @@
   .cover__lead { margin-top: 13svh; }
 }
 @media (prefers-reduced-motion: reduce) { .hiasan > .hiasan__bawah, .cover .hiasan > .hiasan__bingkai { animation: none; } }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: url("/assets/hiasan/pantai-laut-3.webp") left bottom / auto 32% repeat-x, linear-gradient(160deg, #1C6570, #134553 70%);
+  --atm-teks: #FFFFFF;
+  --atm-aksen: #F6C9A8;   /* nama bank & chip */
+}

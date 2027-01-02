@@ -402,3 +402,11 @@ html.foto-sampul {
   .cover .hiasan__sudut--kiri-bawah { left: calc(50% - 21rem); }
   .cover .hiasan__sudut--kanan-bawah { right: calc(50% - 21rem); }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: url("/assets/hiasan/keraton-gunungan-emas.webp") right 76px top 6px / auto 46% no-repeat, linear-gradient(150deg, #FBF0CF, #E3C688 55%, #C99F52);
+  --atm-teks: #2A2015;
+  --atm-tombol: rgba(255,248,226,.55);
+  --atm-aksen: #7A5A22;   /* nama bank & chip */
+}

@@ -146,3 +146,10 @@ body::after {
   .cover__lead { font-size: 1.7rem; }
   .cover__inner { gap: .8rem !important; }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: url("/assets/hiasan/taman-bunga.webp") right -34px top -40px / 62% auto no-repeat, linear-gradient(150deg, #4F7080, #35505D);
+  --atm-teks: #FFFDF9;
+  --atm-aksen: #F4C6A6;   /* nama bank & chip */
+}

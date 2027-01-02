@@ -172,3 +172,10 @@ body::after { bottom: 0; }
 .gallery button { border-radius: 0; }
 .gift { border: 1px solid var(--garis); border-bottom: 5px solid var(--utama); }
 .promo__nama { color: var(--emas); }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(94,14,24,.94) 15%, rgba(94,14,24,.4) 100%), var(--songket) center / 110px, #7C1420;
+  --atm-teks: #FFF3D6;
+  --atm-aksen: var(--emas);   /* nama bank & chip */
+}

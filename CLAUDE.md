@@ -298,6 +298,12 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     **Harus RIANG**: versi pertama menurut pemilik "sedih kaya orang meninggal" → disusun ulang:
     tempo 104+, nada mayor / pentatonis cerah, ada irama (tepuk tangan, rebana, kendang, tasa),
     gema pendek. JANGAN kembali ke tempo pelan, nada minor, ney/shakuhachi, atau gema panjang.
+  - **Amplop digital = kartu ATM** (2 Jan 2027): tiap rekening tampil sebagai kartu bermotif kain/
+    hiasan template (token `--atm`, `--atm-teks`, `--atm-aksen`, `--atm-tombol`; bentuk bersama
+    `.gift--rekening` di undangan.css). QRIS kartu terpisah (`.gift--qris`): ketuk untuk memperbesar,
+    tombol "Simpan gambar" untuk diunggah di aplikasi bank. Template baru → isi token `--atm*`.
+  - **Acara contoh demo** mengikuti adat/agama (`demoEvents()` di demo-data.js): Bali = pawiwahan,
+    Batak = pemberkatan nikah & pesta unjuk. Jangan kembali ke akad nikah/masjid di keduanya.
   - **Menu bawah DIMATIKAN** (7 Nov 2026, permintaan pemilik): `config.js → MENU_BAWAH: false`
     → html diberi kelas `tanpa-menu` (jarak bawah bagian dikecilkan, tombol musik turun).
     Ganti `true` untuk menampilkannya lagi.
@@ -553,6 +559,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Cadangan data harian aktif** (2 Jan 2027): SQL 09 sudah dijalankan & tombol "Aktifkan" sudah
       ditekan pemilik. Diuji 46 skenario (Postgres, Worker & browser lokal). Jadwal otomatis dan
       pemulihan di situs asli belum pernah dicek.
+
+- [x] **Kartu rekening bermotif + simpan QRIS + acara contoh Bali & Batak** (2 Jan 2027). Diuji 165
+      skenario amplop (layar 320px, nomor & nama panjang, salin, unduh, unduhan gagal) + semua tes
+      lama — lulus. Belum dicek dengan QRIS asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.

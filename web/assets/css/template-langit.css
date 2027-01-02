@@ -177,3 +177,10 @@
   :root { --ikon-tinggi: 21svh; }
   .cover__names { font-size: clamp(2.1rem, min(13vw, 6.8svh), 3.5rem); }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(20,19,62,.9) 20%, rgba(20,19,62,.2)), url("/assets/hiasan/langit-fase.webp") right -46px center / auto 118% no-repeat, linear-gradient(150deg, #2B2A6B, #4B3C86);
+  --atm-teks: #F6EEDC;
+  --atm-aksen: #F0D494;   /* nama bank & chip */
+}

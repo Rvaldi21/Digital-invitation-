@@ -71,6 +71,12 @@
   --sisi-warna: var(--gelap);
   --sisi-lapis: rgba(31,42,68,.68);
   --sisi-bingkai: 0 0 0 1px var(--aksen), 0 0 0 8px var(--gelap), 0 0 0 9px var(--aksen), 0 0 60px rgba(0,0,0,.45);
+  /* Kartu rekening (bentuk kartu ATM): gambar latar, tulisan, nama bank & chip */
+  --atm: linear-gradient(115deg, rgba(31,42,68,.95) 15%, rgba(31,42,68,.4)), url("/assets/hiasan/klasik-kain-nila.webp") center / 120px, var(--gelap);
+  --atm-teks: #FBF7EC;
+  --atm-aksen: #D9B678;
+  --atm-tombol: rgba(0,0,0,.42);   /* dasar tombol "Salin nomor" */
+
   --layar-kelopak: none;                 /* kelopak/daun yang berjatuhan */
 
   /* Tinggi & jarak tiap bagian undangan (Mempelai, Acara, Galeri, dst.).
@@ -533,7 +539,41 @@ img { max-width: 100%; display: block; }
 .gift__bank { margin: 0; font: 400 1.6rem/1.2 var(--font-judul); }
 .gift__number { margin: .25rem 0 0; font-size: 1.25rem; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .gift__holder { margin: 0 0 .75rem; color: var(--redup); }
-.gift__qris { width: 200px; height: 200px; object-fit: contain; background: #fff; border-radius: 10px; margin: .5rem 0; }
+.gift__qris { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
+
+/* Rekening = kartu ATM bermotif kain/hiasan template */
+html[data-template] .gift.gift--rekening {
+  width: 100%; max-width: 22rem; min-height: 12.5rem; margin-inline: auto;
+  grid-template: "bank chip" auto "nomor nomor" 1fr "nama tombol" auto / minmax(0, 1fr) auto;
+  gap: .5rem .75rem; align-items: center; justify-items: start; text-align: left;
+  padding: 1.15rem 1.25rem 1.1rem;
+  border: 0; outline: 0; border-radius: 14px;
+  background: var(--atm); color: var(--atm-teks); text-shadow: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 14px 30px rgba(0,0,0,.24);
+}
+.gift--rekening .gift__bank { grid-area: bank; color: var(--atm-aksen); overflow-wrap: anywhere; }
+.gift--rekening .gift__chip {
+  grid-area: chip; justify-self: end; width: 42px; height: 31px; border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 31%, rgba(70,45,10,.5) 31% 34%, transparent 34% 66%, rgba(70,45,10,.5) 66% 69%, transparent 69%),
+    linear-gradient(transparent 47%, rgba(70,45,10,.5) 47% 52%, transparent 52%),
+    linear-gradient(135deg, #F7E3AC, #C79A4C 60%, #EBCB86);
+}
+.gift--rekening .gift__number { grid-area: nomor; align-self: end; margin: 0; font-size: 1.45rem; letter-spacing: .07em; overflow-wrap: anywhere; }
+.gift--rekening .gift__holder { grid-area: nama; margin: 0; color: inherit; font-size: .9rem; overflow-wrap: anywhere; }
+.gift--rekening .btn.btn--ghost { grid-area: tombol; color: var(--atm-teks); border-color: currentColor; background: var(--atm-tombol); white-space: nowrap; text-shadow: none; }
+
+/* QRIS: gambar di kiri (ketuk untuk memperbesar), petunjuk di kanan */
+html[data-template] .gift.gift--qris {
+  width: 100%; max-width: 22rem; margin-inline: auto; padding: 1rem;
+  grid-template-columns: clamp(6.25rem, 32vw, 9rem) minmax(0, 1fr); gap: .85rem; align-items: center; justify-items: start; text-align: left;
+}
+.gift__perbesar { width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gift__isi { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .3rem; justify-items: start; }
+.gift__isi .gift__holder { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.gift__isi .btn { white-space: nowrap; padding-inline: .8rem; }
+.gift__petunjuk { margin: 0 0 .4rem; font-size: .8rem; line-height: 1.45; color: inherit; opacity: .8; }
+#lightbox-img[alt^="QRIS"] { width: min(88vw, 26rem); background: #fff; }
 
 /* ---------- RSVP ---------- */
 .rsvp { display: grid; gap: 1.25rem; text-align: left; margin-bottom: 3.5rem; }

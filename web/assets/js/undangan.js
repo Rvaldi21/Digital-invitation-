@@ -411,22 +411,24 @@
     setText('gallery-title', T.galleryTitle);
     const box = $('gallery');
     box.classList.toggle('gallery--odd', inv.photos.length % 2 === 1);
-    const lightbox = $('lightbox');
     inv.photos.forEach((p, i) => {
       const src = API.mediaUrl(p.storage_path);
       const alt = p.caption || `Foto ${i + 1}`;
       box.append(el('button', {
         type: 'button',
         'aria-label': `Perbesar ${alt}`,
-        onclick: () => {
-          $('lightbox-img').src = src;
-          $('lightbox-img').alt = alt;
-          lightbox.showModal();
-        },
+        onclick: () => openLightbox(src, alt),
         'data-anim': 'zoom',
       }, el('img', { src, alt, loading: 'lazy', decoding: 'async' })));
     });
-    lightbox.addEventListener('click', () => lightbox.close());
+  }
+
+  function openLightbox(src, alt) {
+    const box = $('lightbox');
+    $('lightbox-img').src = src;
+    $('lightbox-img').alt = alt;
+    box.onclick = () => box.close();
+    box.showModal();
   }
 
   function copyText(text, button) {
@@ -458,13 +460,54 @@
       const number = (g.account_number || '').replace(/[\s-]/g, '');
       const copyBtn = number && el('button', { class: 'btn btn--ghost', type: 'button' }, T.copy);
       if (copyBtn) copyBtn.addEventListener('click', () => copyText(number, copyBtn));
-      box.append(el('div', { class: 'gift', 'data-anim': 'naik' },
-        g.bank_name && el('p', { class: 'gift__bank' }, g.bank_name),
-        g.qris_path && el('img', { class: 'gift__qris', src: API.mediaUrl(g.qris_path), alt: `QRIS ${g.account_holder || ''}`.trim(), loading: 'lazy' }),
-        g.account_number && el('p', { class: 'gift__number' }, g.account_number),
-        g.account_holder && el('p', { class: 'gift__holder' }, `a.n. ${g.account_holder}`),
+      const holder = () => g.account_holder && el('p', { class: 'gift__holder' }, `a.n. ${g.account_holder}`);
+
+      // Rekening: berbentuk kartu ATM bermotif template (token --atm-* di CSS)
+      if (number) box.append(el('div', { class: 'gift gift--rekening', 'data-anim': 'naik' },
+        el('p', { class: 'gift__bank' }, g.bank_name),
+        el('span', { class: 'gift__chip', 'aria-hidden': 'true' }),
+        el('p', { class: 'gift__number' }, g.account_number),
+        holder(),
         copyBtn,
       ));
+
+      // QRIS: ketuk untuk memperbesar, atau simpan untuk diunggah di aplikasi bank
+      if (g.qris_path) {
+        const src = API.mediaUrl(g.qris_path);
+        const alt = `QRIS ${g.account_holder || ''}`.trim();
+        const saveBtn = el('button', { class: 'btn btn--ghost', type: 'button' }, T.qrisSave);
+        saveBtn.addEventListener('click', () => saveImage(src, alt, saveBtn));
+        box.append(el('div', { class: 'gift gift--qris', 'data-anim': 'naik' },
+          el('button', { class: 'gift__perbesar', type: 'button', 'aria-label': `Perbesar ${alt}`, onclick: () => openLightbox(src, alt) },
+            el('img', { class: 'gift__qris', src, alt, loading: 'lazy' })),
+          el('div', { class: 'gift__isi' },
+            el('p', { class: 'gift__bank' }, (!number && g.bank_name) || 'QRIS'),
+            holder(),
+            el('p', { class: 'gift__petunjuk' }, T.qrisHint),
+            saveBtn),
+        ));
+      }
+    }
+  }
+
+  // Unduh gambar dari Storage; kalau gagal, buka gambarnya supaya bisa disimpan manual
+  async function saveImage(src, name, button) {
+    button.disabled = true;
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(res.status);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg' }[blob.type] || 'webp';
+      const a = el('a', { href: url, download: `${name}.${ext}` });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      openLightbox(src, name);
+    } finally {
+      button.disabled = false;
     }
   }
 
@@ -731,7 +774,7 @@
     inv.messages = inv.messages || [];
 
     const templateKey = chooseTemplate(inv);
-    if (API.isDemoMode(slug)) window.demoPhotos(inv, templateKey);
+    if (API.isDemoMode(slug)) { window.demoPhotos(inv, templateKey); window.demoEvents(inv, templateKey); }
     await loadTemplate(templateKey);
 
     renderCover(inv, cfg.TEMPLATES[templateKey]);

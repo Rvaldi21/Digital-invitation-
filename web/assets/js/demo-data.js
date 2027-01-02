@@ -23,6 +23,20 @@
       .map((storage_path) => ({ storage_path, caption: null }));
   };
 
+  // Acara contoh yang sesuai adat/agama template (lainnya: akad nikah & resepsi)
+  const ACARA = {
+    bali: [['Pawiwahan', 'Kediaman mempelai pria', 'Jl. Kamboja No. 12, Kota Bandung'], ['Resepsi']],
+    batak: [['Pemberkatan nikah', 'Gereja Kasih Karunia', 'Jl. Cemara No. 12, Kota Bandung'], ['Pesta unjuk', 'Gedung Serbaguna Mangadu']],
+  };
+  window.demoEvents = function (inv, template) {
+    (ACARA[template] || []).forEach(([title, venue, address], i) => {
+      const e = inv.events[i];
+      e.title = title;
+      if (venue) e.venue_name = venue;
+      if (address) e.address = address;
+    });
+  };
+
   window.DEMO_INVITATION = {
     slug: 'demo',
     template: 'klasik',
@@ -80,7 +94,7 @@
       { bank_name: 'QRIS', account_holder: 'Nadia Kirana', account_number: null, qris_path: '/assets/demo/qris-contoh.svg' },
     ],
     messages: [
-      { guest_name: 'Dimas', attendance: 'hadir', message: 'Selamat menempuh hidup baru! Semoga jadi keluarga yang sakinah.', created_at: new Date().toISOString() },
+      { guest_name: 'Dimas', attendance: 'hadir', message: 'Selamat menempuh hidup baru! Semoga selalu rukun dan bahagia.', created_at: new Date().toISOString() },
       { guest_name: 'Putri & keluarga', attendance: 'tidak_hadir', message: 'Maaf belum bisa hadir, doa terbaik untuk kalian berdua.', created_at: new Date(Date.now() - 3600e3).toISOString() },
     ],
   };

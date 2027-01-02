@@ -49,6 +49,8 @@ window.APP_CONFIG = {
     giftIntro: 'Doa restu Anda sudah sangat berarti. Jika ingin memberi tanda kasih, bisa melalui:',
     copy: 'Salin nomor',
     copied: 'Nomor disalin',
+    qrisSave: 'Simpan gambar',
+    qrisHint: 'Simpan, lalu unggah di aplikasi bank atau dompet digital.',
     rsvpTitle: 'Konfirmasi kehadiran',
     rsvpClosed: 'Konfirmasi kehadiran sudah ditutup.',
     rsvpSend: 'Kirim konfirmasi',

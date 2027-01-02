@@ -178,3 +178,10 @@
   .cover .hiasan::after { left: 50vw; top: 9svh; height: 13svh; }
   .cover__names { font-size: clamp(2rem, min(11.8vw, 6.2svh), 3.2rem); }
 }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: url("/assets/hiasan/sakura-dahan.webp") right -18px top -14px / 62% auto no-repeat, linear-gradient(115deg, rgba(60,42,56,.95), rgba(60,42,56,.6)), url("/assets/hiasan/sakura-seigaiha.webp") center / 84px, var(--gelap);
+  --atm-teks: #FDF3F1;
+  --atm-aksen: #F2B3C0;   /* nama bank & chip */
+}

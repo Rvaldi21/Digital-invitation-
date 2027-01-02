@@ -121,3 +121,10 @@
 }
 .countdown span { font-size: 2.4rem; }
 .promo__nama { color: #E9D3A0; }
+
+/* Kartu rekening di layar Amplop digital (bentuknya di undangan.css) */
+:root {
+  --atm: linear-gradient(115deg, rgba(61,84,72,.94) 15%, rgba(61,84,72,.72) 100%), var(--keramik) center / 104px, #4A6255;
+  --atm-teks: #FFFDF6;
+  --atm-aksen: #E3C27A;   /* nama bank & chip */
+}
