@@ -337,11 +337,11 @@ window.APP_CONFIG = {
     // Nomor WhatsApp untuk pesanan: format internasional TANPA "+", spasi, atau "0"
     // di depan. Contoh: 0812-3456-7890 → '6281234567890'.
     // Kosong = tombol WhatsApp tidak tampil.
-    WHATSAPP: '6287739369690',   // nomor usaha 0877-3936-9690 (kode negara 62, tanpa 0 di depan)
+    WHATSAPP: '6287739369690',   // nomor usaha (kode negara 62, tanpa 0 di depan); JANGAN ditulis di konten promosi
 
     // Nama akun (tanpa @). Kosong = tidak ditampilkan.
     INSTAGRAM: 'lawangsari.id',
-    TIKTOK: '',
+    TIKTOK: 'lawangsari.undang',
 
     // Pesan otomatis saat calon pembeli menekan tombol pesan.
     // {paket} diganti nama paket yang dipilih.
