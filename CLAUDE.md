@@ -550,13 +550,13 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Nama usaha diganti jadi Lawangsari** (2 Jan 2027) di semua halaman, pesan WhatsApp, file
       kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.
 
+- [x] **Cadangan data harian aktif** (2 Jan 2027): SQL 09 sudah dijalankan & tombol "Aktifkan" sudah
+      ditekan pemilik. Diuji 46 skenario (Postgres, Worker & browser lokal). Jadwal otomatis dan
+      pemulihan di situs asli belum pernah dicek.
+
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
-
-- [ ] **Cadangan data otomatis**: kode selesai (2 Jan 2027), diuji 46 skenario (Postgres, Worker &
-      browser lokal). Pemilik masih perlu menjalankan SQL 09 lalu menekan "Aktifkan" di panel
-      admin → Cadangan data.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.
