@@ -319,34 +319,31 @@ window.APP_CONFIG = {
 
   // -------------------------------------------------------------------
   // PROMOSI DI BAGIAN PALING BAWAH SETIAP UNDANGAN
-  // Tamu yang tertarik bisa langsung ke website atau WhatsApp Lawangsari.
-  // Nomor WA & akun IG/TikTok diambil dari BERANDA di bawah.
+  // Tamu yang tertarik bisa langsung ke website atau akun Lawangsari.
+  // Akun IG/TikTok diambil dari BERANDA di bawah.
   // -------------------------------------------------------------------
   PROMO: {
     TAMPIL: true,                        // false = promosi tidak ditampilkan
     TEKS: 'Undangan digital oleh',
     NAMA: 'Lawangsari',
     AJAKAN: 'Mau undangan seperti ini? Mulai Rp49 ribu.',
-    PESAN_WA: 'Halo Lawangsari, saya lihat undangan digital buatan Lawangsari dan tertarik pesan.',
   },
 
   // -------------------------------------------------------------------
   // HALAMAN BERANDA (halaman jualan di alamat utama website)
   // -------------------------------------------------------------------
   BERANDA: {
-    // Nomor WhatsApp untuk pesanan: format internasional TANPA "+", spasi, atau "0"
-    // di depan. Contoh: 0812-3456-7890 → '6281234567890'.
-    // Kosong = tombol WhatsApp tidak tampil.
-    WHATSAPP: '6287739369690',   // nomor usaha (kode negara 62, tanpa 0 di depan); JANGAN ditulis di konten promosi
-
-    // Nama akun (tanpa @). Kosong = tidak ditampilkan.
+    // Pesanan masuk lewat DM Instagram / TikTok. Tulis nama akun tanpa @.
+    // Kosong = pilihan itu tidak ditampilkan.
+    // JANGAN menaruh nomor WhatsApp di file ini: isinya bisa dibaca siapa saja.
     INSTAGRAM: 'lawangsari.id',
     TIKTOK: 'lawangsari.undang',
 
-    // Pesan otomatis saat calon pembeli menekan tombol pesan.
+    // Pesan yang disalin otomatis saat calon pembeli menekan tombol pesan
+    // (IG & TikTok tidak bisa diisi otomatis, jadi pembeli tinggal menempelkannya).
     // {paket} diganti nama paket yang dipilih.
-    PESAN_WA: 'Halo Lawangsari, saya mau pesan undangan digital paket {paket}.',
-    PESAN_WA_UMUM: 'Halo Lawangsari, saya mau tanya-tanya soal undangan digital.',
+    PESAN: 'Halo Lawangsari, saya mau pesan undangan digital paket {paket}.',
+    PESAN_UMUM: 'Halo Lawangsari, saya mau tanya-tanya soal undangan digital.',
 
     // Daftar paket. Ubah nama, harga, dan isinya sesuka Anda.
     //   harga  : angka saja (tanpa titik), mis. 89000
@@ -410,7 +407,7 @@ window.APP_CONFIG = {
       {
         tanya: 'Data apa saja yang perlu dikirim?',
         jawab: 'Nama lengkap mempelai & orang tua, tanggal dan lokasi acara, foto (bila ada), ' +
-          'lagu pilihan, serta nomor rekening/QRIS bila memakai amplop digital. Cukup kirim lewat WhatsApp.',
+          'lagu pilihan, serta nomor rekening/QRIS bila memakai amplop digital. Cukup kirim lewat chat.',
       },
       {
         tanya: 'Bisa dikirim ke banyak tamu dengan nama berbeda?',

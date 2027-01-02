@@ -352,11 +352,36 @@ em { font-style: italic; }
 .kaki a { color: var(--emas-muda); text-decoration: none; font-weight: 600; }
 .kaki__kecil { margin-top: 1rem !important; font-size: .78rem; }
 
-/* ---------- Tombol WhatsApp melayang ---------- */
-.wa-melayang {
+/* ---------- Tombol pesan melayang ---------- */
+.pesan-melayang {
   position: fixed; right: 16px; bottom: 16px; z-index: 20;
   display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
-  background: #25D366; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  background: var(--emas); color: var(--nila-tua); box-shadow: 0 10px 24px rgba(0,0,0,.25);
 }
-.wa-melayang[hidden] { display: none; }
-.wa-melayang svg { width: 30px; height: 30px; }
+.pesan-melayang[hidden] { display: none; }
+.pesan-melayang svg { width: 30px; height: 30px; }
+
+/* ---------- Kotak pesan (pilih DM Instagram / TikTok) ---------- */
+.kotak-pesan {
+  width: min(26rem, calc(100vw - 32px)); padding: 1.5rem;
+  border: 0; border-radius: var(--radius); background: var(--gading); color: var(--teks);
+}
+.kotak-pesan::backdrop { background: rgba(22,30,51,.65); }
+.kotak-pesan h2 { font: 400 2rem/1.1 var(--font-judul); }
+.kotak-pesan textarea {
+  display: block; width: 100%; margin-top: 1rem; padding: .75rem .9rem; resize: vertical;
+  border: 1px solid var(--garis); border-radius: 12px; background: #fff; color: inherit;
+  font: 400 1rem/1.5 var(--font-teks);
+}
+.kotak-pesan__kabar { margin: .5rem 0 1rem; color: var(--redup); font-size: .88rem; }
+.kotak-pesan__tujuan { display: grid; gap: .6rem; }
+.kotak-pesan__tujuan .tombol { justify-content: space-between; }
+.kotak-pesan__tujuan small { font-weight: 400; font-size: .85rem; }
+.tombol--tepi { border-color: var(--nila); color: var(--nila); }
+.tombol--tepi:hover { background: var(--krem); }
+.kotak-pesan__tutup {
+  display: block; min-height: 44px; margin: .5rem auto -.5rem; padding: 0 1.5rem;
+  border: 0; background: none; color: var(--redup); font: 600 .95rem/1 var(--font-teks); cursor: pointer;
+}
+/* Judul difokus lebih dulu supaya keyboard HP tidak langsung muncul */
+.kotak-pesan h2:focus { outline: none; }

@@ -4,7 +4,7 @@
 //   TEMPLATES          → daftar contoh template
 //   BERANDA.PAKET      → kartu paket & harga
 //   BERANDA.FAQ        → tanya jawab
-//   BERANDA.WHATSAPP   → tombol pesan via WhatsApp
+//   BERANDA.INSTAGRAM / TIKTOK → tombol pesan lewat DM
 // Jadi untuk mengubah harga/isi paket, cukup edit config.js.
 // =====================================================================
 
@@ -30,12 +30,13 @@
   const rupiah = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
   const ribu = (n) => (n % 1000 === 0 ? `Rp${n / 1000} ribu` : rupiah(n));
 
-  // Link WhatsApp; kosong bila nomor belum diisi di config.js
-  const linkWa = (pesan) => {
-    const nomor = String(B.WHATSAPP || '').replace(/\D/g, '');
-    return nomor ? `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}` : '';
-  };
-  const pesanPaket = (nama) => B.PESAN_WA.replace('{paket}', nama);
+  // Tempat memesan; akun yang kosong di config.js tidak ditampilkan
+  const TUJUAN = [
+    B.INSTAGRAM && { nama: 'Instagram', akun: B.INSTAGRAM, href: `https://ig.me/m/${encodeURIComponent(B.INSTAGRAM)}` },
+    // TikTok tidak punya link langsung ke DM → buka profil, lalu tekan "Pesan"
+    B.TIKTOK && { nama: 'TikTok', akun: B.TIKTOK, href: `https://www.tiktok.com/@${encodeURIComponent(B.TIKTOK)}` },
+  ].filter(Boolean);
+  const pesanPaket = (nama) => B.PESAN.replace('{paket}', nama);
 
   // ---------- Contoh template ----------
   const katalog = document.getElementById('katalog');
@@ -60,14 +61,14 @@
     katalog.append(li);
   }
 
-  // Kartu terakhir: bantuan memilih lewat WhatsApp (hanya bila nomor sudah diisi)
-  if (linkWa('x')) {
-    const bantu = el('a', 'katalog__item katalog__bantu js-wa');
+  // Kartu terakhir: bantuan memilih lewat DM (hanya bila akun sudah diisi)
+  if (TUJUAN.length) {
+    const bantu = el('a', 'katalog__item katalog__bantu js-pesan');
     bantu.href = '#paket';
     bantu.dataset.pesan = 'umum';
-    bantu.append(ikon('wa'), el('strong', null, 'Masih bingung memilih?'),
+    bantu.append(ikon('chat'), el('strong', null, 'Masih bingung memilih?'),
       el('small', null, 'Ceritakan konsep acara kalian, kami bantu carikan yang pas.'),
-      el('span', 'katalog__coba', 'Tanya lewat WhatsApp'));
+      el('span', 'katalog__coba', 'Tanya lewat DM'));
     const li = el('li');
     li.append(bantu);
     katalog.append(li);
@@ -108,7 +109,7 @@
     kartu.append(ul);
 
     const tombol = el('a', 'tombol ' + (p.populer ? 'tombol--emas' : 'tombol--nila'), `Pesan paket ${p.nama}`);
-    tombol.classList.add('js-wa');
+    tombol.classList.add('js-pesan');
     tombol.dataset.pesan = pesanPaket(p.nama);
     kartu.append(tombol);
 
@@ -127,24 +128,53 @@
     faq.append(d);
   }
 
-  // ---------- Tombol WhatsApp ----------
-  // Bila nomor belum diisi, tombol pesan diarahkan ke bagian paket saja.
-  const adaWa = !!linkWa('x');
-  for (const a of document.querySelectorAll('.js-wa')) {
-    const pesan = a.dataset.pesan === 'umum' ? B.PESAN_WA_UMUM : a.dataset.pesan;
-    const href = linkWa(pesan);
-    if (href) {
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else if (a.dataset.pesan !== 'umum') {
-      a.href = '#paket';
+  // ---------- Kotak pesan (DM Instagram / TikTok) ----------
+  const kotak = document.getElementById('kotak-pesan');
+  const isiPesan = document.getElementById('isi-pesan');
+  const kabar = document.getElementById('pesan-kabar');
+  const KABAR_AWAL = 'Pesan ini tersalin saat Anda memilih. Tinggal tempel di chat.';
+
+  const salinPesan = async () => {
+    try {
+      await navigator.clipboard.writeText(isiPesan.value);
+    } catch {
+      isiPesan.select();   // browser lama: salin lewat teks yang dipilih
+      if (!document.execCommand('copy')) {
+        kabar.textContent = 'Belum tersalin. Tekan lama teks di atas untuk menyalin.';
+        return;
+      }
     }
+    kabar.textContent = 'Pesan tersalin. Tempel di chat, lalu kirim.';
+  };
+
+  TUJUAN.forEach((t, i) => {
+    const a = el('a', 'tombol ' + (i ? 'tombol--tepi' : 'tombol--nila'));
+    a.href = t.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.append(el('span', null, t.nama), el('small', null, '@' + t.akun));
+    a.addEventListener('click', salinPesan);
+    document.getElementById('pesan-tujuan').append(a);
+  });
+
+  for (const a of document.querySelectorAll('.js-pesan')) {
+    if (!TUJUAN.length) {
+      if (a.dataset.pesan === 'umum') a.hidden = true;
+      else a.href = '#paket';
+      continue;
+    }
+    a.href = TUJUAN[0].href;   // cadangan bila kotak pesan tidak didukung browser
+    a.addEventListener('click', (e) => {
+      if (!kotak.showModal) return;
+      e.preventDefault();
+      isiPesan.value = a.dataset.pesan === 'umum' ? B.PESAN_UMUM : a.dataset.pesan;
+      kabar.textContent = KABAR_AWAL;
+      kotak.showModal();
+    });
   }
-  document.getElementById('wa-melayang').hidden = !adaWa;
-  if (!adaWa) {
-    for (const a of document.querySelectorAll('.ajakan .js-wa')) a.hidden = true;
-  }
+  document.getElementById('pesan-melayang').hidden = !TUJUAN.length;
+  document.getElementById('pesan-tutup').addEventListener('click', () => kotak.close());
+  kotak.addEventListener('click', (e) => { if (e.target === kotak) kotak.close(); });   // ketuk di luar kotak
 
   // ---------- Kaki halaman ----------
   const sosmed = document.getElementById('sosmed');

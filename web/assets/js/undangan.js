@@ -395,8 +395,6 @@
     setText('promo-ajakan', P.AJAKAN);
 
     const links = [];
-    const wa = String(B.WHATSAPP || '').replace(/\D/g, '');
-    if (wa) links.push(['WhatsApp', `https://wa.me/${wa}?text=${encodeURIComponent(P.PESAN_WA)}`]);
     if (B.INSTAGRAM) links.push(['Instagram', `https://instagram.com/${encodeURIComponent(B.INSTAGRAM)}`]);
     if (B.TIKTOK) links.push(['TikTok', `https://www.tiktok.com/@${encodeURIComponent(B.TIKTOK)}`]);
     links.push(['Lihat paket', site + '#paket']);

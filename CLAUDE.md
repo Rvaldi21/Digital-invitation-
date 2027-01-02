@@ -17,8 +17,9 @@ pernah dibahas dan dicoret.
 Pakai huruf kecil `lawangsari` untuk subdomain, domain (nanti `lawangsari.my.id`/`.com`),
 dan nama tampilan. Akun: Instagram `lawangsari.id`, TikTok `lawangsari.undang`.
 
-**JANGAN menampilkan nomor WA pemilik** di gambar, video, keterangan, atau bio promosi (permintaan
-pemilik 2 Jan 2027). Arahkan ke link di profil atau DM. Tombol WhatsApp di situs tetap ada.
+**JANGAN menampilkan nomor WA pemilik** di gambar, video, keterangan, atau bio promosi, **maupun di situs & repo
+ini** (permintaan pemilik 2 Jan 2027). Pesanan masuk lewat DM Instagram/TikTok: tombol `.js-pesan` di
+beranda membuka kotak pilihan + menyalin isi pesan (`BERANDA.PESAN`).
 
 **Konten promosi** di folder `promosi/` (tidak ikut terbit di situs): `instagram/` dibuat oleh
 `alat/konten-instagram.js`, `tiktok/` video pembuka undangan. Harga di gambar harus sama dengan config.js.
@@ -449,8 +450,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       mode kurangi gerakan) + semua tes lama — lulus.
 - [x] **Beranda = halaman jualan** (27 Okt 2026): hero, 8 fitur, 5 contoh template,
       3 paket (Hemat Rp49rb, Lengkap Rp89rb, Eksklusif Rp149rb — harga usulan, bisa
-      diubah), cara pesan, FAQ, tombol WhatsApp. Semua isi di `config.js` → `BERANDA`.
-      Tombol WA baru muncul setelah `BERANDA.WHATSAPP` diisi.
+      diubah), cara pesan, FAQ, tombol pesan (kini DM IG/TikTok). Semua isi di `config.js` → `BERANDA`.
 
 - [x] **Love story, foto penutup, promosi Njagong** (28 Okt 2026).
       - Kolom `invitations.love_story` (jsonb array `{date,title,story}`, maks 8) &
@@ -458,8 +458,8 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
         di tab Foto & musik. Kolom belum ada → panel menampilkan petunjuk menjalankan SQL 06.
       - Undangan: layar "Kisah kami" (`#story-section`, garis waktu, setelah Acara),
         tombol "Cerita" di menu bawah, foto mempelai di layar penutup (`#closing-photo`).
-      - Promosi di bawah layar penutup: `config.js → PROMO` (teks, ajakan, pesan WA);
-        WA/IG/TikTok diambil dari `BERANDA`. `PROMO.TAMPIL: false` untuk mematikan.
+      - Promosi di bawah layar penutup: `config.js → PROMO` (teks, ajakan);
+        IG/TikTok diambil dari `BERANDA`. `PROMO.TAMPIL: false` untuk mematikan.
       - Diuji 25 skenario baru (admin + undangan + XSS di judul cerita) — lulus.
 
 - [x] **Template ke-7 "Keraton (Jawa mewah)"** (3 Nov 2026): hitam & emas, foto sampul
@@ -501,7 +501,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
         Form baru di panel admin WAJIB memakai ini.
       - Bagikan: tanda "Terkirim" per tamu (localStorage, hanya di browser itu), salin semua link.
       - Beranda: "Coba tulis nama tamu" → nama muncul di amplop & di undangan contoh (template
-        taman); daftar 10 fitur tanpa kotak; katalog 4 kolom + kartu tanya WhatsApp.
+        taman); daftar 10 fitur tanpa kotak; katalog 4 kolom + kartu tanya DM.
       - Diuji 281 skenario undangan + 11 + 34 skenario admin & beranda (Supabase tiruan) — lulus.
         Belum dicek dengan akun & foto asli.
 
@@ -570,8 +570,12 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       skenario amplop (layar 320px, nomor & nama panjang, salin, unduh, unduhan gagal) + semua tes
       lama — lulus. Belum dicek dengan QRIS asli & di HP sungguhan.
 
+- [x] **Tombol WhatsApp diganti DM Instagram/TikTok** (2 Jan 2027, permintaan pemilik). Diuji 57 skenario
+      kotak pesan (HP 320 & 390, PC) + semua tes undangan & admin — lulus. TikTok hanya bisa dibuka ke
+      profil (tidak ada link langsung ke DM). Belum dicek di aplikasi IG/TikTok HP sungguhan.
+
 **Belum / sedang dikerjakan**
-- [x] WA usaha, IG & TikTok terpasang di situs; foto profil, 3 postingan IG & 1 video TikTok pertama (2 Jan 2027).
+- [x] IG & TikTok terpasang di situs; foto profil, 3 postingan IG & 1 video TikTok pertama (2 Jan 2027).
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
 **Berikutnya**
