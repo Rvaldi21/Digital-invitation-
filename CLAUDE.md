@@ -277,6 +277,16 @@ Semua harus memakai paket gratis sampai ada pemasukan.
       `--mahkota` = ukurannya; panel sisik emas (`--sisik`) di bagian gelap & sisi PC.
     - sakura: Gunung Fuji (`--fuji` = lebarnya) & sepasang bangau, foto mempelai dalam kipas
       uchiwa, seigaiha timbul di bagian gelap.
+  - **Klasik, Modern & Keraton diperbarui** (2 Jan 2027), gambar dari `alat/gambar-hiasan.js`:
+    - klasik: kain kawung emas timbul di sampul & sisi PC (`klasik-kain-timbul`), kawung nila di
+      bagian gelap (`klasik-kain-nila`), foto sampul & mempelai dalam medali kawung
+      (`klasik-medali`, gambar = 1,4 × lebar foto), sudut timbul.
+    - modern: dinding relief gips kala lili (`--relief` putih, `--relief-hitam`); warna dasar gambar
+      harus sama dengan `--latar` (#F4F3F1) / #121212. Sisi PC = relief hitam, bukan foto lagi.
+    - keraton: gapura ukir + roncean melati di sampul & penutup (`--gapura` = lebarnya), nama
+      SEBARIS di bawah supaya wajah tidak tertutup, atap joglo timbul, gunungan emas, sisi PC =
+      kain kawung prada. Foto latar diam tetap ada di kolom tengah.
+    - Di alat gambar: garis lurus harus `<rect>` (path tanpa tebal tidak kena filter → hilang).
   - **Musik bawaan** (31 Des 2026): 15 instrumental, satu per template, disusun sendiri oleh
     `alat/buat-musik.py` (bebas hak cipta; JANGAN menaruh lagu orang lain di repo).
     File `web/assets/musik/<template>.mp3` (±1 menit, ±0,6–1,2 MB, dari Cloudflare sehingga tidak
@@ -359,7 +369,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 
 ---
 
-## 6. Status (terakhir diperbarui: 31 Des 2026)
+## 6. Status (terakhir diperbarui: 2 Jan 2027)
 
 **Selesai**
 - [x] Skema database + keamanan; diuji 45 skenario akses di Postgres lokal (semua lulus)
@@ -483,6 +493,9 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Nada & volume diperiksa
       lewat pengukuran. Versi pertama terlalu sedih menurut pemilik → disusun ulang jadi riang di hari
       yang sama; versi riang belum dinilai pemilik.
+
+- [x] **Klasik, Modern & Keraton diperbarui** (2 Jan 2027). Diuji 577 skenario undangan + 11 + 34
+      skenario admin & beranda + 73 musik — lulus. Belum dicek dengan foto asli & di HP sungguhan.
 
 - [x] **Mega mendung, Langit malam, Art deco & Sakura diperbarui** (31 Des 2026). Diuji 577
       skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto asli

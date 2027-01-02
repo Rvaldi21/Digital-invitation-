@@ -109,7 +109,7 @@ window.APP_CONFIG = {
   TEMPLATES: {
     klasik: {
       label: 'Klasik',
-      description: 'Biru nila & emas, etiket kain batik kawung dengan foto kalian.',
+      description: 'Biru nila & emas, kain batik kawung timbul, foto kalian dalam medali kawung.',
       color: '#1F2A44',
     },
     rustic: {
@@ -158,7 +158,7 @@ window.APP_CONFIG = {
     },
     modern: {
       label: 'Modern minimalis',
-      description: 'Putih & hitam, foto sampul hitam-putih yang berganti, kala lili putih timbul.',
+      description: 'Putih & hitam, foto sampul hitam-putih yang berganti, relief gips kala lili.',
       color: '#FFFFFF',
       SLIDE_SAMPUL: true,
       TEXT: { coverLead: 'We are getting married' },
@@ -172,7 +172,7 @@ window.APP_CONFIG = {
     },
     keraton: {
       label: 'Keraton (Jawa mewah)',
-      description: 'Hitam & emas, foto sampul penuh, bingkai gapura bercahaya, melati emas, gunungan.',
+      description: 'Hitam & emas, foto sampul di bawah gapura ukir, roncean melati, atap joglo, gunungan.',
       color: '#0B0907',
       SLIDE_SAMPUL: true,
       TEXT: {

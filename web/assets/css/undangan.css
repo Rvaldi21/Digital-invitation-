@@ -45,7 +45,7 @@
   --pemisah: url("/assets/hiasan/klasik-pemisah.svg");   /* hiasan di antara bagian */
   --pemisah-lebar: 180px;
   --pemisah-tinggi: 36px;
-  --hiasan-sudut: url("/assets/hiasan/klasik-sudut.svg"); /* 4 sudut sampul & penutup */
+  --hiasan-sudut: url("/assets/hiasan/klasik-sudut-timbul.webp"); /* 4 sudut sampul & penutup */
   --sudut-ukuran: clamp(96px, 30vw, 150px);
   --hiasan-atas: none;       /* pita/hiasan di tepi atas sampul */
   --atas-tinggi: 0px;
@@ -670,6 +670,8 @@ img { max-width: 100%; display: block; }
     box-shadow: var(--sisi-bingkai);
   }
   html[data-template="klasik"] { --layar-redup: 1; }
+  html[data-template="klasik"] .layar > .layar__gambar { background: var(--gelap) url("/assets/hiasan/klasik-kain-timbul.webp") center / 84px; }
+  html[data-template="klasik"] .layar > .layar__sudut { display: none; }
 }
 
 /* ---------- Susunan khas template klasik ----------
@@ -688,7 +690,7 @@ html[data-template="klasik"] .kalender__tgl.is-acara { border-radius: 50% 0; }  
 
 /* Sampul klasik: etiket kain batik. Kain kawung penuh, label kertas bersudut
    lengkung di tengah, foto sampul (bila ada) dalam medali di puncak label. */
-html[data-template="klasik"] .cover { background: var(--gelap) url("/assets/hiasan/klasik-kain.svg") center / 72px; padding: 1rem 1.6rem; }
+html[data-template="klasik"] .cover { background: var(--gelap) url("/assets/hiasan/klasik-kain-timbul.webp") center / 84px; padding: 1rem 1.6rem; }
 html[data-template="klasik"] .cover .hiasan { display: none; }
 html[data-template="klasik"] .cover__inner {
   width: min(100%, 23rem); gap: clamp(.6rem, 1.7svh, 1.1rem);
@@ -703,15 +705,19 @@ html[data-template="klasik"] .cover__inner::before {
 }
 html[data-template="klasik"] .cover__ikon { display: block; position: relative; height: clamp(56px, 11svh, 92px); margin: 0; background: url("/assets/hiasan/klasik-kawung.webp") center / contain no-repeat; }
 html[data-template="klasik"] .cover--foto .cover__ikon {
-  --medali: clamp(5rem, calc(38svh - 9rem), 11rem);
+  --medali: clamp(4.4rem, calc(33svh - 8rem), 9.5rem);
   width: var(--medali); height: auto; aspect-ratio: 1; border-radius: 50%;
   background: var(--foto-sampul) center 38% / cover no-repeat;
-  margin-bottom: calc(var(--medali) * .13);
-  box-shadow: 0 0 0 4px #FBF7EC, 0 0 0 5px var(--aksen), 0 0 0 8px #FBF7EC, 0 0 0 9px var(--aksen);
+  margin: calc(var(--medali) * .16) 0 calc(var(--medali) * .3);
+}
+/* Bingkai medali timbul: lubang tengahnya 70,5% gambar, jadi gambar 1,4 kali foto */
+html[data-template="klasik"] .cover--foto .cover__ikon::before {
+  content: ''; position: absolute; inset: -20%;
+  background: url("/assets/hiasan/klasik-medali.webp") center / contain no-repeat;
 }
 /* Hiasan kawung emas timbul mengikat kaki medali foto */
 html[data-template="klasik"] .cover--foto .cover__ikon::after {
-  content: ''; position: absolute; left: -12%; right: -12%; top: 68%; aspect-ratio: 640 / 240;
+  content: ''; position: absolute; left: -16%; right: -16%; top: 78%; aspect-ratio: 640 / 240;
   background: url("/assets/hiasan/klasik-kawung.webp") center / contain no-repeat;
   filter: drop-shadow(0 4px 5px rgba(31,42,68,.3));
 }
@@ -723,6 +729,42 @@ html[data-template="klasik"] .cover__guest {
   border-block: 1px solid var(--aksen);
 }
 html[data-template="klasik"] .cover__guest-name { font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+/* Bagian gelap: kain kawung nila timbul, hitung mundur di kotak berbingkai emas */
+html[data-template="klasik"] .section--dark {
+  background: linear-gradient(rgba(27,37,64,.66), rgba(27,37,64,.66)), var(--gelap) url("/assets/hiasan/klasik-kain-nila.webp") center top / 84px;
+}
+html[data-template="klasik"] .closing .hiasan__sudut { --sudut-ukuran: clamp(110px, 32vw, 180px); }
+html[data-template="klasik"] #countdown-section > *, html[data-template="klasik"] .closing > :not(.hiasan) { text-shadow: 0 1px 6px #141C31; }
+html[data-template="klasik"] .countdown { gap: .55rem; }
+html[data-template="klasik"] .countdown div {
+  padding: .7rem .2rem .6rem; background: #FBF7EC; color: var(--gelap); text-shadow: none;
+  border: 1px solid var(--aksen); outline: 1px solid var(--aksen); outline-offset: 2px;
+}
+html[data-template="klasik"] .kalender {
+  padding: 1rem .75rem; background: rgba(20,28,49,.82); border: 1px solid rgba(176,141,87,.6);
+}
+html[data-template="klasik"] .simpan .btn { text-shadow: none; }
+
+/* Mempelai: foto dalam medali kawung timbul */
+html[data-template="klasik"] .person { position: relative; }
+html[data-template="klasik"] .person__foto {
+  --m: clamp(5.25rem, 12.5svh, 8rem);
+  width: var(--m); height: var(--m); border-radius: 50%; box-shadow: none;
+  margin: calc(var(--m) * .2) auto calc(var(--m) * .28);
+}
+html[data-template="klasik"] .person:has(.person__foto:not([hidden]))::before {
+  --m: clamp(5.25rem, 12.5svh, 8rem);
+  content: ''; position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% 0;
+  width: calc(var(--m) * 1.4); aspect-ratio: 1;
+  background: url("/assets/hiasan/klasik-medali.webp") center / contain no-repeat;
+}
+
+/* Amplop & ucapan: kartu etiket bergaris emas ganda, sudutnya tegas seperti label kain */
+html[data-template="klasik"] .gift {
+  border-radius: 0; border: 1px solid var(--aksen); outline: 1px solid var(--aksen); outline-offset: 3px;
+}
+html[data-template="klasik"] .gifts { gap: 1.25rem; }
+
 html[data-template="klasik"] .cover .btn--light { background: var(--gelap); color: #FBF7EC; }
 
 /* Isi undangan di atas latar diam */

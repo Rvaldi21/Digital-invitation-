@@ -49,8 +49,8 @@
   --hiasan-bawah: url("/assets/hiasan/keraton-batik.svg");
   --bawah-tinggi: 26px;
   --bingkai-garis: 1px solid rgba(216,176,100,.35);
-  --ikon-sampul: url("/assets/hiasan/keraton-gunungan.svg");
-  --ikon-tinggi: clamp(72px, 13svh, 110px);
+  --ikon-sampul: url("/assets/hiasan/keraton-gunungan-emas.webp");
+  --ikon-tinggi: clamp(84px, 19svh, 170px);
 
   /* Latar diam: cahaya emas samar dari atas + ranting tipis di sudut */
   --layar-gambar: radial-gradient(ellipse at 50% 0%, rgba(216,176,100,.13), transparent 62%);
@@ -155,8 +155,8 @@ html.foto-sampul .section--dark {
 /* Gunungan kecil di atas "Menuju hari bahagia" */
 #countdown-section::before {
   content: ''; display: block; flex: none;
-  width: 56px; height: 76px; margin: 0 auto 1.25rem;
-  background: var(--ornamen) center / contain no-repeat;
+  width: 100%; height: clamp(60px, 9.2svh, 104px); margin: 0 auto .9rem;
+  background: var(--ikon-sampul) center / contain no-repeat;
 }
 .countdown { gap: .6rem; }
 .countdown div {
@@ -275,15 +275,15 @@ html.foto-sampul .gift, html.foto-sampul .countdown div, html.foto-sampul .btn {
    gapura, pita batik kawung sebagai garis waktu cerita.
    ===================================================================== */
 .couple, .event {
-  --atap: 44px;                       /* tinggi atap joglo */
+  --atap: 62px;                       /* tinggi atap joglo */
   position: relative; overflow: visible;
   margin-top: var(--atap);
   border: 1px solid rgba(216,176,100,.6); border-top: 0;
   border-radius: 0 0 var(--radius) var(--radius);
 }
 .couple::before, .event::before {
-  content: ''; position: absolute; left: -9px; right: -9px; bottom: 100%; height: var(--atap);
-  background: url("/assets/hiasan/keraton-joglo.svg") center / 100% 100% no-repeat;
+  content: ''; position: absolute; left: -14px; right: -14px; bottom: calc(100% - 5px); height: var(--atap);
+  background: url("/assets/hiasan/keraton-atap.webp") center / 100% 100% no-repeat;
 }
 
 /* Mempelai: satu papan gelap supaya nama terbaca di atas foto latar */
@@ -310,6 +310,8 @@ html.foto-sampul .gift, html.foto-sampul .countdown div, html.foto-sampul .btn {
   color: #1A130A; -webkit-text-fill-color: #1A130A; text-shadow: none;
   font: 400 1.6rem/1 var(--font-judul);
 }
+/* Foto gagal dimuat: lencana "&" disembunyikan supaya tidak menutupi nama */
+.intro--foto .couple:not(:has(.person__foto:not([hidden]))) .couple__amp { display: none; }
 /* Hanya satu mempelai yang punya foto: nama tetap sejajar di bawah */
 .intro--foto .person:not(:has(.person__foto:not([hidden]))) { align-content: end; }
 
@@ -356,3 +358,47 @@ html.foto-sampul {
   --emas-kilau: linear-gradient(100deg, #D9B062 0%, #FBEBB8 22%, #DDB566 45%, #FBEFC6 70%, #D9B062 100%);
 }
 
+
+/* =====================================================================
+   GAPURA UKIR & RONCEAN MELATI
+   Sampul di bawah gapura ukir emas dengan untaian melati dan kantil.
+   Nama ditulis sebaris di bagian bawah supaya wajah di foto tidak tertutup.
+   --gapura = lebar gapura (tingginya otomatis 0,675 kali lebar).
+   ===================================================================== */
+.cover, .closing { --gapura: min(100vw, 34rem); }
+.cover .hiasan > .hiasan__atas, .closing .hiasan::before {
+  content: ''; position: absolute; top: 0;
+  left: 50%; right: auto; width: var(--gapura); height: calc(var(--gapura) * .675); margin-left: calc(var(--gapura) / -2);
+  background-image: url("/assets/hiasan/keraton-gapura.webp"); background-size: 100% 100%;
+}
+.cover .hiasan__sudut--kiri-atas, .cover .hiasan__sudut--kanan-atas,
+.closing .hiasan__sudut--kiri-atas, .closing .hiasan__sudut--kanan-atas { display: none; }
+.cover .hiasan__bingkai { display: none; }
+
+.cover__names, .hero__names { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 .45em; font-size: clamp(1.7rem, min(8.6vw, 5.4svh), 3rem); }
+.cover--foto .cover__inner { gap: clamp(.45rem, 1.3svh, .9rem); }
+.cover--foto .cover__lead { font-size: clamp(1.6rem, 4svh, 2.1rem); }
+.cover__date, .hero__date { letter-spacing: .14em; white-space: nowrap; gap: .6rem; }
+.cover__date::before, .cover__date::after, .hero__date::before, .hero__date::after { width: 1.5rem; }
+.cover--foto .cover__guest { padding-block: .6rem; }
+.cover--foto { --slide-lapis: linear-gradient(180deg, rgba(11,9,7,.3) 0%, rgba(11,9,7,0) 26%, rgba(11,9,7,.12) 46%, rgba(11,9,7,.8) 68%, rgba(11,9,7,.96) 100%); }
+
+/* Layar pembuka: bagian bawah digelapkan supaya nama terbaca di atas foto latar */
+.section--hero { background: linear-gradient(transparent 45%, rgba(11,9,7,.72) 75%); }
+
+/* PC: kain kawung prada di kiri & kanan, foto di tengah */
+@media (min-width: 60rem) {
+  html { --kolom: 42rem; }
+  .cover, .closing { --gapura: 42rem; }
+  .layar > .layar__sudut { display: none; }
+  .layar > .layar__atas, .layar > .layar__bawah,
+  .cover .hiasan::before, .cover .hiasan::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: calc(50% - var(--kolom) / 2); height: auto; opacity: 1;
+    background: linear-gradient(90deg, rgba(11,9,7,.15), rgba(11,9,7,0) 60%, rgba(11,9,7,.6)), url("/assets/hiasan/keraton-kain.webp") right top / 84px;
+    border-right: 3px solid #B98A40; box-shadow: 4px 0 30px rgba(0,0,0,.6);
+  }
+  .layar > .layar__bawah, .cover .hiasan::after { inset: 0 0 0 auto; transform: scaleX(-1); }
+  html .section--dark { width: 42rem; margin-inline: auto; }
+  .cover .hiasan__sudut--kiri-bawah { left: calc(50% - 21rem); }
+  .cover .hiasan__sudut--kanan-bawah { right: calc(50% - 21rem); }
+}
