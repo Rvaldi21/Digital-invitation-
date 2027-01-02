@@ -1,0 +1,6 @@
+{
+  "name": "alat-lawangsari",
+  "private": true,
+  "description": "Alat pembuat konten; tidak ikut terbit di situs",
+  "dependencies": { "playwright-core": "^1.50.0" }
+}

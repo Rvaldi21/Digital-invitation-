@@ -24,6 +24,14 @@ beranda membuka kotak pilihan + menyalin isi pesan (`BERANDA.PESAN`).
 **Konten promosi** di folder `promosi/` (tidak ikut terbit di situs): `instagram/` dibuat oleh
 `alat/konten-instagram.js`, `tiktok/` video pembuka undangan. Harga di gambar harus sama dengan config.js.
 
+**Konten otomatis** (2 Jan 2027): semua ide & jadwal mingguan di `promosi/bank-konten.js` (Selasa, Kamis, Minggu
+Instagram; Rabu, Sabtu TikTok; 19.00 WIB). `node alat/konten-otomatis.js <Senin pertama> <jumlah minggu>`
+membuat kalender, gambar, video & keterangan di `promosi/jadwal/` (tidak masuk GitHub). Ide dihitung dari
+minggu ke berapa, jadi bulan berikutnya otomatis lanjut: desain & tips/pilihan berulang setelah 15 / 8 / 7 minggu,
+video setelah 7,5 minggu. Terbitnya lewat fitur jadwal bawaan: Instagram web (sakelar "Jadwalkan konten"), TikTok Studio
+("Jadwalkan"). Komputer pemilik memakai zona waktu Tokyo: 19.00 WIB = 21.00 di layar. Di TikTok nyalakan
+"Ungkapkan konten posting" → "Merek Anda"; di Instagram jangan nyalakan bagikan ke Facebook pribadi.
+
 **Identitas visual:** logo = bunga kawung emas `#B08D57` (sama dengan `web/favicon.svg`),
 warna utama biru nila `#1F2A44`, huruf Instrument Serif. Foto profil IG & TikTok yang
 dipilih pemilik: versi **Nila** (`web/promosi/lawangsari-profil-nila.png`, 1080×1080;
@@ -360,6 +368,7 @@ supabase/09_cadangan.sql       tambahan: kunci, ambil & pulihkan cadangan data (
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
 alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak dan pembaruan 4 template terakhir (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
+alat/konten-otomatis.js        kalender, gambar IG, video TikTok & keterangan dari promosi/bank-konten.js
 alat/buat-musik.py             penyusun 15 musik bawaan (Python + numpy, scipy, ffmpeg)
 worker/index.js                program Cloudflare: pratinjau link WhatsApp + penjaga database
 worker/cadangan.js             cadangan data harian + /api/cadangan
