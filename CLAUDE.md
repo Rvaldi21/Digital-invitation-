@@ -315,7 +315,7 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     Tamu biasa tidak menunggu database di Worker. Batas gratis Workers: 100.000 kunjungan
     `/undangan/` per hari.
   - **Penjaga database**: cron harian 03.17 UTC memanggil `get_invitation` supaya Supabase gratis
-    tidak dijeda. Gagal → tercatat di dashboard Cloudflare → ayo → Logs. Tidak bisa membangunkan
+    tidak dijeda. Gagal → tercatat di dashboard Cloudflare → web → Logs. Tidak bisa membangunkan
     project yang sudah terlanjur dijeda (harus Resume manual).
   - Tes lokal: `npx wrangler dev` (`jalankan-lokal.bat` tidak menjalankan Worker).
 - **Pratinjau draft**: `/undangan/?u=<slug>&pratinjau=1[&t=<nama>]` — api.js
@@ -408,9 +408,10 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       Password admin pernah lupa → direset lewat SQL Editor (`extensions.crypt`).
       Catatan lokal: browser bisa memakai config.js lama dari cache → Ctrl+F5.
 
-- [x] **ONLINE: https://ayo.njagong.workers.dev** (26 Okt 2026) — Cloudflare Workers,
-      project **`ayo`** (= `name` di wrangler.jsonc) + subdomain akun **`njagong`**
-      ("Ayo njagong"). Terhubung ke GitHub: setiap push ke `main` otomatis terbit.
+- [x] **ONLINE: https://web.lawangsari.workers.dev** (sejak 2 Jan 2027; sebelumnya
+      ayo.njagong.workers.dev, sudah mati) — Cloudflare Workers,
+      project **`web`** (= `name` di wrangler.jsonc) + subdomain akun **`lawangsari`**
+      (dipakai bersama Worker lain milik pemilik, `ninjasagakamui-web`: jangan diubah sembarangan). Terhubung ke GitHub: setiap push ke `main` otomatis terbit.
       Saklar "Production" di Settings → Domains & Routes → Worker URL harus MENYALA.
       Dicek: semua halaman 200, `_headers`/`wrangler.jsonc` tidak bisa diakses (404),
       CSP & header keamanan aktif, `/admin/` noindex + no-store, demo & login admin
@@ -540,9 +541,6 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.
 
 **Belum / sedang dikerjakan**
-- [ ] **Alamat masih `ayo.njagong.workers.dev`.** Pemilik perlu mengganti subdomain akun →
-      `lawangsari` dan nama Worker `ayo` → `web` di dashboard Cloudflare. SETELAH itu baru ubah
-      `name` di wrangler.jsonc dan `og:image` di web/index.html & web/undangan/index.html.
 - [ ] Cadangan data harian: kode selesai & teruji di cabang lokal `cadangan-data`, belum terbit
       (menunggu izin pemilik membuat penyimpanan KV di Cloudflare; lalu jalankan SQL 09).
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.

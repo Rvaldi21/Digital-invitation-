@@ -1,7 +1,7 @@
 // Pengaturan Cloudflare Workers: menayangkan isi folder "web" sebagai website.
 // "name" harus SAMA dengan nama Worker yang kamu isi di dashboard Cloudflare.
 {
-  "name": "ayo",
+  "name": "web",
   "main": "./worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
@@ -13,6 +13,6 @@
   },
   // Penjaga database: tiap hari pukul 03.17 UTC (10.17 WIB)
   "triggers": { "crons": ["17 3 * * *"] },
-  // Catatan kerja bisa dilihat di dashboard Cloudflare → ayo → Logs
+  // Catatan kerja bisa dilihat di dashboard Cloudflare → web → Logs
   "observability": { "enabled": true }
 }
