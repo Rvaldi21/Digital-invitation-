@@ -31,7 +31,10 @@
 
   // ---------- Foto tunggal: sampul, mempelai & penutup ----------
   // opt: column (kolom di tabel invitations), title, hint, prefix (awal nama file),
-  //      sql (file SQL yang menambah kolomnya), small (foto kecil: kompres lebih ringan)
+  //      sql (file SQL yang menambah kolomnya), small (foto kecil: kompres lebih ringan),
+  //      share (buat juga versi JPG untuk pratinjau link di WhatsApp)
+
+  const sharePath = (path) => path && path.replace(/\.\w+$/, cfg.PRATINJAU_LINK.AKHIRAN);
 
   function singlePhotoSection(inv, opt) {
     const box = el('div', { class: 'stack' });
@@ -51,7 +54,7 @@
     async function setPhoto(path) {
       const old = inv[opt.column];
       Object.assign(inv, await db.update('invitations', inv.id, { [opt.column]: path }));
-      db.storage.forget(old);
+      db.storage.forget(opt.share ? [old, sharePath(old)] : old);
       draw();
     }
 
@@ -69,6 +72,12 @@
         label('Mengunggah…');
         const path = `${inv.id}/${opt.prefix}-${ui.uniqueName()}.${img.ext}`;
         await uploadThenSave(path, img.blob, img.type, () => setPhoto(path));
+        // Gagal di sini tidak membatalkan foto: pratinjau link memakai foto aslinya
+        if (opt.share) {
+          try {
+            await db.storage.upload(sharePath(path), await gambar.shareImage(img.blob), 'image/jpeg');
+          } catch (err) { console.warn('Gambar pratinjau link gagal dibuat:', err); }
+        }
         ui.toast(`${opt.title} disimpan (${ui.kb(img.blob.size)}).`);
       });
 
@@ -276,8 +285,8 @@
   window.Admin.tabs.media = async function (inv, body) {
     body.append(
       singlePhotoSection(inv, {
-        column: 'cover_photo_path', title: 'Foto sampul', prefix: 'sampul',
-        hint: 'Tampil di layar pembuka undangan. Foto tegak (portrait) paling bagus.',
+        column: 'cover_photo_path', title: 'Foto sampul', prefix: 'sampul', share: true,
+        hint: 'Tampil di layar pembuka undangan dan di pratinjau link WhatsApp. Foto tegak (portrait) paling bagus.',
       }),
       singlePhotoSection(inv, {
         column: 'groom_photo_path', title: 'Foto mempelai pria', prefix: 'pria', small: true,

@@ -2,8 +2,17 @@
 // "name" harus SAMA dengan nama Worker yang kamu isi di dashboard Cloudflare.
 {
   "name": "ayo",
+  "main": "./worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
-    "directory": "./web"
-  }
+    "directory": "./web",
+    "binding": "ASSETS",
+    // Hanya halaman undangan yang melewati program di folder "worker";
+    // halaman & file lain tetap langsung (gratis tanpa batas).
+    "run_worker_first": ["/undangan/", "/undangan/index.html"]
+  },
+  // Penjaga database: tiap hari pukul 03.17 UTC (10.17 WIB)
+  "triggers": { "crons": ["17 3 * * *"] },
+  // Catatan kerja bisa dilihat di dashboard Cloudflare → ayo → Logs
+  "observability": { "enabled": true }
 }

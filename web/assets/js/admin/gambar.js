@@ -53,6 +53,35 @@
     return { blob, type, ext: type === 'image/webp' ? 'webp' : 'jpg' };
   }
 
+  // Gambar untuk kotak pratinjau link di WhatsApp: JPG mendatar 1200×630,
+  // foto di tengah, kiri-kanannya foto yang sama tapi buram & gelap.
+  // JPG karena tidak semua aplikasi pesan bisa membaca WebP.
+  async function shareImage(blob) {
+    const W = 1200, H = 630;
+    const foto = await createImageBitmap(blob);
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+
+    // Latar buram: foto dikecilkan sekali lalu diperbesar (jalan di semua browser HP)
+    const kecil = document.createElement('canvas');
+    kecil.width = 24; kecil.height = 13;
+    const k = Math.max(24 / foto.width, 13 / foto.height);
+    kecil.getContext('2d').drawImage(foto, (24 - foto.width * k) / 2, (13 - foto.height * k) / 2, foto.width * k, foto.height * k);
+    ctx.drawImage(kecil, 0, 0, W, H);
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.fillRect(0, 0, W, H);
+
+    // Foto tegak dipotong jadi persegi (sedikit condong ke atas, tempat wajah)
+    const tinggi = Math.min(foto.height, foto.width);
+    const lebar = Math.min(foto.width, tinggi * W / H);
+    const s = H / tinggi;
+    ctx.drawImage(foto, (foto.width - lebar) / 2, (foto.height - tinggi) * 0.25, lebar, tinggi, (W - lebar * s) / 2, 0, lebar * s, H);
+    if (foto.close) foto.close();
+    return toBlob(canvas, 'image/jpeg', 0.8);
+  }
+
   // Pratinjau gambar sebelum di-upload (data: diizinkan oleh aturan keamanan website)
   function toDataUrl(blob) {
     return new Promise((resolve, reject) => {
@@ -63,5 +92,5 @@
     });
   }
 
-  window.Admin.gambar = { compress, toDataUrl };
+  window.Admin.gambar = { compress, shareImage, toDataUrl };
 })();

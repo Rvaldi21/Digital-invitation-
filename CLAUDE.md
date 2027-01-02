@@ -303,6 +303,19 @@ Semua harus memakai paket gratis sampai ada pemasukan.
     bagian yang tersembunyi dihapus otomatis; bagian yang sedang dilihat diberi warna.
   - `?t=<nama>` hanya berlaku di demo & pratinjau. Katalog: beranda `/` + `?u=demo&t=`.
   - Template baru: tambah entri di TEMPLATES + buat file template-<nama>.css.
+- **Worker Cloudflare** (`worker/index.js`, 2 Jan 2027), hanya dijalankan untuk `/undangan/`
+  (`run_worker_first` di wrangler.jsonc), memakai config.js yang sama:
+  - **Pratinjau link WhatsApp**: untuk "pengintip" link (daftar `PENGINTIP`, dikenali dari
+    user-agent) diisi judul = nama mempelai, isi = nama tamu + tanggal, gambar = foto sampul JPG
+    1200×630 `<nama-foto>-bagikan.jpg` (dibuat `gambar.shareImage` saat upload foto sampul; foto
+    lama tanpa JPG → WebP aslinya; tanpa foto → `promosi/pratinjau-undangan.jpg`). Draft, link
+    salah, atau database mati → pratinjau umum dari index.html. Teks: `config.js → PRATINJAU_LINK`.
+    Tamu biasa tidak menunggu database di Worker. Batas gratis Workers: 100.000 kunjungan
+    `/undangan/` per hari.
+  - **Penjaga database**: cron harian 03.17 UTC memanggil `get_invitation` supaya Supabase gratis
+    tidak dijeda. Gagal → tercatat di dashboard Cloudflare → ayo → Logs. Tidak bisa membangunkan
+    project yang sudah terlanjur dijeda (harus Resume manual).
+  - Tes lokal: `npx wrangler dev` (`jalankan-lokal.bat` tidak menjalankan Worker).
 - **Pratinjau draft**: `/undangan/?u=<slug>&pratinjau=1[&t=<nama>]` — api.js
   membaca tabel langsung memakai sesi admin di localStorage (`undangan-admin-sesi`,
   diperpanjang otomatis); RSVP tidak dikirim. Tombol "Pratinjau" di panel admin.
@@ -324,6 +337,8 @@ alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/
 alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak dan pembaruan 4 template terakhir (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 alat/buat-musik.py             penyusun 15 musik bawaan (Python + numpy, scipy, ffmpeg)
+worker/index.js                program Cloudflare: pratinjau link WhatsApp + penjaga database
+worker/pengaturan.js           penyambung config.js ke Worker
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
 web/assets/js/api.js           penghubung Supabase
@@ -494,6 +509,11 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       lewat pengukuran. Versi pertama terlalu sedih menurut pemilik → disusun ulang jadi riang di hari
       yang sama; versi riang belum dinilai pemilik.
 
+- [x] **Pratinjau link WhatsApp + penjaga database** (2 Jan 2027). Diuji 20 skenario Worker
+      (wrangler dev + Supabase tiruan: nama aneh, draft, database mati/lambat, header keamanan),
+      8 skenario upload foto sampul, 11 + 34 skenario admin & beranda — lulus. Belum dicek
+      dengan mengirim link di WhatsApp sungguhan.
+
 - [x] **Klasik, Modern & Keraton diperbarui** (2 Jan 2027). Diuji 577 skenario undangan + 11 + 34
       skenario admin & beranda + 73 musik — lulus. Belum dicek dengan foto asli & di HP sungguhan.
 
@@ -517,6 +537,8 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 **Belum / sedang dikerjakan**
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
+
+- [ ] Cadangan data otomatis (undangan, RSVP, ucapan) belum ada.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.

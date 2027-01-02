@@ -307,6 +307,15 @@ window.APP_CONFIG = {
   },
 
   // -------------------------------------------------------------------
+  // PRATINJAU LINK (kotak bergambar saat link undangan dikirim di WhatsApp)
+  // Judul = nama mempelai, gambar = foto sampul. Diisi oleh worker/index.js.
+  // -------------------------------------------------------------------
+  PRATINJAU_LINK: {
+    AJAKAN: 'Ketuk untuk membuka undangan.',
+    AKHIRAN: '-bagikan.jpg',   // akhiran nama file foto sampul versi JPG (jangan diubah)
+  },
+
+  // -------------------------------------------------------------------
   // PROMOSI DI BAGIAN PALING BAWAH SETIAP UNDANGAN
   // Tamu yang tertarik bisa langsung ke website atau WhatsApp Njagong.
   // Nomor WA & akun IG/TikTok diambil dari BERANDA di bawah.
