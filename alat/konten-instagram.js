@@ -30,7 +30,7 @@ h1{font:400 118px/1 'Instrument Serif';letter-spacing:-.01em;text-wrap:balance}
 .merek img{width:58px;height:58px;border-radius:13px}
 .emas{color:#D9B678}.terang .emas{color:#8A6930}
 `;
-const merek = (gaya) => `<div class="merek" style="${gaya}"><img src="${ASAL}/favicon.svg">Lawangsari</div>`;
+const merek = (gaya) => `<div class="merek" style="${gaya}"><img src="${ASAL}/favicon.svg">Bebarengan</div>`;
 
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });

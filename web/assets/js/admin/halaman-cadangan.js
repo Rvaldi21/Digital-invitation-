@@ -28,7 +28,7 @@
 
   function unduh(isi, waktu) {
     const url = URL.createObjectURL(new Blob([JSON.stringify(isi)], { type: 'application/json' }));
-    el('a', { href: url, download: `cadangan-lawangsari-${waktu.slice(0, 10)}.json` }).click();
+    el('a', { href: url, download: `cadangan-bebarengan-${waktu.slice(0, 10)}.json` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
@@ -36,7 +36,7 @@
 
   async function tampilkanIsi(box, isi, waktu) {
     const data = isi && isi.data;
-    if (!data || !Array.isArray(data.invitations)) throw new Error('File ini bukan cadangan Lawangsari.');
+    if (!data || !Array.isArray(data.invitations)) throw new Error('File ini bukan cadangan Bebarengan.');
     const ada = new Set((await db.select('invitations', 'select=id')).map((r) => r.id));
 
     async function pulihkan(tombol, inv) {
@@ -115,7 +115,7 @@
     function gambarDaftar() {
       const buka = ui.filePicker('Buka dari file', 'application/json,.json', async ([file]) => {
         let isi;
-        try { isi = JSON.parse(await file.text()); } catch { throw new Error('File ini bukan cadangan Lawangsari.'); }
+        try { isi = JSON.parse(await file.text()); } catch { throw new Error('File ini bukan cadangan Bebarengan.'); }
         await tampilkanIsi(isiBox, isi, isi.dibuat || new Date().toISOString());
       }, { ghost: true });
 

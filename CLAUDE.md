@@ -11,11 +11,14 @@ setiap kali ada langkah besar yang selesai.**
 Usaha sampingan: **jasa website undangan digital** (utamanya pernikahan) yang
 dijual ke banyak pelanggan dari satu sistem.
 
-**Nama usaha: Lawangsari** (dipilih 2 Jan 2027; *lawang* = pintu, *sari* = bunga/inti).
+**Nama usaha: Bebarengan** (dipilih 2 Jan 2027; artinya *bersama-sama*). Nama sebelumnya **Lawangsari**
+(hanya dipakai pada 2 Jan 2027).
 Nama lama **Njagong** (Okt 2026 – Jan 2027) sudah tidak dipakai. Ulem, Kawungan, Roncean, dan Dhaup
 pernah dibahas dan dicoret.
-Pakai huruf kecil `lawangsari` untuk subdomain, domain (nanti `lawangsari.my.id`/`.com`),
-dan nama tampilan. Akun: Instagram `lawangsari.id`, TikTok `lawangsari.undang`.
+Alamat situs & subdomain Cloudflare MASIH `lawangsari` (mengganti subdomain mematikan link lama & ikut mengubah
+`ninjasagakamui-web`). Domain bebarengan.com, .id, dan .my.id sudah dimiliki orang lain.
+Akun yang dituju: Instagram & TikTok `bebarengan.undang`. Selama pemilik belum mengganti nama akunnya, akunnya masih
+`lawangsari.id` (IG) & `lawangsari.undang` (TikTok); sesudah diganti, ubah `config.js → BERANDA.INSTAGRAM/TIKTOK`.
 
 **JANGAN menampilkan nomor WA pemilik** di gambar, video, keterangan, atau bio promosi, **maupun di situs & repo
 ini** (permintaan pemilik 2 Jan 2027). Pesanan masuk lewat DM Instagram/TikTok: tombol `.js-pesan` di
@@ -34,8 +37,8 @@ video setelah 7,5 minggu. Terbitnya lewat fitur jadwal bawaan: Instagram web (sa
 
 **Identitas visual:** logo = bunga kawung emas `#B08D57` (sama dengan `web/favicon.svg`),
 warna utama biru nila `#1F2A44`, huruf Instrument Serif. Foto profil IG & TikTok yang
-dipilih pemilik: versi **Nila** (`web/promosi/lawangsari-profil-nila.png`, 1080×1080;
-salinan di `G:\Digital-invitation--main\Aset Lawangsari\`). Varian krem & logo-saja
+dipilih pemilik: versi **Nila** (`web/promosi/bebarengan-profil-nila.png`, 1080×1080;
+salinan di `G:\Digital-invitation--main\Aset Bebarengan\`). Varian krem & logo-saja
 juga ada di `web/promosi/`.
 
 - Satu template dipakai ulang untuk banyak pelanggan; data tiap pelanggan
@@ -384,7 +387,7 @@ web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, ker
 web/index.html                 beranda = halaman jualan (hero, fitur, template, paket, cara pesan, FAQ)
 web/assets/css/beranda.css     tampilan beranda (nila + emas)
 web/assets/js/beranda.js       isi beranda dari config.js (TEMPLATES + BERANDA)
-web/favicon.svg                ikon Lawangsari (kawung emas di atas nila)
+web/favicon.svg                ikon Bebarengan (kawung emas di atas nila)
 web/admin/index.html           panel admin (/admin/), mobile-first
 web/assets/css/admin.css       tampilan panel admin
 web/assets/js/admin/           kode panel admin, tanpa library:
@@ -567,6 +570,9 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
 - [x] **Islami (mihrab & keramik) & Adat Jawa (panggung wayang) diperbarui** (31 Des 2026). Diuji
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto
       asli & di HP sungguhan.
+
+- [x] **Nama usaha diganti jadi Bebarengan** (2 Jan 2027) di situs, panel admin, pesan, file kalender, gambar profil, dan
+      20 konten Januari (dibuat ulang; belum dijadwalkan). Postingan pertama di IG & TikTok masih bertuliskan Lawangsari.
 
 - [x] **Nama usaha diganti jadi Lawangsari** (2 Jan 2027) di semua halaman, pesan WhatsApp, file
       kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.

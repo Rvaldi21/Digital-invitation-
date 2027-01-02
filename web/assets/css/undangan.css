@@ -642,7 +642,7 @@ html[data-template] .gift.gift--qris {
   box-shadow: 0 0 0 1px var(--aksen), 0 0 0 6px var(--gelap), 0 0 0 7px var(--aksen);
 }
 
-/* Promosi Lawangsari di bawah layar penutup */
+/* Promosi Bebarengan di bawah layar penutup */
 .promo {
   display: grid; justify-items: center; gap: .35rem;
   margin-top: 1.75rem; padding-top: 1.25rem;

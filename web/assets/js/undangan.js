@@ -306,9 +306,9 @@
       return [...out, part].join('\r\n ');
     };
     $('simpan-ics').addEventListener('click', () => {
-      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lawangsari//Undangan//ID', 'CALSCALE:GREGORIAN'];
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bebarengan//Undangan//ID', 'CALSCALE:GREGORIAN'];
       inv.events.forEach((ev, i) => lines.push(
-        'BEGIN:VEVENT', `UID:${slug}-${i}@lawangsari`, `DTSTAMP:${stamp(Date.now())}`,
+        'BEGIN:VEVENT', `UID:${slug}-${i}@bebarengan`, `DTSTAMP:${stamp(Date.now())}`,
         `DTSTART:${stamp(startOf(ev))}`, `DTEND:${stamp(endOf(ev))}`,
         `SUMMARY:${esc(`${ev.title}: ${title}`)}`, `LOCATION:${esc(place(ev))}`, `DESCRIPTION:${esc(link)}`,
         'END:VEVENT'));
@@ -382,7 +382,7 @@
     });
   }
 
-  // Promosi Lawangsari di bawah layar penutup (config.js → PROMO)
+  // Promosi Bebarengan di bawah layar penutup (config.js → PROMO)
   function renderPromo() {
     const P = cfg.PROMO;
     if (!P || !P.TAMPIL) return;

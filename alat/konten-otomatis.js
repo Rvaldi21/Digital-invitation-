@@ -53,7 +53,7 @@ function susunKalender(mulai, minggu) {
 
 function keterangan({ isi, ide }) {
   const baris = {
-    DESAIN: () => [`${ide.judul}.`, ide.teks, `Desain ${label(ide.t)}, satu dari 15 desain Lawangsari. Nama di gambar hanya contoh.`],
+    DESAIN: () => [`${ide.judul}.`, ide.teks, `Desain ${label(ide.t)}, satu dari 15 desain Bebarengan. Nama di gambar hanya contoh.`],
     TIPS: () => [ide.judul, ide.langkah.map(([j, t], i) => `${i + 1}. ${j}: ${t}`).join('\n'), ide.teks],
     PILIH: () => [ide.judul, ide.teks, `Tulis pilihan kalian di komentar: ${label(ide.a)} atau ${label(ide.b)}?`],
     VIDEO: () => [`${ide.judul}. ${ide.teks}`],
@@ -120,7 +120,7 @@ const aman = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const hp = (foto, kunci, lebar, css) => `<div class="hp" style="width:${lebar}px;${css}"><img src="${foto[kunci]}"></div>`;
 
 function slideInstagram({ isi, ide }, foto, asal) {
-  const merek = `<div class="merek"><img src="${asal}/favicon.svg">Lawangsari</div>`;
+  const merek = `<div class="merek"><img src="${asal}/favicon.svg">Bebarengan</div>`;
   const teksHp = (judul, teks, kunci) => `<div class="isi"><h1>${aman(judul)}</h1><p>${aman(teks)}</p></div>${hp(foto, kunci, 560, 'left:260px;top:430px')}`;
   const sampulTips = (judul, kunci) => `<div style="position:absolute;left:84px;top:150px;width:440px"><h1 style="font-size:96px">${aman(judul)}</h1></div>${hp(foto, kunci, 480, 'right:64px;top:180px')}${merek}`;
   if (isi === 'DESAIN') return [
@@ -203,8 +203,8 @@ async function videoTiktok(b, asal, item, map, ff) {
     <div style="position:absolute;left:136px;top:426px;width:728px;height:1272px;border-radius:66px;border:14px solid #0E1424;outline:3px solid #B08D57"></div>
     <h1 style="position:absolute;left:136px;top:205px;width:800px">${aman(ide.judul)}</h1>`, 'bingkai.png');
   await simpan(`<body style="background:linear-gradient(rgba(31,42,68,.86),rgba(31,42,68,.86)),url(${asal}/assets/hiasan/klasik-kain-nila.webp) center/320px"><div style="position:absolute;left:136px;top:560px;width:800px">
-    <img src="${asal}/favicon.svg" style="width:130px;border-radius:29px"><h1 style="font-size:150px;margin:44px 0 30px">Lawangsari</h1><p>Undangan digital mulai Rp49.000.<br>Setiap tamu disapa dengan namanya.</p>
-    <p style="margin-top:60px;font-size:50px;font-weight:600;color:#D9B678">Instagram @lawangsari.id</p></div>`, 'akhir.png');
+    <img src="${asal}/favicon.svg" style="width:130px;border-radius:29px"><h1 style="font-size:150px;margin:44px 0 30px">Bebarengan</h1><p>Undangan digital mulai Rp49.000.<br>Setiap tamu disapa dengan namanya.</p>
+    <p style="margin-top:60px;font-size:50px;font-weight:600;color:#D9B678">Instagram @${BANK.AKUN_INSTAGRAM}</p></div>`, 'akhir.png');
   await p.close();
 
   const lama = await rekam(b, asal, ide.t, kerja);
@@ -228,7 +228,7 @@ async function videoTiktok(b, asal, item, map, ff) {
   for (const k of semua) if (/(?:\+?62|0)8\d[\d\s-]{7,}/.test(keterangan(k))) throw new Error(`Ada nomor HP di ${k.id}`);
 
   const lokal = (d) => d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const kalender = ['# Kalender konten Lawangsari', '', `| Hari | Tanggal | Jam WIB | Di komputer ini | Ke | Isi | Folder |`, '|---|---|---|---|---|---|---|',
+  const kalender = ['# Kalender konten Bebarengan', '', `| Hari | Tanggal | Jam WIB | Di komputer ini | Ke | Isi | Folder |`, '|---|---|---|---|---|---|---|',
     ...semua.map((k) => `| ${HARI[new Date(k.tgl).getUTCDay()]} | ${k.tgl} | ${k.jam} | ${lokal(k.waktu)} | ${k.ke} | ${k.ide.judul} | ${k.id} |`), ''].join('\n');
   console.log(kalender);
   if (arg.includes('--daftar')) return;

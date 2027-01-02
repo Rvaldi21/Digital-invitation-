@@ -58,7 +58,7 @@ async function isiPratinjau(url) {
     const minta = url.searchParams.get('t');
     const t = Object.hasOwn(cfg.TEMPLATES, minta || '') ? minta : 'klasik';
     return {
-      judul: 'Raka & Nadia | Contoh undangan Lawangsari',
+      judul: 'Raka & Nadia | Contoh undangan Bebarengan',
       isi: `${untuk}Contoh undangan digital, template ${cfg.TEMPLATES[t].label}.`,
       gambar: { url: `${url.origin}/assets/contoh-template/${t}.jpg`, lebar: 390, tinggi: 844 },
     };

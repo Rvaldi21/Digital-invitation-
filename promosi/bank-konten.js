@@ -1,5 +1,5 @@
 // =====================================================================
-// bank-konten.js — SEMUA IDE KONTEN INSTAGRAM & TIKTOK LAWANGSARI
+// bank-konten.js — SEMUA IDE KONTEN INSTAGRAM & TIKTOK BEBARENGAN
 // Dipakai oleh alat/konten-otomatis.js untuk menyusun kalender, gambar,
 // video, dan keterangan. Ubah teks di sini, lalu jalankan alatnya lagi.
 //
@@ -21,8 +21,10 @@ module.exports = {
   // jadi bulan berikutnya otomatis mendapat ide berikutnya.
   MULAI: '2027-01-04',
 
+  // Akun Instagram yang ditulis di layar akhir video (tanpa @)
+  AKUN_INSTAGRAM: 'bebarengan.undang',
   AJAKAN: 'Coba contohnya lewat link di profil, atau tanya lewat DM.',
-  AJAKAN_TIKTOK: 'Coba contohnya di Instagram @lawangsari.id.',
+  AJAKAN_TIKTOK: 'Coba contohnya di Instagram @bebarengan.undang.',
   TAGAR: '#undangandigital #undanganonline #undanganpernikahan',
 
   // ---------- SATU DESAIN (gambar geser) ----------

@@ -319,13 +319,13 @@ window.APP_CONFIG = {
 
   // -------------------------------------------------------------------
   // PROMOSI DI BAGIAN PALING BAWAH SETIAP UNDANGAN
-  // Tamu yang tertarik bisa langsung ke website atau akun Lawangsari.
+  // Tamu yang tertarik bisa langsung ke website atau akun Bebarengan.
   // Akun IG/TikTok diambil dari BERANDA di bawah.
   // -------------------------------------------------------------------
   PROMO: {
     TAMPIL: true,                        // false = promosi tidak ditampilkan
     TEKS: 'Undangan digital oleh',
-    NAMA: 'Lawangsari',
+    NAMA: 'Bebarengan',
     AJAKAN: 'Mau undangan seperti ini? Mulai Rp49 ribu.',
   },
 
@@ -342,8 +342,8 @@ window.APP_CONFIG = {
     // Pesan yang disalin otomatis saat calon pembeli menekan tombol pesan
     // (IG & TikTok tidak bisa diisi otomatis, jadi pembeli tinggal menempelkannya).
     // {paket} diganti nama paket yang dipilih.
-    PESAN: 'Halo Lawangsari, saya mau pesan undangan digital paket {paket}.',
-    PESAN_UMUM: 'Halo Lawangsari, saya mau tanya-tanya soal undangan digital.',
+    PESAN: 'Halo Bebarengan, saya mau pesan undangan digital paket {paket}.',
+    PESAN_UMUM: 'Halo Bebarengan, saya mau tanya-tanya soal undangan digital.',
 
     // Daftar paket. Ubah nama, harga, dan isinya sesuka Anda.
     //   harga  : angka saja (tanpa titik), mis. 89000
