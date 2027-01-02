@@ -336,8 +336,8 @@ window.APP_CONFIG = {
     // Pesanan masuk lewat DM Instagram / TikTok. Tulis nama akun tanpa @.
     // Kosong = pilihan itu tidak ditampilkan.
     // JANGAN menaruh nomor WhatsApp di file ini: isinya bisa dibaca siapa saja.
-    INSTAGRAM: 'lawangsari.id',
-    TIKTOK: 'lawangsari.undang',
+    INSTAGRAM: 'bebarengan.undang',
+    TIKTOK: 'bebarengan.undang',
 
     // Pesan yang disalin otomatis saat calon pembeli menekan tombol pesan
     // (IG & TikTok tidak bisa diisi otomatis, jadi pembeli tinggal menempelkannya).

@@ -17,8 +17,8 @@ Nama lama **Njagong** (Okt 2026 – Jan 2027) sudah tidak dipakai. Ulem, Kawunga
 pernah dibahas dan dicoret.
 Alamat situs & subdomain Cloudflare MASIH `lawangsari` (mengganti subdomain mematikan link lama & ikut mengubah
 `ninjasagakamui-web`). Domain bebarengan.com, .id, dan .my.id sudah dimiliki orang lain.
-Akun yang dituju: Instagram & TikTok `bebarengan.undang`. Selama pemilik belum mengganti nama akunnya, akunnya masih
-`lawangsari.id` (IG) & `lawangsari.undang` (TikTok); sesudah diganti, ubah `config.js → BERANDA.INSTAGRAM/TIKTOK`.
+Akun: Instagram & TikTok `bebarengan.undang` (diganti 2 Jan 2027; nama pengguna TikTok hanya bisa diganti sekali per 30
+hari, nama tampilan TikTok masih "Lawangsari | Undangan Digital" sampai bisa diubah 9 Jan 2027).
 
 **JANGAN menampilkan nomor WA pemilik** di gambar, video, keterangan, atau bio promosi, **maupun di situs & repo
 ini** (permintaan pemilik 2 Jan 2027). Pesanan masuk lewat DM Instagram/TikTok: tombol `.js-pesan` di
