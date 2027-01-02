@@ -337,7 +337,7 @@ window.APP_CONFIG = {
     // Nomor WhatsApp untuk pesanan: format internasional TANPA "+", spasi, atau "0"
     // di depan. Contoh: 0812-3456-7890 → '6281234567890'.
     // Kosong = tombol WhatsApp tidak tampil.
-    WHATSAPP: '817092336911',   // sementara: nomor Jepang 070-9233-6911 (kode negara 81)
+    WHATSAPP: '6287739369690',   // nomor usaha 0877-3936-9690 (kode negara 62, tanpa 0 di depan)
 
     // Nama akun (tanpa @). Kosong = tidak ditampilkan.
     INSTAGRAM: '',

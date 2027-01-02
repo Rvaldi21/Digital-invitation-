@@ -565,7 +565,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       lama — lulus. Belum dicek dengan QRIS asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
-- [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
+- [ ] Isi akun IG/TikTok di `config.js` → `BERANDA` (nomor WA usaha sudah dipasang 2 Jan 2027).
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
 **Berikutnya**
