@@ -317,15 +317,15 @@ window.APP_CONFIG = {
 
   // -------------------------------------------------------------------
   // PROMOSI DI BAGIAN PALING BAWAH SETIAP UNDANGAN
-  // Tamu yang tertarik bisa langsung ke website atau WhatsApp Njagong.
+  // Tamu yang tertarik bisa langsung ke website atau WhatsApp Lawangsari.
   // Nomor WA & akun IG/TikTok diambil dari BERANDA di bawah.
   // -------------------------------------------------------------------
   PROMO: {
     TAMPIL: true,                        // false = promosi tidak ditampilkan
     TEKS: 'Undangan digital oleh',
-    NAMA: 'Njagong',
+    NAMA: 'Lawangsari',
     AJAKAN: 'Mau undangan seperti ini? Mulai Rp49 ribu.',
-    PESAN_WA: 'Halo Njagong, saya lihat undangan digital buatan Njagong dan tertarik pesan.',
+    PESAN_WA: 'Halo Lawangsari, saya lihat undangan digital buatan Lawangsari dan tertarik pesan.',
   },
 
   // -------------------------------------------------------------------
@@ -343,8 +343,8 @@ window.APP_CONFIG = {
 
     // Pesan otomatis saat calon pembeli menekan tombol pesan.
     // {paket} diganti nama paket yang dipilih.
-    PESAN_WA: 'Halo Njagong, saya mau pesan undangan digital paket {paket}.',
-    PESAN_WA_UMUM: 'Halo Njagong, saya mau tanya-tanya soal undangan digital.',
+    PESAN_WA: 'Halo Lawangsari, saya mau pesan undangan digital paket {paket}.',
+    PESAN_WA_UMUM: 'Halo Lawangsari, saya mau tanya-tanya soal undangan digital.',
 
     // Daftar paket. Ubah nama, harga, dan isinya sesuka Anda.
     //   harga  : angka saja (tanpa titik), mis. 89000

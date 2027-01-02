@@ -40,7 +40,7 @@ const panggilan = (nama, lengkap) => (nama || '').trim() || (lengkap || '').trim
 // Foto lama yang belum punya versi JPG: pakai foto aslinya.
 async function gambarUndangan(inv) {
   const path = inv.cover_photo_path;
-  if (!path) return null;
+  if (!path) return null;   // dipakai gambar umum
   const url = (p) => `${SUPABASE}/storage/v1/object/public/${cfg.STORAGE_BUCKET}/${p.split('/').map(encodeURIComponent).join('/')}`;
   const jpg = url(path.replace(/\.\w+$/, cfg.PRATINJAU_LINK.AKHIRAN));
   const ada = await fetch(jpg, { method: 'HEAD', signal: AbortSignal.timeout(BATAS_TUNGGU) }).then((r) => r.ok, () => false);
@@ -56,7 +56,7 @@ async function isiPratinjau(url) {
     const minta = url.searchParams.get('t');
     const t = Object.hasOwn(cfg.TEMPLATES, minta || '') ? minta : 'klasik';
     return {
-      judul: 'Raka & Nadia | Contoh undangan Njagong',
+      judul: 'Raka & Nadia | Contoh undangan Lawangsari',
       isi: `${untuk}Contoh undangan digital, template ${cfg.TEMPLATES[t].label}.`,
       gambar: { url: `${url.origin}/assets/contoh-template/${t}.jpg`, lebar: 390, tinggi: 844 },
     };
@@ -74,13 +74,17 @@ async function isiPratinjau(url) {
   };
 }
 
+// Draft, link salah, atau database mati: judul & isi dari index.html, gambar umum.
+// Alamatnya mengikuti alamat yang dibuka, jadi tetap benar kalau alamat website diganti.
+const pratinjauUmum = (url) => ({ gambar: { url: `${url.origin}/promosi/pratinjau-undangan.jpg`, lebar: 1200, tinggi: 630 } });
+
 // Mengisi tag <meta> yang sudah ada di undangan/index.html.
 // setAttribute otomatis mengamankan tanda kutip, jadi nama tamu tidak bisa menyisipkan kode.
 function tulis(halaman, { judul, isi, gambar }) {
-  const isian = { 'og:title': judul, 'og:description': isi };
-  if (gambar) Object.assign(isian, { 'og:image': gambar.url, 'og:image:width': gambar.lebar, 'og:image:height': gambar.tinggi });
+  const isian = { 'og:image': gambar.url, 'og:image:width': gambar.lebar, 'og:image:height': gambar.tinggi };
+  if (judul) Object.assign(isian, { 'og:title': judul, 'og:description': isi });
   return new HTMLRewriter()
-    .on('title', { element(e) { e.setInnerContent(judul); } })
+    .on('title', { element(e) { if (judul) e.setInnerContent(judul); } })
     .on('meta[property^="og:"]', {
       element(e) {
         const nama = e.getAttribute('property');
@@ -97,12 +101,14 @@ export default {
     const halaman = await env.ASSETS.fetch(request);
     const html = (halaman.headers.get('content-type') || '').includes('text/html');
     if (!html || halaman.status !== 200 || !PENGINTIP.test(request.headers.get('user-agent') || '')) return halaman;
+    const url = new URL(request.url);
+    const umum = pratinjauUmum(url);
     try {
-      const data = await isiPratinjau(new URL(request.url));
-      return data ? tulis(halaman, data) : halaman;
+      const data = await isiPratinjau(url);
+      return tulis(halaman, { ...umum, ...data, gambar: data?.gambar || umum.gambar });
     } catch (err) {
       console.error('Pratinjau link gagal, dipakai pratinjau umum:', err.message);
-      return halaman;
+      return tulis(halaman, umum);
     }
   },
 

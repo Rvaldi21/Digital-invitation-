@@ -602,7 +602,7 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 0 0 1px var(--aksen), 0 0 0 6px var(--gelap), 0 0 0 7px var(--aksen);
 }
 
-/* Promosi Njagong di bawah layar penutup */
+/* Promosi Lawangsari di bawah layar penutup */
 .promo {
   display: grid; justify-items: center; gap: .35rem;
   margin-top: 1.75rem; padding-top: 1.25rem;

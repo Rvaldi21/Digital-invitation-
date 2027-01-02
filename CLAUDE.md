@@ -11,14 +11,16 @@ setiap kali ada langkah besar yang selesai.**
 Usaha sampingan: **jasa website undangan digital** (utamanya pernikahan) yang
 dijual ke banyak pelanggan dari satu sistem.
 
-**Nama usaha: Njagong** (dipilih 26 Okt 2026; Jawa: "datang ke hajatan/kondangan").
-Pakai huruf kecil `njagong` untuk subdomain, domain (nanti `njagong.my.id`/`.com`),
+**Nama usaha: Lawangsari** (dipilih 2 Jan 2027; *lawang* = pintu, *sari* = bunga/inti).
+Nama lama **Njagong** (Okt 2026 – Jan 2027) sudah tidak dipakai. Ulem, Kawungan, Roncean, dan Dhaup
+pernah dibahas dan dicoret.
+Pakai huruf kecil `lawangsari` untuk subdomain, domain (nanti `lawangsari.my.id`/`.com`),
 dan akun Instagram/TikTok.
 
 **Identitas visual:** logo = bunga kawung emas `#B08D57` (sama dengan `web/favicon.svg`),
 warna utama biru nila `#1F2A44`, huruf Instrument Serif. Foto profil IG & TikTok yang
-dipilih pemilik: versi **Nila** (`web/promosi/njagong-profil-nila.png`, 1080×1080;
-salinan di `G:\Digital-invitation--main\Aset Njagong\`). Varian krem & logo-saja
+dipilih pemilik: versi **Nila** (`web/promosi/lawangsari-profil-nila.png`, 1080×1080;
+salinan di `G:\Digital-invitation--main\Aset Lawangsari\`). Varian krem & logo-saja
 juga ada di `web/promosi/`.
 
 - Satu template dipakai ulang untuk banyak pelanggan; data tiap pelanggan
@@ -350,7 +352,7 @@ web/assets/css/template-*.css  template rustic, islami, jawa, modern, taman, ker
 web/index.html                 beranda = halaman jualan (hero, fitur, template, paket, cara pesan, FAQ)
 web/assets/css/beranda.css     tampilan beranda (nila + emas)
 web/assets/js/beranda.js       isi beranda dari config.js (TEMPLATES + BERANDA)
-web/favicon.svg                ikon Njagong (kawung emas di atas nila)
+web/favicon.svg                ikon Lawangsari (kawung emas di atas nila)
 web/admin/index.html           panel admin (/admin/), mobile-first
 web/assets/css/admin.css       tampilan panel admin
 web/assets/js/admin/           kode panel admin, tanpa library:
@@ -534,11 +536,17 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       577 skenario undangan + 11 + 34 skenario admin & beranda — lulus. Belum dicek dengan foto
       asli & di HP sungguhan.
 
+- [x] **Nama usaha diganti jadi Lawangsari** (2 Jan 2027) di semua halaman, pesan WhatsApp, file
+      kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.
+
 **Belum / sedang dikerjakan**
+- [ ] **Alamat masih `ayo.njagong.workers.dev`.** Pemilik perlu mengganti subdomain akun →
+      `lawangsari` dan nama Worker `ayo` → `web` di dashboard Cloudflare. SETELAH itu baru ubah
+      `name` di wrangler.jsonc dan `og:image` di web/index.html & web/undangan/index.html.
+- [ ] Cadangan data harian: kode selesai & teruji di cabang lokal `cadangan-data`, belum terbit
+      (menunggu izin pemilik membuat penyimpanan KV di Cloudflare; lalu jalankan SQL 09).
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
-
-- [ ] Cadangan data otomatis (undangan, RSVP, ucapan) belum ada.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.
