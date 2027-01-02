@@ -340,7 +340,7 @@ window.APP_CONFIG = {
     WHATSAPP: '6287739369690',   // nomor usaha 0877-3936-9690 (kode negara 62, tanpa 0 di depan)
 
     // Nama akun (tanpa @). Kosong = tidak ditampilkan.
-    INSTAGRAM: '',
+    INSTAGRAM: 'lawangsari.id',
     TIKTOK: '',
 
     // Pesan otomatis saat calon pembeli menekan tombol pesan.

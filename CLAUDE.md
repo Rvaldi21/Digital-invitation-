@@ -15,7 +15,7 @@ dijual ke banyak pelanggan dari satu sistem.
 Nama lama **Njagong** (Okt 2026 – Jan 2027) sudah tidak dipakai. Ulem, Kawungan, Roncean, dan Dhaup
 pernah dibahas dan dicoret.
 Pakai huruf kecil `lawangsari` untuk subdomain, domain (nanti `lawangsari.my.id`/`.com`),
-dan akun Instagram/TikTok.
+dan nama tampilan. Akun Instagram/TikTok memakai `lawangsari.id`.
 
 **Identitas visual:** logo = bunga kawung emas `#B08D57` (sama dengan `web/favicon.svg`),
 warna utama biru nila `#1F2A44`, huruf Instrument Serif. Foto profil IG & TikTok yang
@@ -565,7 +565,7 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       lama — lulus. Belum dicek dengan QRIS asli & di HP sungguhan.
 
 **Belum / sedang dikerjakan**
-- [ ] Isi akun IG/TikTok di `config.js` → `BERANDA` (nomor WA usaha sudah dipasang 2 Jan 2027).
+- [ ] Isi akun TikTok di `config.js` → `BERANDA` (WA usaha & IG `lawangsari.id` sudah dipasang 2 Jan 2027; nama `lawangsari` di IG & TikTok sudah dipakai orang).
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
 
 **Berikutnya**
