@@ -9,9 +9,11 @@
     "binding": "ASSETS",
     // Hanya halaman undangan yang melewati program di folder "worker";
     // halaman & file lain tetap langsung (gratis tanpa batas).
-    "run_worker_first": ["/undangan/", "/undangan/index.html"]
+    "run_worker_first": ["/undangan/", "/undangan/index.html", "/api/cadangan", "/api/cadangan/*"]
   },
-  // Penjaga database: tiap hari pukul 03.17 UTC (10.17 WIB)
+  // Tempat menyimpan cadangan data harian (worker/cadangan.js)
+  "kv_namespaces": [{ "binding": "CADANGAN", "id": "9c4f0d20b4d94d1489cdce267d01aaad" }],
+  // Penjaga database & cadangan data: tiap hari pukul 03.17 UTC (10.17 WIB)
   "triggers": { "crons": ["17 3 * * *"] },
   // Catatan kerja bisa dilihat di dashboard Cloudflare → web → Logs
   "observability": { "enabled": true }

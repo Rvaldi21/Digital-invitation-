@@ -90,6 +90,11 @@
     return res;
   }
 
+  // Memanggil fungsi di database
+  function rpc(name, args) {
+    return request(`/rest/v1/rpc/${name}`, { method: 'POST', headers: JSON_TYPE, body: JSON.stringify(args) });
+  }
+
   // ---------- File (Storage) ----------
   // Pola lokasi file: <id-undangan>/<nama-file>  (wajib, lihat 04_storage.sql)
 
@@ -133,7 +138,7 @@
   }
 
   window.Admin.db = {
-    select, insert, update, remove,
+    select, insert, update, remove, rpc,
     storage: { upload, remove: removeFiles, forget, removeFolder },
   };
 })();

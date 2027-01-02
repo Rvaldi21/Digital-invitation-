@@ -111,6 +111,7 @@
       rows.length > 3 && search,
       rows.length > 1 && el('div', { class: 'chips', role: 'group', 'aria-label': 'Saring status' }, chips),
       list,
+      el('p', { class: 'small' }, el('a', { href: '#/cadangan' }, 'Cadangan data')),
     );
   };
 })();

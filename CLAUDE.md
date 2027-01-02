@@ -317,6 +317,14 @@ Semua harus memakai paket gratis sampai ada pemasukan.
   - **Penjaga database**: cron harian 03.17 UTC memanggil `get_invitation` supaya Supabase gratis
     tidak dijeda. Gagal → tercatat di dashboard Cloudflare → web → Logs. Tidak bisa membangunkan
     project yang sudah terlanjur dijeda (harus Resume manual).
+  - **Cadangan data harian** (`worker/cadangan.js`, 2 Jan 2027): jadwal yang sama menyalin semua
+    undangan, acara, daftar foto, rekening & RSVP (BUKAN file foto) ke Cloudflare KV `CADANGAN`.
+    Disimpan 35 hari, salinan tanggal 1 selama 400 hari. Dilihat/diunduh/dipulihkan di panel admin
+    `#/cadangan` (halaman-cadangan.js) lewat `/api/cadangan`, wajib login admin.
+    Kunci dibuat Worker saat admin menekan "Aktifkan", hanya ada di KV; database menyimpan hash-nya
+    (SQL 09). Memulihkan hanya MENAMBAH yang hilang (`on conflict do nothing`), tidak menimpa.
+    JANGAN menyimpan cadangan di repo GitHub: repo public, isinya nomor rekening & nama tamu.
+    Tabel baru → tambahkan juga di `ambil_cadangan` & `pulihkan_cadangan`.
   - Tes lokal: `npx wrangler dev` (`jalankan-lokal.bat` tidak menjalankan Worker).
 - **Pratinjau draft**: `/undangan/?u=<slug>&pratinjau=1[&t=<nama>]` — api.js
   membaca tabel langsung memakai sesi admin di localStorage (`undangan-admin-sesi`,
@@ -335,11 +343,13 @@ supabase/07_nama_panggilan.sql tambahan: kolom groom_nickname + bride_nickname,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
 supabase/08_foto_mempelai.sql  tambahan: kolom groom_photo_path + bride_photo_path,
                                get_invitation diperbarui (01 & 03 juga sudah memuatnya)
+supabase/09_cadangan.sql       tambahan: kunci, ambil & pulihkan cadangan data (hanya admin/Worker)
 alat/gambar-pasangan.js        pembuat ilustrasi pasangan demo (web/assets/demo/*.svg)
 alat/gambar-hiasan.js          pembuat hiasan timbul 6 template terbaru + rustic, taman, islami, jawa, minang, pantai, bali, batak dan pembaruan 4 template terakhir (WebP & SVG)
 alat/foto-contoh-template.js   pembuat gambar katalog template
 alat/buat-musik.py             penyusun 15 musik bawaan (Python + numpy, scipy, ffmpeg)
 worker/index.js                program Cloudflare: pratinjau link WhatsApp + penjaga database
+worker/cadangan.js             cadangan data harian + /api/cadangan
 worker/pengaturan.js           penyambung config.js ke Worker
 web/undangan/index.html        halaman tamu
 web/assets/js/config.js        ★ semua pengaturan
@@ -360,9 +370,9 @@ web/assets/js/admin/           kode panel admin, tanpa library:
   auth.js      login Supabase Auth via fetch, sesi di localStorage, refresh otomatis
   db.js        REST + Storage dengan token login (RLS tetap berlaku)
   gambar.js    kompres foto → WebP di browser
-  halaman-*.js login, daftar, baru, edit
+  halaman-*.js login, daftar, baru, edit, cadangan
   tab-*.js     isi tab edit: data, acara, media, amplop, rsvp, bagikan
-  app.js       router hash: #/  #/baru  #/u/<id>/<tab>
+  app.js       router hash: #/  #/baru  #/cadangan  #/u/<id>/<tab>
 web/_headers                   header keamanan (CSP, dll.); /admin/* noindex + no-store
 wrangler.jsonc                 pengaturan Cloudflare Workers (folder "web")
 jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
@@ -541,10 +551,12 @@ jalankan-lokal.bat             tes lokal di Windows (klik dua kali)
       kalender & gambar profil; logo kawung tetap. Semua tes lama lulus.
 
 **Belum / sedang dikerjakan**
-- [ ] Cadangan data harian: kode selesai & teruji di cabang lokal `cadangan-data`, belum terbit
-      (menunggu izin pemilik membuat penyimpanan KV di Cloudflare; lalu jalankan SQL 09).
 - [ ] Nomor WA beranda masih SEMENTARA (nomor Jepang +81 70-9233-6911). Ganti dengan nomor usaha + isi akun IG/TikTok di `config.js` → `BERANDA`.
 - [ ] Pemilik membuat undangan pertama (pernikahannya sendiri) lewat panel admin.
+
+- [ ] **Cadangan data otomatis**: kode selesai (2 Jan 2027), diuji 46 skenario (Postgres, Worker &
+      browser lokal). Pemilik masih perlu menjalankan SQL 09 lalu menekan "Aktifkan" di panel
+      admin → Cadangan data.
 
 **Berikutnya**
 1. Tes panel admin & undangan asli dari HP lewat alamat online.

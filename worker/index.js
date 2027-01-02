@@ -7,6 +7,7 @@
 //    <head>. Tamu biasa langsung mendapat halaman apa adanya (tetap cepat).
 // 2. PENJAGA DATABASE: tiap hari (jadwal di wrangler.jsonc → triggers)
 //    memanggil Supabase sekali supaya project gratis tidak dijeda.
+// 3. CADANGAN DATA harian: lihat cadangan.js.
 //
 // Alamat & kunci Supabase diambil dari web/assets/js/config.js.
 // Hanya memakai kunci publishable; JANGAN menaruh kunci rahasia di sini.
@@ -14,6 +15,7 @@
 
 import './pengaturan.js';
 import '../web/assets/js/config.js';
+import { apiCadangan, cadanganHarian } from './cadangan.js';
 
 const cfg = globalThis.APP_CONFIG;
 const SUPABASE = cfg.SUPABASE_URL.replace(/\/+$/, '');
@@ -98,6 +100,8 @@ function tulis(halaman, { judul, isi, gambar }) {
 
 export default {
   async fetch(request, env) {
+    if (/^\/api\/cadangan(\/|$)/.test(new URL(request.url).pathname)) return apiCadangan(request, env, cfg);
+
     const halaman = await env.ASSETS.fetch(request);
     const html = (halaman.headers.get('content-type') || '').includes('text/html');
     if (!html || halaman.status !== 200 || !PENGINTIP.test(request.headers.get('user-agent') || '')) return halaman;
@@ -112,16 +116,21 @@ export default {
     }
   },
 
-  async scheduled() {
-    for (let coba = 1; coba <= 3; coba++) {
-      try {
-        await ambilUndangan('penjaga-database');   // slug ini memang tidak ada; yang penting database bekerja
-        console.log('Database dijaga tetap aktif.');
-        return;
-      } catch (err) {
-        console.error(`Penjaga database gagal (percobaan ${coba}):`, err.message);
-      }
-    }
-    throw new Error('Database tidak menjawab. Cek dashboard Supabase, mungkin project dijeda.');
+  async scheduled(event, env) {
+    await jagaDatabase();
+    await cadanganHarian(env, cfg);
   },
 };
+
+async function jagaDatabase() {
+  for (let coba = 1; coba <= 3; coba++) {
+    try {
+      await ambilUndangan('penjaga-database');   // slug ini memang tidak ada; yang penting database bekerja
+      console.log('Database dijaga tetap aktif.');
+      return;
+    } catch (err) {
+      console.error(`Penjaga database gagal (percobaan ${coba}):`, err.message);
+    }
+  }
+  throw new Error('Database tidak menjawab. Cek dashboard Supabase, mungkin project dijeda.');
+}

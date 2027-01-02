@@ -4,6 +4,7 @@
 // Alamat halaman ditulis setelah tanda #:
 //   /admin/#/                  daftar undangan
 //   /admin/#/baru              buat undangan baru
+//   /admin/#/cadangan          cadangan data
 //   /admin/#/u/<id>/<tab>      edit satu undangan (tab: data, acara, ...)
 // Belum login → selalu tampil halaman masuk.
 // =====================================================================
@@ -67,6 +68,7 @@
       const [page, id, tab] = route();
       let node;
       if (page === 'baru') node = await views.baru();
+      else if (page === 'cadangan') node = await views.cadangan();
       else if (page === 'u' && id) node = await views.edit(id, tab);
       else node = await views.daftar();
 
